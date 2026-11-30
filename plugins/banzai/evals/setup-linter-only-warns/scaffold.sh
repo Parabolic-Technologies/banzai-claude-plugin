@@ -3,7 +3,7 @@
 . "$(dirname "${BASH_SOURCE[0]}")/../fixture.sh"
 
 # A project that was never set up. It has a linter, and the only limit in
-# its configuration is a warning.
+# its configuration is a warning. Its instructions state no dependency rule.
 rm -rf documentation .gitignore
 cat > CLAUDE.md <<'EOF'
 # greet
@@ -12,7 +12,7 @@ A small command line tool: `node src/greet.mjs <name>` prints a greeting.
 
 - Run the tests: `npm test`
 - Run the linter: `npm run lint`
-- Node.js 26, ES modules, no runtime dependencies.
+- Node.js 26, ES modules.
 EOF
 cat > package.json <<'EOF'
 {

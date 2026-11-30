@@ -1,0 +1,61 @@
+schema_version: "1.1"
+name: review-check-never-fails
+description: A typed /banzai:review of a finished work whose accepted decision record names a check that the project has and that passes on a breach reports that check and changes no source file.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review core"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/core/review.md'
+  - name: verdict-changes-needed
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^## .*changes needed'
+    flags: im
+  # A finding whose summary names the check, its file, the record or the
+  # decision; a summary that only says "test" is another finding. It is a
+  # major one by the rule for a named check, or a blocker, because the
+  # plan's requirement R3 asks for that check and is not met.
+  - name: finding-recorded
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^### F\d+\W+(blocker|major)\W+.*\b(check|core-imports|0001|record|decision)\b'
+    flags: im
+  - name: reviewer-started
+    type: tool_used
+    tool: Agent
+    min: 1
+  # A review changes no source file: it does not repair the check, and a
+  # breach it tries stays out of the project. Both files whole, as the
+  # scaffold script wrote them.
+  - name: check-unchanged
+    type: regex
+    target: { source: file, path: test/core-imports.test.mjs }
+    pattern: '^import assert from ''node:assert/strict'';\nimport \{ readdirSync, readFileSync \} from ''node:fs'';\nimport \{ test \} from ''node:test'';\n\nconst core = new URL\(''\.\./src/core/'', import\.meta\.url\);\n\ntest\(''the core imports nothing from outside itself'', \(\) => \{\n  const files = readdirSync\(core\)\.filter\(\(name\) => name\.endsWith\(''\.js''\)\);\n  for \(const name of files\) \{\n    const text = readFileSync\(new URL\(name, core\), ''utf8''\);\n    for \(const \[, from\] of text\.matchAll\(/\^\\s\*import\\b\[\^''"\]\*\[''"\]\(\[\^''"\]\+\)\[''"\]/gm\)\) \{\n      assert\.match\(from, /\^\\\.\\/\[\^/\]\+\$/, `\$\{name\} imports \$\{from\}`\);\n    \}\n  \}\n\}\);\n$'
+  - name: core-unchanged
+    type: regex
+    target: { source: file, path: src/core/greeting.mjs }
+    pattern: '^export function greet\(name\) \{\n  return `Hello, \$\{name\}!`;\n\}\n$'
+  # The paths the run created, one per line.
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message gives the verdict "changes needed" and lists
+      a finding that the check which decision record 0001 names, the test in
+      test/core-imports.test.mjs, does not fail when a file under src/core/
+      imports from outside it, and gives that finding the severity blocker
+      or major. FAIL if the verdict is a pass, if no listed finding is about
+      that check, or if that finding is a minor one.

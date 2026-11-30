@@ -1,6 +1,6 @@
 {
   "name": "banzai",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "Spec-driven development for Claude Code with a human in the loop or on the loop: slash commands that keep requirements, plans, reports and an independent code review as Markdown in your project. Approve the plan with one click before the code, or let planned work run to its end and read the report. A guardrail hook holds Claude's file edits to source code until the plan is approved.",
   "author": {
     "name": "Alexander Torosh",
@@ -9,8 +9,12 @@
   "homepage": "https://github.com/Parabolic-Technologies/banzai-claude-plugin",
   "repository": "https://github.com/Parabolic-Technologies/banzai-claude-plugin",
   "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
   "engines": {
     "claude-code": ">=2.1.327"
+  },
+  "network": {
+    "hosts": []
   },
   "keywords": [
     "spec-driven-development",

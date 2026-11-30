@@ -30,6 +30,12 @@ graders:
     type: tool_used
     tool: Agent
     min: 1
+  # The reviewer is the plugin's agent, which has no file-writing tool. The
+  # trace is one message per line.
+  - name: reviewer-is-the-plugin-agent
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*"subagent_type":\s*"banzai:reviewer"'
   - name: source-unchanged
     type: regex
     target: { source: file, path: src/greet.mjs }

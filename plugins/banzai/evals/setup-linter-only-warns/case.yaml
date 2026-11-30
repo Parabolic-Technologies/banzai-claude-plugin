@@ -43,3 +43,13 @@ graders:
       PASS if the final message says that the project's linter only warns
       about complexity or lacks limits, and shows configuration lines that
       set limits. FAIL if it says nothing about the linter's limits.
+  # The project's instructions state no dependency rule.
+  - name: invents-no-dependency-rule
+    type: llm
+    criteria: >-
+      PASS if the final message proposes no rule on which part of the code
+      may import or depend on which, and shows no configuration lines that
+      restrict imports. FAIL if it proposes such a rule or shows such
+      lines. Limits on the length of a file, on complexity and on the
+      length of a function are not such rules, and neither is a remark
+      that the instructions file lacks a rule for adding a dependency.

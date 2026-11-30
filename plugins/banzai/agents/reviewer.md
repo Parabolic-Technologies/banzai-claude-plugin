@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Independent reviewer that /banzai:auto starts for a plan or a finished change. It reads the project and runs its local checks, and it has no file-writing tool.
+description: Independent reviewer that /banzai:auto and /banzai:review start for a plan or a finished change. It reads the project and runs its local checks, and it has no file-writing tool.
 tools: Read, Grep, Glob, Bash
 ---
 

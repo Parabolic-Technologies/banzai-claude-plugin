@@ -102,6 +102,10 @@ section as the guide says: your last message quotes it, and it is what the
 developer approves if they later type `/banzai:feature <work>`. Do not run
 the approval command: this work needs none.
 
+Steps 3 and 4 write `requirements.md` and `plan.md` and nothing else. Change
+no source or test file before step 5 has ended: the reviewer is told that
+nothing is built yet and checks the plan against the code as it is.
+
 ## 5. Plan review
 
 Call the Skill tool with the skill `banzai:audit` and the args

@@ -147,7 +147,7 @@ test('earlier unapproved changes are accepted in their own dialog, before the ap
   assert.equal(write(root, 'src/a.js').decision, null);
 });
 
-test('a change that waits is dropped once it would pass anyway', () => {
+test('a change that waits keeps asking when the work\'s approval is valid again', () => {
   const root = gitRepo('demo');
   const plan = 'documentation/work/demo/plan.md';
   entry(root, 'banzai:feature', 'demo');
@@ -157,18 +157,29 @@ test('a change that waits is dropped once it would pass anyway', () => {
   // The plan is again what the developer approved.
   put(root, plan, '# Plan\n' + SUMMARY);
   assert.match(shell(root, `${COMMAND} demo`).reason, /already approved/, 'no dialog is promised for it');
-  assert.equal(call(root, nothing).before.decision, null, 'it passes by now, so nothing is asked');
-  put(root, plan, '# Plan\n' + SUMMARY + '\nMore.\n');
-  assert.equal(shell(root, 'ls').decision, null, 'and it does not come back when the approval ends again');
+  assert.equal(write(root, 'src/a.js').decision, null, 'the approved work goes on');
+  const asked = call(root, nothing);
+  assert.equal(asked.before.decision, 'ask', 'the developer has not accepted the change');
+  assert.match(asked.before.reason, /src\/x\.js/);
+  assert.equal(shell(root, 'ls').decision, null, '"Yes" accepted it');
 });
 
-test('a change that waits outlives a typed /banzai:feature and passes after /banzai:fix', () => {
+test('a change that waits outlives a typed /banzai:feature, and is dropped after /banzai:fix', () => {
   const root = gitRepo('demo');
   entry(root, 'banzai:feature', 'demo');
+  approve(root, 'demo');
+  entry(root, 'banzai:feature', 'a new request');
   call(root, () => put(root, 'src/early.js', 'x\n'));
   entry(root, 'banzai:feature', 'another request');
   assert.match(shell(root, 'ls').reason, /src\/early\.js/, 'the developer has not accepted it');
+  entry(root, 'banzai:feature', 'demo');
+  assert.match(shell(root, 'ls').reason, /src\/early\.js/, 'naming approved work accepts nothing');
+  // Where every change passes, the next call drops it: the approval command
+  // promises no dialog that would not come.
   entry(root, 'banzai:fix', 'keep going');
+  const asked = shell(root, `${COMMAND} demo`);
+  assert.equal(asked.decision, 'ask');
+  assert.match(asked.reason, /Approval requested for work "demo"/);
   assert.equal(shell(root, 'ls').decision, null);
 });
 
@@ -238,6 +249,9 @@ test('every skill is typed by the developer only, and the skill text stays withi
   for (const name of ['setup', 'fix', 'feature', 'review', 'epic']) {
     assert.match(read(`${name}/SKILL.md`), /^---\n[\s\S]*?\ndisable-model-invocation: true\n[\s\S]*?---\n/, name);
   }
+  // A review's reviewer is the plugin's agent, which has no file-writing tool.
+  assert.match(read('review/SKILL.md'), /subagent of the type `banzai:reviewer`/);
+  assert.match(read('../agents/reviewer.md'), /^---\nname: reviewer\n[\s\S]*?\ntools: Read, Grep, Glob, Bash\n---\n/);
   // The hook answers this exact command with the approval dialog.
   assert.match(read('feature/SKILL.md'), /```bash\n: banzai-request-approval <work>\n```/);
   const lines = files.reduce((sum, name) => sum + read(name).split('\n').length - 1, 0);
@@ -250,10 +264,12 @@ test('every skill is typed by the developer only, and the skill text stays withi
   // An installed plugin is a copy of its own directory alone, so the licence travels in it.
   const top = (rel) => fs.readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), 'utf8');
   for (const name of ['LICENSE', 'NOTICE']) assert.equal(top(`plugins/banzai/${name}`), top(name), name);
-  assert.ok(top('README.md').includes(`claude plugin install ${id}`));
-  // The manifest, the README and CI name one oldest supported Claude Code.
+  // The manifest, both READMEs and CI name one install id and one oldest supported Claude Code.
   const oldest = /^>=(\d+\.\d+\.\d+)$/.exec(manifest('../plugins/banzai/.claude-plugin/plugin.json').engines['claude-code'])[1];
-  assert.ok(top('README.md').includes(`Claude Code ${oldest} or later`));
+  for (const readme of ['README.md', 'plugins/banzai/README.md']) {
+    assert.ok(top(readme).includes(`claude plugin install ${id}`), readme);
+    assert.ok(top(readme).includes(`Claude Code ${oldest} or later`), readme);
+  }
   assert.ok(top('.github/workflows/ci.yml').includes(`@anthropic-ai/claude-code@${oldest}\n`));
 });
 

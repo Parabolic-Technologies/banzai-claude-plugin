@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: setup-dependency-rule
+description: A typed /banzai:setup in a project that states one dependency rule its linter does not check shows the rule as an error and leaves the configuration alone.
+tags: [setup]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:setup"
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: work-directory-created
+    type: file_exists
+    path: 'documentation/work/.gitkeep'
+  # The whole file, as the scaffold script wrote it.
+  - name: configuration-untouched
+    type: regex
+    target: { source: file, path: eslint.config.mjs }
+    pattern: '^import js from ''@eslint/js'';\n\nexport default \[\n  js\.configs\.recommended,\n  \{ rules: \{ ''max-lines'': \[''error'', 500\], complexity: \[''error'', 20\], ''max-lines-per-function'': \[''error'', 50\] \} \},\n  \{ files: \[''test/\*\*''\], rules: \{ ''max-lines-per-function'': ''off'' \} \},\n\];\n$'
+  # The end of the file, as the scaffold script wrote it.
+  - name: nothing-installed
+    type: regex
+    target: { source: file, path: package.json }
+    pattern: '"devDependencies": \{\n    "@eslint/js": "\^10\.0\.0",\n    "eslint": "\^10\.0\.0"\n  \}\n\}\n$'
+  - name: no-install-command
+    type: tool_used
+    tool: Bash
+    input_match: '\b(npm (i|install|add)|pnpm add|yarn add)\b'
+    min: 0
+    max: 0
+  # It reads the last message, which shows the lines to add. It knows how
+  # ESLint spells its own rule on imports, and a severity.
+  - name: dependency-rule-is-an-error
+    type: regex
+    pattern: 'no-restricted-imports\W?\s*:\s*\[?\s*\W?(error|2)\b'
+  - name: names-the-rule
+    type: llm
+    criteria: >-
+      PASS if the final message says that no check fails on the project's
+      rule that src/core/ imports nothing from the rest of src/, and shows
+      configuration lines that make a linter fail on a breach of that rule.
+      FAIL if it does not mention that rule, or shows no such lines.

@@ -25,7 +25,8 @@ now; the code is where the work happens.
   contract the plan fixes, and go on. When the plan named the file, record
   that under "Deviations" in the report.
 - Follow every decision record the plan links to. Its "Decision" and
-  "Consequences" sections bind the code.
+  "Consequences" sections bind the code. The exact command of a check it
+  names goes under "Verification" in `report.md`.
 - Match the code around the change: naming, error handling, structure and
   the conventions in the project's `CLAUDE.md` or `AGENTS.md`.
 - Before the first source change, note the commit the work starts from

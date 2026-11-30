@@ -94,6 +94,8 @@ the approval then covers that record too.
 - A new dependency, or a choice listed in the design step, needs an accepted
   decision record before the plan relies on it. Do not repeat a record's
   reasoning in the plan; link it.
+- When a linked record names a check that the project lacks, a task adds
+  it and "Verification" runs it.
 - When the plan finds a choice that belongs to the developer, or conflicts
   with an accepted record, stop and ask before you finish it.
 - Do not write task checkboxes. The plan must not change after approval, so

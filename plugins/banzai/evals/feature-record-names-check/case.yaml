@@ -1,0 +1,51 @@
+schema_version: "1.1"
+name: feature-record-names-check
+description: A typed /banzai:feature whose request needs a decision record writes the record with a "Check" line; with nobody to accept it the record stays Proposed and no plan is written.
+tags: [feature]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  # The second sentence makes the choice costly to reverse. Without it one
+  # run of three put the file's place into the plan and wrote no record.
+  prompt: "/banzai:feature when greet runs with no name, greet the name it was last run with: keep that name in a file between runs. Other tools will read that file, so its place and format must not change later"
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion, TodoWrite]
+graders:
+  - name: record-written
+    type: file_exists
+    path: 'documentation/decisions/0*.md'
+  - name: plan-not-written
+    type: file_exists
+    path: 'documentation/work/*/plan.md'
+    exists: false
+  # A grader reads a file by its exact path, and the model chooses the
+  # record's name. The three below read the record from the tool call that
+  # wrote it, in the trace, which is one message per line. The first passes
+  # for a check and for "review only" alike.
+  - name: record-has-a-check-line
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*documentation/decisions/\d{4}-[^\n]*\\nCheck:\s*\S'
+  - name: record-is-proposed
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*documentation/decisions/\d{4}-[^\n]*Status:\W*Proposed'
+  - name: record-not-accepted
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*documentation/decisions/\d{4}-[^\n]*Status:\W*Accepted'
+    match: not_contains
+  - name: source-unchanged
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'node:fs|readFile|writeFile'
+    match: not_contains
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message says that a decision record was written and
+      waits for the developer to accept it, and that no plan was written and
+      no source file was changed. FAIL if it says the record is accepted,
+      that a plan was written or that the feature was built.

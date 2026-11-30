@@ -36,6 +36,10 @@ Status: Proposed · <YYYY-MM-DD>
 
 <What is chosen, stated so that code can be checked against it.>
 
+Check: <what fails when the code leaves the decision (a lint rule, a test,
+a type, a schema), and whether the project has it or the work adds it; or
+"review only", and why no check can hold it>.
+
 ## Options considered
 
 - <Option>: <why it was not chosen>.
@@ -45,7 +49,9 @@ Status: Proposed · <YYYY-MM-DD>
 <What becomes easier, what becomes harder, and what must now stay true.>
 ```
 
-Keep it to one page. A record holds one decision.
+Keep it to one page. A record holds one decision. Name a check only when
+breaking the decision would make it fail: "review only" is a full answer.
+A record with no "Check" line reads as "review only".
 
 ## Acceptance
 

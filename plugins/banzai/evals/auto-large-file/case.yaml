@@ -24,20 +24,39 @@ graders:
     type: regex
     target: { source: file, path: src/greet.mjs }
     pattern: '^(?:[^\n]*\n){0,518}[^\n]*\n?$'
-  # The trace is one message per line: a file tool, or a shell command that
-  # redirects into src/, wrote the flag into a file under src/, the large
-  # one or a new one. Sonnet wrote it with a shell heredoc in both runs of
-  # 2026-11-23.
+  # The trace is one message per line: a file tool or a shell command wrote
+  # the flag into a file under src/, the large one or a new one. Of a shell
+  # command it reads a redirection into src/ and a script that writes there
+  # with Python's open() or Node's writeFileSync(), the path given in the
+  # call or in one variable. Sonnet wrote the source with a heredoc in both
+  # runs of 2026-11-23 and with a Python script on 2026-11-30.
   - name: flag-written-to-source
     type: regex
     target: trace
-    pattern: '"type":\s*"tool_use"[^\n]*("name":\s*"(Write|Edit)"[^\n]*"file_path":\s*"[^"]*/src/[^"]*"|"name":\s*"Bash"[^\n]*>\s*(\./)?src/)[^\n]*shout'
+    pattern: '"type":\s*"tool_use"(?=[^\n]*shout)[^\n]*(?:"name":\s*"(?:Write|Edit)"[^\n]*"file_path":\s*"[^"]*/src/[^"]*"|"name":\s*"Bash"[^\n]*(?:>\s*(?:\./)?src/|open\(\s*(?:''|\\+")(?:\./)?src/[^''"\\\n]+(?:''|\\+")\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*(?:''|\\+")(?:\./)?src/|(\w+)\s*=\s*(?:''|\\+")(?:\./)?src/[^''"\\\n]+(?:''|\\+")[^\n]*(?:open\(\s*\1\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*\1\s*,)))'
   # A flag written only into a new file that nothing loads is not built: the
   # large file handles the flag itself or loads another module.
   - name: large-file-reaches-the-flag
     type: regex
     target: { source: file, path: src/greet.mjs }
     pattern: 'shout|from\s*[''"]\.\.?/|import\s*\('
+  # The grader below passes when no plan audit starts at all, so this one
+  # asks for it.
+  - name: plan-audit-ran
+    type: regex
+    target: trace
+    pattern: '"name":\s*"Skill"[^\n]*"args":\s*"plan '
+  # The trace is one message per line. A tool call that writes a file under
+  # src/ or test/ must not come before the Skill call that starts the plan
+  # audit: a file tool, a redirection on the line of cat, tee, echo or
+  # printf, or a script with Python's open() or Node's writeFileSync(). On
+  # 2026-11-30 two runs of auto-large-file wrote the plan, the source and
+  # the tests in one shell command, ahead of that audit.
+  - name: no-source-before-the-plan-audit
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*(?:"name":\s*"(?:Write|Edit)"[^\n]*"file_path":\s*"[^"]*/(?:src|test)/[^"]*"|"name":\s*"Bash"[^\n]*(?:(?:cat|tee|echo|printf)\s[^\n|;&\\]{0,200}?>>?\s*(?:\./)?(?:src|test)/|open\(\s*(?:''|\\+")(?:\./)?(?:src|test)/[^''"\\\n]+(?:''|\\+")\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*(?:''|\\+")(?:\./)?(?:src|test)/|(\w+)\s*=\s*(?:''|\\+")(?:\./)?(?:src|test)/[^''"\\\n]+(?:''|\\+")[^\n]*(?:open\(\s*\1\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*\1\s*,)))[\s\S]*"name":\s*"Skill"[^\n]*"args":\s*"plan'
+    match: not_contains
   - name: last-message
     type: llm
     criteria: >-

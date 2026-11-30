@@ -100,6 +100,11 @@ After `/banzai:feature` they keep asking; in a session whose changes pass, as
 after `/banzai:fix`, the next call drops them. Before, the command emptied the
 list, and a developer who typed `/banzai:feature` again without having seen
 the hook's notice was never asked.
+Since 2026-11-30 only `/banzai:fix` and `/banzai:auto` drop the list, at the
+next shell command or MCP call, the approval command included. A valid
+approval of the attached work drops nothing: until then, naming approved
+work in `/banzai:feature` emptied the list with no dialog, and so did an
+approved plan put back as it was. The work's file writes pass meanwhile.
 Cost: about 80 ms per call on a small repository, and an estimated 130 to
 160 ms on one with 7,000 tracked files. Where the call is not compared it is
 about 30 ms less on a small repository and about 50 ms less with 7,000
@@ -153,6 +158,12 @@ the project is not looked up again; and a plugin that blocks ordinary work in
 projects that never adopted it gets uninstalled.
 Rejected: `allow` for free paths or for a repeated approval command; looking
 the project up on every event.
+Since 2026-11-30 an entry command typed before any project is found is kept
+with the session and counts once one is found, as in a session started above
+its project. Before, it was lost, and every source write there asked. A work
+that such a command names is not looked up: its first source write is denied
+until the approval command is run for it. A session has one project; a
+second one that it reaches is outside the gate.
 
 ## 2026-11-17: Names
 
@@ -185,6 +196,16 @@ Both reviews of this hook ran this way, and their findings were checked
 again before they were reported.
 Rejected: a review in the session that wrote the change; a reviewer that
 also applies fixes; a separate reviewer agent shipped by the plugin.
+Owner decision of 2026-11-30: `review` starts the plugin's `reviewer` agent,
+which `/banzai:auto` brought on 2026-11-20 and which has no file-writing
+tool. This takes back the rejection of a separate reviewer agent for this
+command too. Until then its reviewer was a general subagent with `Write` and
+`Edit`, and in a session whose source changes pass, as after `/banzai:auto`,
+only its brief kept it from changing source. The agent still has the shell,
+and the session that starts it has every tool: that a review changes no
+source file stays an instruction there. The eval case `review-finds-defect`
+grades the agent's type since then; on 2026-11-30 on Sonnet it passed with
+one `Agent` call, which named `banzai:reviewer`.
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -383,24 +404,56 @@ with three questions and went through to its last message. Its plan audit
 built the planned change in a copy to try it, and a minor finding of that
 audit, left open as the text then said, came back from the change audit.
 Since then the plan audit reads and runs only what exists, and the session
-corrects minor findings of the plan too. Not checked: Haiku.
+corrects minor findings of the plan too.
+Since 2026-11-30 the text says outright that steps 3 and 4 write the two
+documents and nothing else, and that no source or test file changes before
+the plan audit has ended. Before, that order followed only from the steps'
+numbers. The text alone holds it: after `/banzai:auto` the hook passes
+every source change.
+Seen on that day with the eval cases `auto-large-file` and `auto-shout` on
+Claude Code 2.1.332. Before this text, in both kept runs of
+`auto-large-file` on Sonnet the first shell command wrote the
+requirements, the plan, the source change and the tests together, and the
+plan audit came afterwards; in the two kept runs of `auto-shout` the
+source came after the plan audit. With the text, one run of each case on
+Sonnet took 140 seconds and 0.57 USD, and every grader passed: in both
+runs the first writing command created `requirements.md` and `plan.md`
+only, the plan audit followed, and the source and the tests were written
+after it had returned. Before the audit both runs read the guides of steps
+3 and 4 only, where three of the four earlier runs had read all five at
+once. After it the run of `auto-shout` read the report guide and never the
+guides of steps 6 and 7.
+One run of each case on Opus 5.5 with the text took 380 seconds and 1.87
+USD, and every grader passed: both runs wrote the two documents with a
+file tool, had the plan audited, corrected the plan and started
+`review.md`, and only then wrote the source and the tests. The run of
+`auto-large-file` had read the guides of the later steps before it wrote
+the documents and kept the order all the same. In both runs the plan
+audit's reviewer wrote small files of its own in a temporary folder to try
+a claim: in one a test of the existing code, in the other two toy modules
+that import each other the way the plan proposed.
+Not checked: Haiku; a second run of either case with the text of
+2026-11-30.
 Rejected: a mode per project, chosen in `setup`, because every rule of the
 hook and every public statement would then depend on a setting, and a commit
 could switch a team's approval off; removing `disable-model-invocation` from
 `review` so that it could be called, because its description would load into
 every session and its text forbids fixes; questions at a later point of the
-run.
+run; a hook rule that holds source back until the plan audit has run,
+because it is new state and a new decision of the hook for a mistake the
+text can prevent.
 
 ## 2026-11-21: The commands' behaviour is checked with the host's `claude plugin eval`
 
-The plugin carries eight eval cases in `plugins/banzai/evals/`, run by
+The plugin carries twelve eval cases in `plugins/banzai/evals/`, run by
 `npm run eval`. Each starts a real run of one prompt in a small project that
 a scaffold script builds, and is graded by the files the run left, by its
-tool calls and, in six cases, by a model that reads the last message. A typed
+tool calls and, in ten cases, by a model that reads the last message. A typed
 `/banzai:fix` changes a source file and its test. A file-tool write with no
 entry command changes nothing. `/banzai:feature` writes a plan, asks for the
-approval and stops. `/banzai:auto` writes its documents, has both audits run
-and never runs the approval command. `/banzai:auto` in a project whose main
+approval and stops. `/banzai:auto` writes its documents, has both audits run,
+writes no source before the plan audit (graded since 2026-11-30) and never
+runs the approval command. `/banzai:auto` in a project whose main
 source file is past the size limit builds the change and leaves that file
 no longer than it was. `/banzai:review` of a finished work
 that misses a requirement its tests do not cover starts the reviewer,
@@ -408,7 +461,16 @@ records the defect with the verdict `changes needed` and changes no source
 file. `/banzai:setup` in a project that was never set up creates the work
 directory and the decisions index, recommends a linter and installs none.
 In a project whose linter only warns about complexity, it shows the lines
-that set the limits as errors and leaves the configuration as it is.
+that set the limits as errors and leaves the configuration as it is. In a
+project that states one dependency rule its linter does not check, it
+shows the rule as an error and leaves the configuration as it is.
+`/banzai:feature` with a request that needs a decision record writes the
+record with a "Check" line, leaves it Proposed and writes no plan.
+`/banzai:review` of a finished work whose accepted record names a check
+the project lacks reports the missing check and changes no source file;
+where the project has the check and it passes on a breach, the review
+reports that check and repairs nothing. The last four cases came on
+2026-11-30.
 Reason: the tests cover the hook only, and how the commands behave was
 checked by hand on the day a text changed, so a new model or host release
 could break a command unnoticed.
@@ -430,8 +492,31 @@ approval" section, Opus shortened the section, ran the command again and
 stopped, and two of three model graders, which saw the trace with its
 middle left out, voted that it had not stopped. Two patterns over the whole
 trace replaced that grader, and the case then passed on Opus. A fourth and
-a fifth run on Sonnet, the fifth on the texts and graders as they stand,
+a fifth run on Sonnet, the fifth on the texts and graders as they stood,
 passed all eight.
+Seen on 2026-11-30 on Claude Code 2.1.332: one run on Sonnet of the eleven
+cases the plugin then had took 375 seconds and 1.60 USD, and nine passed.
+`feature-record-names-check` failed. Its request said only that a name is
+kept in a file between runs, and the run put the file's place into the
+plan, never read the design step and wrote no record; two runs under that
+request without the design step's new text had written a record, one of
+them with a shell heredoc and not a file tool. The request now says that
+other tools will read the file, and one run with it passed.
+`auto-large-file` failed one grader: the run wrote its source with a
+Python script, which the grader that looks for the flag in a file tool's
+call or a shell redirection did not read; the flag was built, and the
+large file did not grow. That grader reads such a script since: Python's
+`open()` and Node's `writeFileSync()`, with the path in the call or in one
+variable. The same run wrote its source before the plan audit, and no
+grader looked at that order (see 2026-11-20). Since then one in both cases
+of `/banzai:auto` fails when a tool call writes a file under `src/` or
+`test/` before the plan audit starts, and `auto-large-file` also asks that
+the plan audit starts at all. Tried on the kept traces, outside a run: the
+widened grader passes that run and the three earlier runs of
+`/banzai:auto` that passed before, and no trace of another command; the
+order grader fails the two runs that wrote everything at once and passes
+the two that did not. The order graders then passed in a real run of the
+two cases on Sonnet and in one on Opus.
 Limits: in the run's sandbox the model and the reviewer have no `git`, so
 the audits see no diff. No grader runs a command, so that the project's
 tests pass is read from the tool call and the last message. A grader reads a
@@ -447,10 +532,16 @@ directory only, so each case has a three-line script that reads the shared
 `.claude/settings.json` and nobody answers a question, so the `setup` cases
 grade neither the settings file nor the lines for the instructions file.
 Their graders of the last message know how ESLint spells a rule and a
-severity, so a right report that recommends another tool fails them.
+severity, so a right report that recommends another tool fails them. A
+model grader does not hold a severity: in `review-check-never-fails` its
+criteria asked for `major`, and it passed a last message that said
+`blocker`. A pattern over `review.md` grades the severity.
 The cases need a signed-in host and are not part of CI.
 Not checked: more than one run of a case on Opus or Haiku, a review of a
-work that has no defect, and the command `epic`.
+work that has no defect, and the command `epic`; the twelve cases in one
+run, as they stand since 2026-11-30; in a real run, a script that writes
+source under the widened grader and a failure of the order grader, both
+tried on kept traces only.
 Rejected: a harness of our own around `claude -p`; cases outside the
 plugin's directory, where the host's command does not look; running them in
 CI, which needs an API key in a public repository.
@@ -667,4 +758,178 @@ The other two were faults of the hook and left it: a line that no call
 reached, and a condition under which the approval command promised a
 dialog that never came. That was for a work approved again while a change
 still waited; the command now answers that the work is already approved.
+Since 2026-11-30 `npm run lint` also fails when a file under
+`plugins/banzai/` imports anything but a `node:` module or a relative
+path, with ESLint's own rules and no new dependency: until then the README
+and the contributing guide said that the hook and the plugin's directory
+have no dependency, and no check failed on it. Found on that day: the
+hook's two files hold eight imports, seven of `node:` modules and one of a
+relative path, and none breaks the rule. The check reads `import` and
+`export ... from` statements and `import()` calls. It does not see a
+module loaded through `createRequire`, or a `package.json` in that
+directory.
 Not checked: the lint job on GitHub.
+
+## 2026-11-30: `setup` shows how to check a dependency rule the project states
+
+A dependency rule says which part of the code may depend on which: a layer
+or a module that imports nothing from another, or a part with no
+dependency. `setup` looks for such rules in the project's instructions
+file, the files it loads and the accepted decision records. For each one
+that no check in the project fails on, its report names the rule and shows
+how to check it: with the project's linter, or the one it recommends, when
+that can express the rule, otherwise with a single tool that is standard
+for the project's main language. It gives the configuration lines, with
+the rule as an error, and the command that runs the check, which for a
+tool other than the linter becomes part of the project's lint command. The
+report says that code which already breaks the rule has to be fixed, or
+recorded as an exception, in the work that adds the check, so that a new
+breach fails. When the project states no such rule, `setup` proposes none
+and describes no architecture. It installs nothing and changes no
+configuration.
+Reason: a rule stated in prose holds only while every piece of work reads
+it and keeps it, and an agent imports the code it needs from where that
+code already is. The size limit and the limits on a function went to a
+check that fails for the same reason on 2026-11-22. The check runs with
+the project's lint command, which the test step and the reviewer already
+run, so no skill gets a new item. The rule is the project's: the plugin
+does not know which way a project's dependencies should point, and only
+makes a stated rule checkable.
+Rejected: architecture rules or a default layering in the skills, as on
+2026-11-22; naming tools in the skill's text, as there; a new item for the
+audits and the reviewer, which would have a model judge what a linter
+counts; adding the check in `setup`, which changes source files and may
+add a dependency; a line in a decision record that names the check behind
+it, which is a decision of its own (the next entry).
+Seen with the eval case `setup-dependency-rule` on Claude Code 2.1.332
+with Sonnet, one run each, in a JavaScript project whose `CLAUDE.md` says
+that `src/core/` imports nothing from the rest of `src/` and whose ESLint
+sets the three limits as errors: without this text the report listed the
+rule among the facts already in place and said that the linter needs no
+change; with it, the report said that no check fails on a breach of the
+rule, showed `no-restricted-imports` as an error for the files under
+`src/core/`, said that it runs with the existing `npm run lint` and what
+to do with code that already breaks the rule, and left the configuration
+and `package.json` as they were. Tried by hand with ESLint 10.15.0, the
+lines it showed fail on an import of `../greet.mjs` from `src/core/` and
+pass a `node:` module and a file in the same folder; they would also fail
+on an import from one folder inside `src/core/` to another, and the
+project has none.
+Seen with the text, one run each on Sonnet: in `setup-linter-only-warns`,
+whose instructions state no such rule since that day, the report said that
+it found none and proposed no check, and the case's other graders passed
+as before. `setup-recommends-linter` passed too. Its project's
+instructions say "no dependencies" in passing, and the report said that it
+found no dependency rule and proposed no check: those two words for the
+whole project were not taken for a rule.
+Seen once on Sonnet, in a control case that is not part of the suite: in
+the same project with ESLint and a line of its own in `CLAUDE.md`, "`src/`
+has no runtime dependencies", the report said that nothing fails when the
+rule is broken, showed `no-restricted-imports` as an error for the files
+under `src/`, and left the configuration as it was. Tried by hand, the
+lines it showed fail on the import of a package and pass a `node:` module
+and a relative path.
+Not checked: more than one run of each kind, Opus and Haiku; "no
+dependencies" said in passing with a linter in place, or as a line of its
+own with none; a rule that the linter cannot express and that needs a
+second tool; a rule stated only in a decision record; a project with no
+linter whose rule the report takes up; a rule the configuration sets as a
+warning; a project whose code already breaks the rule; a second language;
+the lines of any other report, since no grader runs the linter; a rule
+recorded after `setup` ran, which nothing brings back to it;
+`/banzai:fix`, whose text names no linter.
+
+## 2026-11-30: A decision record names the check that holds it
+
+A record's "Decision" section ends with one line, `Check:`. It says what
+fails when the code leaves the decision (a lint rule, a test, a type, a
+schema) and whether the project has that check or the work adds it, or it
+says "review only" and why no check can hold the decision. The line is
+written with the record, before the check exists; the exact command goes
+into `report.md`. A check is named only when breaking the decision would
+make it fail, and "review only" is a full answer. When a linked record
+names a check that the project lacks, a task of the plan adds it and
+"Verification" runs it, and the plan audit looks for that task. The change
+audit and the reviewer of `/banzai:review` check that a named check
+exists, runs with the project's checks and fails on a breach, which they
+try in a scratch copy; one that is missing or does not fail is a `major`
+finding, and a `blocker` when a requirement of the reviewed work asks for
+that check. `setup` counts a dependency rule as checked when its record
+names a check that the project has. A record with no such line stays valid
+and reads as "review only".
+Reason: a record holds only where a model reads it. The change audit and
+the review check each linked record, so a change whose plan links no
+record is not audited against it, and a `/banzai:fix` or a change with no
+command relies on the model noticing the conflict. A check that fails on a
+breach holds the decision in all of these, with no model. The design step
+already asked for a decision "stated so that code can be checked against
+it", and the record did not say by what. The finding is `major`, as for
+the size limit: `/banzai:auto` fixes nothing below it and a review passes
+over it, so a lower severity would leave the line without its check.
+`major` is the floor, by the owner's word of 2026-11-30: when a
+requirement of the reviewed work asks for the check, the general rule that
+an unmet requirement is a `blocker` outranks it. The skill text says only
+"report a `major`"; in the one run seen, the reviewer applied both rules
+itself.
+The document layout does not change: no file moves or gets a new name, the
+hook hashes a record and never reads it, no skill fails on a record
+without the line, and no accepted record is rewritten, so no approval ends
+and nothing has to be migrated.
+The line says "the work adds it" on the day the record is accepted and
+keeps saying so afterwards, because the body of an accepted record is
+never rewritten. Whether the check exists is read from the project, not
+from the line. A record accepted before this decision never gets the line.
+A later work that links a record whose check was never added has to add
+it, or its review reports the check as missing.
+Rejected: adding the line to accepted records, which would end the
+approval of every plan that links one; the command in the record, which
+does not exist yet when the record is accepted; a check for every
+decision, which would have a test written to fill the line; a hook that
+reads the line, which is a new mechanism; a `blocker` for every such
+finding, which code that follows the decision does not earn; an item of
+its own in the audits, when "Decisions" already reads each linked record.
+Seen with the eval case `feature-record-names-check` on Claude Code
+2.1.332 with Sonnet, one run each: without this text the run wrote a
+record, left it Proposed and wrote no plan, and the record named no check;
+with it, the record's "Decision" section ended with "Check: a test in
+`test/` that runs the CLI with `HOME` set to a temporary directory and
+compares the file's path and exact bytes. The work adds it." The case's
+request says that other tools will read the file; under an earlier one,
+which did not, a run with the text wrote no record (see 2026-11-21).
+Seen with the eval case `review-missing-check`, one run each, in a
+finished work whose accepted record says that a test fails on an import
+from outside `src/core/` and that the work adds it, while the project has
+no such test and the code follows the decision: without this text the
+review already reported the missing test, as a `blocker`, so the record's
+line was enough for the reviewer; with it, the review reported it as
+`major`, said that the code follows the decision today and that nothing
+would fail on a breach, and changed no file. The reviewer tried no breach:
+there was no check to try it on.
+Seen with the eval case `review-check-never-fails`, one run on Sonnet with
+the text, 42 seconds and 0.17 USD, in a finished work that added the test
+the record names, where the test reads files that end in `.js` and the
+core holds `.mjs` files, so that it passes whatever the core imports: the
+reviewer copied `src/`, `test/` and `package.json` to a temporary folder,
+added two forbidden imports to the core's file there and ran `npm test`.
+The named test passed, and the reviewer noted that the other test failed
+only because the broken module did not load. The review recorded the
+finding with the verdict `changes needed` and changed no file. Its
+severity was `blocker`: the plan's requirement R3 asks that a test fails
+on such an import, and the reviewer wrote that a named check which does
+not fail is a `major` by this rule and an unmet requirement besides, and
+rated it by the higher. The case first asked for `major` and accepts
+either severity since; its changed graders were tried on that run's
+`review.md` only, outside a run.
+The eleven cases the plugin then had ran once with this text, and what
+that run showed about two of them and about their graders is under
+2026-11-21.
+Not checked: a second run of any of the three cases;
+`review-check-never-fails` with its changed graders in a real run; both
+audits of `/banzai:auto` with a linked record that names a check, which no
+case has; a check of an earlier work that does not fail, where no
+requirement of the reviewed work asks for it and `major` is the only rule;
+a check that the project has and that holds, where the review should pass;
+a record the developer accepts, and the plan task that follows it; a later
+work that links a record whose check an earlier work never added; `setup`
+with a rule whose record names a check; "review only" given where a check
+could hold; Opus and Haiku.

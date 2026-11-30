@@ -98,7 +98,22 @@ show the lines that set it, on the same terms, with one exception: a limit
 the configuration already has keeps its value, and only its severity
 changes.
 
-Do not install a linter or change its configuration here: that adds a
+A dependency rule says which part of the code may depend on which: a
+layer or a module that imports nothing from another, or a part with no
+dependency. Look for such rules in the instructions file, the files it
+loads and the accepted decision records. A rule whose record names a check
+that the project has counts as checked. For each one that no check in the
+project fails on, name the rule in the report and show how to check it:
+with the project's linter, or the one recommended above, when it can
+express the rule, otherwise with a single tool that is standard for the
+project's main language. Give the configuration lines, with the rule as an
+error, and the command that runs the check, as part of the project's lint
+command when the tool is not the linter. Say that code which already
+breaks the rule has to be fixed, or recorded as an exception, in the work
+that adds the check, so that a new breach fails. When the project states
+no such rule, propose none and describe no architecture.
+
+Do not install a tool or change a configuration here: that adds a
 dependency or changes source files, which is planned work the developer
 starts with `/banzai:feature`.
 

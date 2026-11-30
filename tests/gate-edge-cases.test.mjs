@@ -47,6 +47,23 @@ test('a file write finds its project when the session started above it', () => {
   assert.equal(write(top, 'other/a.js').decision, null);
 });
 
+test('an entry command typed above the project counts once the project is found', () => {
+  const above = () => {
+    const top = repo({ adopted: false });
+    fs.mkdirSync(path.join(top, 'packages/x/documentation/work'), { recursive: true });
+    return top;
+  };
+  const planned = above();
+  entry(planned, 'banzai:feature', 'add a flag');
+  const denied = write(planned, 'packages/x/src/a.js');
+  assert.equal(denied.decision, 'deny');
+  assert.match(denied.reason, /Planned work starts with a plan/);
+
+  const direct = above();
+  entry(direct, 'banzai:fix', 'a typo');
+  assert.equal(write(direct, 'packages/x/src/a.js').decision, null);
+});
+
 test('files Git was told not to look at are compared', () => {
   const root = gitRepo('demo');
   entry(root, 'banzai:feature', 'demo');

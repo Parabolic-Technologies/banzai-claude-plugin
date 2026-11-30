@@ -140,7 +140,8 @@ export function bundle(root, work) {
   files.push({ path: planPath, sha256: planHash });
   const plan = fs.readFileSync(path.join(root, planPath), 'utf8');
   const linked = new Set();
-  for (const match of plan.matchAll(/decisions\/([\w./-]+\.md)/gi)) {
+  // A record's name may be in any language: letters and digits of any script.
+  for (const match of plan.matchAll(/decisions\/([\p{L}\p{M}\p{N}_./-]+\.md)/giu)) {
     if (match[1].split('/').every((part) => part && part !== '.' && part !== '..')) linked.add(match[1]);
   }
   for (const name of [...linked].sort()) {

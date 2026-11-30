@@ -63,11 +63,11 @@ continues a work from them, and they need no plugin to be read.
   checked.
 - **An independent code review.** The reviewer is a subagent with fresh
   context. It gets the files and the commands that show the change, not the
-  author's account of it, and a review changes no source file. Every
-  finding is checked again before `review.md` is written, and one that
-  cannot be confirmed is dropped. `/banzai:review` starts a review when you
-  type it; `/banzai:auto` has its plan and its finished change reviewed
-  without being asked.
+  author's account of it. It has no file-writing tool and is told to change
+  nothing, and a review fixes nothing. Every finding is checked again before
+  `review.md` is written, and one that cannot be confirmed is dropped.
+  `/banzai:review` starts a review when you type it; `/banzai:auto` has its
+  plan and its finished change reviewed without being asked.
 
 ### When a work is finished
 
@@ -136,9 +136,10 @@ extension points: skills, a subagent and one hook.
 - **Skills.** Each of the six commands is a skill that only a typed command
   starts. A seventh skill, `audit`, is not a command: `/banzai:auto` runs
   it in a forked context for its two audits.
-- **A reviewer agent.** The audits run as the plugin's `reviewer` agent,
-  whose tools are `Read`, `Grep`, `Glob` and `Bash`. It has no file-writing
-  tool, and it sees none of the conversation that produced the work.
+- **A reviewer agent.** The audits and the reviewer of `/banzai:review` run
+  as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
+  and `Bash`. It has no file-writing tool, and it sees none of the
+  conversation that produced the work.
 - **The gate.** One hook: about 800 lines of plain JavaScript in
   [`plugins/banzai/hooks/`](plugins/banzai/hooks), with no dependencies.
   Claude Code starts it as one process per hook event. It reads the event
@@ -257,8 +258,14 @@ Then start Claude Code in the project and type:
 - recommends a linter when the project has none, with the commands that
   install and run it and a starting configuration that limits the size of
   a file and the complexity and length of a function. When the project's
-  linter lacks such a limit or only warns, it shows the lines that set it.
-  It installs no linter and changes no configuration.
+  linter lacks such a limit or only warns, it shows the lines that set it;
+- shows how to check a dependency rule that your instructions or accepted
+  decision records state, such as a layer that imports nothing from
+  another, when no check fails on it: the configuration lines and the
+  command, with the rule as an error. When your project states no such
+  rule, it proposes none.
+
+It installs nothing and changes no configuration.
 
 Now give it a first piece of work in your own words, for example:
 
@@ -311,7 +318,9 @@ A *work* is one change with its own directory,
 3. The model writes `plan.md` in the work's directory. A larger request
    first gets `requirements.md`, and a choice that is costly to reverse gets
    a decision record under `documentation/decisions/`, which you accept in
-   chat before the plan is written.
+   chat before the plan is written. The record names the check that fails
+   when code leaves the decision (a lint rule, a test, a type, a schema),
+   or says "review only" and why; the plan adds a check the project lacks.
 4. An approval dialog appears. It quotes the plan's "For approval" section,
    which says what will be built and names each choice the model made for
    you, and it names the files your answer approves.
@@ -320,7 +329,9 @@ A *work* is one change with its own directory,
 6. The model writes the code and the tests, runs the project's checks and
    completes `report.md`.
 7. `/banzai:review <work>` starts a reviewer with fresh context and writes
-   `review.md`. A review changes no source file; you choose what to fix.
+   `review.md`. The reviewer tries each check that a linked decision record
+   names; one that is missing or does not fail on a breach is a finding. A
+   review fixes nothing; you choose what to fix.
 
 When the work is done, your project holds the files shown under
 [What a piece of work leaves behind](#what-a-piece-of-work-leaves-behind).
@@ -378,8 +389,12 @@ tracker and log in `documentation/epics/<epic>/` and changes no source file.
 
 ## What the hook holds back
 
-The hook acts in a directory that has `documentation/work/` and in every
-directory below it. Everywhere else it stays silent.
+The hook acts in a project: a directory that has `documentation/work/`, with
+every directory below it. Everywhere else it stays silent. A session has one
+project, the nearest one at or above the directory it started in. A session
+started above a project gets that project at its first file write there, or
+at its first shell command run inside it, and no call is compared before
+that. A second project that the same session reaches is not held.
 
 To the hook, a source file is every file of the project except the files
 under `documentation/` and the `CLAUDE.md` and `AGENTS.md` at its root. So

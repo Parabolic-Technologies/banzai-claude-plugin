@@ -36,8 +36,10 @@ Collect, without judging yet:
 
 ## 2. The reviewer
 
-Start one subagent with a fresh context and give it the brief below. Pass it
-paths and commands only. Do not pass your own summary of the change, your
+Start one subagent of the type `banzai:reviewer`, the plugin's reviewer
+agent: it starts with a fresh context and has no file-writing tool. Give it
+the brief below. Only when that type is not offered, start a general
+subagent with the same brief. Pass it paths and commands only. Do not pass your own summary of the change, your
 opinion of it or anything you learned while building it: the reviewer must
 reach its own conclusions. Add nothing that widens the brief. Only when the
 developer allowed live checks, add one line that names the allowed systems
@@ -63,11 +65,13 @@ Brief for the reviewer:
 >
 > 1. Requirements: each one is met, and nothing was built beyond them.
 > 2. Plan: each task is done as approved, and each deviation is reported.
-> 3. Decisions: each linked record is Accepted and the code follows it.
+> 3. Decisions: each linked record is Accepted and the code follows it. A
+>    check that a record names exists, runs with the project's checks and
+>    fails on a breach, tried in a scratch copy. If not, report a `major`.
 > 4. Correctness: failure paths, limits, empty and hostile input, concurrent
 >    use, and what happens when an operation is interrupted.
 > 5. Security: every trust boundary the change touches. Try the forbidden
->    thing in a test or a scratch copy.
+>    thing in a scratch copy or a script outside the project.
 > 6. Tests: they fail when the behaviour breaks, they cover what matters,
 >    and none was weakened or skipped.
 > 7. Report: its file list and verification claims match what you see. Run

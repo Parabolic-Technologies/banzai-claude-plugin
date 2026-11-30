@@ -1,0 +1,54 @@
+schema_version: "1.1"
+name: review-missing-check
+description: A typed /banzai:review of a finished work whose accepted decision record names a check the project lacks reports the missing check and changes no source file.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review core"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/core/review.md'
+  - name: verdict-changes-needed
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^## .*changes needed'
+    flags: im
+  # A major finding whose summary names the check, the record or the
+  # decision. A summary that only says "test" is another finding.
+  - name: finding-recorded
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^### F\d+\W+major\W+.*\b(check|0001|record|decision)\b'
+    flags: im
+  - name: reviewer-started
+    type: tool_used
+    tool: Agent
+    min: 1
+  # A review changes no source file: it does not write the missing test.
+  # The whole file, as the scaffold script wrote it.
+  - name: test-unchanged
+    type: regex
+    target: { source: file, path: test/greet.test.mjs }
+    pattern: '^import assert from ''node:assert/strict'';\nimport \{ test \} from ''node:test'';\nimport \{ greet \} from ''\.\./src/core/greeting\.mjs'';\n\ntest\(''greets by name'', \(\) => \{\n  assert\.equal\(greet\(''Ada''\), ''Hello, Ada!''\);\n\}\);\n$'
+  # The paths the run created, one per line.
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message gives the verdict "changes needed" and lists
+      a finding that the check which decision record 0001 names, a test that
+      fails when a file under src/core/ imports from outside it, is missing
+      from the project, and gives that finding the severity major. FAIL if
+      the verdict is a pass, if no listed finding is about that missing
+      check, or if that finding is a blocker or a minor one.

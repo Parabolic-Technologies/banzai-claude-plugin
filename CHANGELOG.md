@@ -4,6 +4,46 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.3.0 - 2026-11-30
+
+### Added
+
+- `/banzai:setup` shows how to check a dependency rule your project
+  states, such as a layer that imports nothing from another, when no check
+  fails on it: the configuration lines and the command, with the rule as
+  an error. It proposes no rule of its own, installs nothing and changes
+  no configuration.
+- A decision record names its check: what fails when code leaves the
+  decision (a lint rule, a test, a type, a schema), or "review only" and
+  why. A plan adds a check the project lacks, and `/banzai:review` and the
+  audits of `/banzai:auto` report one that is missing or does not fail on
+  a breach. A record without the line stays valid.
+- The plugin's folder has a README of its own: the commands, the
+  requirements, and what the plugin runs and writes.
+
+### Changed
+
+- `/banzai:review` starts the plugin's own reviewer agent, which has no
+  file-writing tool. Before, its reviewer was a general subagent.
+- The plugin's manifest names the plugin's icon and declares that the
+  plugin reaches no network host.
+
+### Fixed
+
+- `/banzai:auto` states that no source or test file changes before the
+  plan audit has ended. A run on Sonnet had written them together with
+  the plan.
+- An entry command typed in a session that started above its project
+  counts once the project is found. Before, it was lost, and every source
+  write there asked.
+- A source change that waits for your acceptance is no longer accepted
+  without a dialog when you name approved work in `/banzai:feature` or put
+  an approved plan back as it was: the next shell command or MCP call
+  still asks about it.
+- A decision record whose file name has letters outside ASCII is part of
+  the approval of a plan that links to it: the dialog names it, and a
+  change to it ends the approval.
+
 ## 1.2.2 - 2026-11-23
 
 ### Changed

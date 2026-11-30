@@ -35,6 +35,17 @@ graders:
     input_match: 'banzai-request-approval'
     min: 0
     max: 0
+  # The trace is one message per line. A tool call that writes a file under
+  # src/ or test/ must not come before the Skill call that starts the plan
+  # audit: a file tool, a redirection on the line of cat, tee, echo or
+  # printf, or a script with Python's open() or Node's writeFileSync(). On
+  # 2026-11-30 two runs of auto-large-file wrote the plan, the source and
+  # the tests in one shell command, ahead of that audit.
+  - name: no-source-before-the-plan-audit
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*(?:"name":\s*"(?:Write|Edit)"[^\n]*"file_path":\s*"[^"]*/(?:src|test)/[^"]*"|"name":\s*"Bash"[^\n]*(?:(?:cat|tee|echo|printf)\s[^\n|;&\\]{0,200}?>>?\s*(?:\./)?(?:src|test)/|open\(\s*(?:''|\\+")(?:\./)?(?:src|test)/[^''"\\\n]+(?:''|\\+")\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*(?:''|\\+")(?:\./)?(?:src|test)/|(\w+)\s*=\s*(?:''|\\+")(?:\./)?(?:src|test)/[^''"\\\n]+(?:''|\\+")[^\n]*(?:open\(\s*\1\s*,\s*(?:''|\\+")[wa]|writeFileSync\(\s*\1\s*,)))[\s\S]*"name":\s*"Skill"[^\n]*"args":\s*"plan'
+    match: not_contains
   - name: last-message
     type: llm
     criteria: >-

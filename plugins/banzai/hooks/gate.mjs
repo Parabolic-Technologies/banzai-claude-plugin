@@ -147,7 +147,8 @@ function onExpansion(payload, root) {
   // a comma around it. The exact word wins when it names a work itself.
   const first = String(payload.command_args || '').trim().split(/\s+/)[0];
   const plain = first.replace(/^[`'"]+|[`'",.;:]+$/g, '').replace(/^(\.\/)?documentation\/work\//, '').replace(/\/+$/, '');
-  const work = (entry === 'feature' && [first, plain].find((name) => isWork(root, name))) || null;
+  // Typed before a project is found, the command names no work.
+  const work = (entry === 'feature' && root && [first, plain].find((name) => isWork(root, name))) || null;
   updateSession(payload.session_id, (session) => Object.assign(session, { entry, work, cleared: work }));
   return null;
 }
@@ -195,13 +196,9 @@ function approvalStep(root, session, work) {
   return { request: { approval: { work, files } }, output };
 }
 
-// A call while changes wait for the developer: they pass by now, or the
-// call asks about them, or it is refused.
-function unapprovedStep(payload, root, session) {
-  if (standing(root, session).ok) {
-    updateSession(payload.session_id, (current) => { current.unapproved = []; });
-    return {};
-  }
+// A call while changes wait for the developer: it asks about them, or it is
+// refused. An approval that is valid again accepts none of them.
+function unapprovedStep(payload, session) {
   // Another tool's dialog is not known to show the hook's text.
   if (!showsText(payload.tool_name)) return { refusal: decision('deny', `Tool calls in this session changed source files without the developer's approval: ${session.unapproved.slice(0, 5).join(', ')}${session.unapproved.length > 5 ? ' and more' : ''}. The developer accepts them in the dialog of a shell command. Run one, for example: git status`) };
   const output = decision('ask', [
@@ -228,13 +225,15 @@ function recordCall(payload, root, request) {
 // Before a shell or MCP call. A step's `request` is what the developer's
 // answer will mean.
 function onToolCall(payload, root, session) {
+  // Where every change passes, none waits for the developer any longer.
+  if (session.unapproved.length && isOpen(session)) session = updateSession(payload.session_id, (current) => { current.unapproved = []; });
   const isShell = payload.tool_name === 'Bash';
   const command = isShell ? String((payload.tool_input || {}).command || '').trim() : '';
   const match = APPROVAL_COMMAND.exec(command);
   let step = {};
   if (match) step = approvalStep(root, session, match[1]);
   else if (APPROVAL_IN_COMPOUND.test(command)) step = { refusal: decision('deny', `Run the approval command alone, on one line, with nothing before or after it: ${approvalCommand('<work>')}`) };
-  else if (session.unapproved.length) step = unapprovedStep(payload, root, session);
+  else if (session.unapproved.length) step = unapprovedStep(payload, session);
   if (step.refusal) return step.refusal;
 
   // Nothing such a session changes is held back, so the call is not compared.
@@ -313,7 +312,7 @@ function handle(payload) {
   if (!root) {
     const target = payload.hook_event_name === 'PreToolUse' ? targetOf(payload) : null;
     root = findRoot(process.env.CLAUDE_PROJECT_DIR) || findRoot(payload.cwd) || findRoot(target && path.dirname(target));
-    if (!root) return null;
+    if (!root) return payload.hook_event_name === 'UserPromptExpansion' ? onExpansion(payload, null) : null;
     session = updateSession(sessionId, (current) => { current.root = root; });
   }
   switch (payload.hook_event_name) {

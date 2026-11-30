@@ -146,6 +146,20 @@ test('decision records linked from the plan are part of the approval', () => {
   assert.match(write(root, 'src/a.js').reason, /0007-auth\.md changed/);
 });
 
+test('a linked decision record whose name is not ASCII is part of the approval', () => {
+  const root = repo();
+  put(root, 'documentation/decisions/0002-формат-експорту.md', 'v1\n');
+  put(root, 'documentation/decisions/0003-café.md', 'v1\n');
+  put(root, 'documentation/work/demo/plan.md', 'Рішення: [формат](../../decisions/0002-формат-експорту.md), [café](../../decisions/0003-café.md).\n' + SUMMARY);
+  const asked = shell(root, `${COMMAND} demo`);
+  assert.match(asked.reason, /documentation\/decisions\/0002-формат-експорту\.md/);
+  assert.match(asked.reason, /documentation\/decisions\/0003-café\.md/);
+  post(root, 'Bash', {}, asked.id);
+  assert.equal(write(root, 'src/a.js').decision, null);
+  put(root, 'documentation/decisions/0002-формат-експорту.md', 'v2\n');
+  assert.match(write(root, 'src/a.js').reason, /0002-формат-експорту\.md changed/);
+});
+
 test('the approval command must be the whole command, on one line', () => {
   const root = plannedRepo();
   for (const command of [
