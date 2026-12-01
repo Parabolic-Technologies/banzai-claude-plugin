@@ -1,5 +1,5 @@
 ---
-description: Independent audit of a plan or of a finished change, run by /banzai:auto in a fresh context. It is not a command; start it for no other reason.
+description: Independent audit of a plan or of a finished change, run by /banzai:auto and /banzai:plan in a fresh context. It is not a command; start it for no other reason.
 argument-hint: "plan <work> | change <work>"
 context: fork
 agent: banzai:reviewer

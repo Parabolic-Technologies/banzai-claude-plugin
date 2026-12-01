@@ -18,6 +18,7 @@ You type every command yourself; the model cannot start one.
 | `/banzai:fix <what to change>`    | A small, direct change with no plan.                              |
 | `/banzai:feature <what to build>` | Planned work: plan, your approval, code, tests, report.           |
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
+| `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change.                       |
 | `/banzai:epic <mode>`             | Work too large for one plan, split into stages and packages.      |
 
@@ -30,6 +31,10 @@ You pick how closely you supervise each task by the command you type:
   the start, has an independent reviewer check the plan and the finished
   change, fixes the blocker and major findings and reports in its last
   message.
+
+`/banzai:plan` prepares work for either: it asks until the request is
+settled, writes the requirements and the plan, has an independent reviewer
+audit the plan and builds nothing.
 
 ## Quick start
 

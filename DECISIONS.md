@@ -445,10 +445,10 @@ text can prevent.
 
 ## 2026-11-21: The commands' behaviour is checked with the host's `claude plugin eval`
 
-The plugin carries twelve eval cases in `plugins/banzai/evals/`, run by
+The plugin carries thirteen eval cases in `plugins/banzai/evals/`, run by
 `npm run eval`. Each starts a real run of one prompt in a small project that
 a scaffold script builds, and is graded by the files the run left, by its
-tool calls and, in ten cases, by a model that reads the last message. A typed
+tool calls and, in eleven cases, by a model that reads the last message. A typed
 `/banzai:fix` changes a source file and its test. A file-tool write with no
 entry command changes nothing. `/banzai:feature` writes a plan, asks for the
 approval and stops. `/banzai:auto` writes its documents, has both audits run,
@@ -470,7 +470,9 @@ record with a "Check" line, leaves it Proposed and writes no plan.
 the project lacks reports the missing check and changes no source file;
 where the project has the check and it passes on a breach, the review
 reports that check and repairs nothing. The last four cases came on
-2026-11-30.
+2026-11-30. A typed `/banzai:plan` writes the requirements and the plan
+with a file tool, has the plan audited, runs no approval command and
+creates or changes no source or test file; that case came on 2026-12-01.
 Reason: the tests cover the hook only, and how the commands behave was
 checked by hand on the day a text changed, so a new model or host release
 could break a command unnoticed.
@@ -536,10 +538,21 @@ severity, so a right report that recommends another tool fails them. A
 model grader does not hold a severity: in `review-check-never-fails` its
 criteria asked for `major`, and it passed a last message that said
 `blocker`. A pattern over `review.md` grades the severity.
+Seen on 2026-12-01 on Claude Code 2.1.333: one run on Sonnet of the
+fourteen cases the plugin had that morning, one of them a trial case
+removed the same day, took 496 seconds and 2.05 USD, and thirteen passed. In
+`setup-linter-only-warns` the run was right and a model grader was wrong:
+the last message asked the developer for their rule for adding a
+dependency and proposed no rule on imports, as in the three earlier runs
+that this grader passed, and all three votes failed it. Its criteria now
+name that request as no reason to fail, and a pattern over the last
+message, which knows how the linters spell a rule on imports, grades the
+configuration lines. One run with both passed, on a last message that
+asked for the rule in the same way; the pattern was tried on the last
+messages kept from earlier runs.
 The cases need a signed-in host and are not part of CI.
 Not checked: more than one run of a case on Opus or Haiku, a review of a
-work that has no defect, and the command `epic`; the twelve cases in one
-run, as they stand since 2026-11-30; in a real run, a script that writes
+work that has no defect, and the command `epic`; in a real run, a script that writes
 source under the widened grader and a failure of the order grader, both
 tried on kept traces only.
 Rejected: a harness of our own around `claude -p`; cases outside the
@@ -933,3 +946,164 @@ a record the developer accepts, and the plan task that follows it; a later
 work that links a record whose check an earlier work never added; `setup`
 with a rule whose record names a check; "review only" given where a check
 could hold; Opus and Haiku.
+
+## 2026-12-01: `/banzai:plan` prepares planned work and builds nothing
+
+Owner decision. A seventh command, typed by the developer, settles a request
+before any code: it asks, writes `requirements.md` and `plan.md`, has the
+plan audited by the plugin's reviewer and stops. Its last message carries
+what the developer proofreads. `/banzai:feature <work>` then asks for the
+approval and builds the work, and `/banzai:auto <work>` builds it after a
+plan audit of its own.
+The command writes the documents the other two already read, and no format
+of its own. The hook does not know it: it is no entry command, files under
+`documentation/` are outside the gate, and a plan written with a file tool
+attaches the session, so the file tools write no source file there until
+the plan is approved. The command never runs the approval command; the
+session-start text says so.
+It may ask more than the other commands: up to six dialogs of four
+questions, each dialog holding only questions whose answers do not depend
+on each other. In the third, the fourth and the fifth dialog the last
+question offers to end the questions and have the plan written; the sixth
+is the last. This is an exception, for this
+command only, to the three questions of 2026-11-18: there the stop comes
+before every feature, and here the developer typed a command in order to
+be asked.
+The plan is audited once, and a second time only after a correction that
+closed a blocker or changed a requirement; two audits are the limit, where
+`/banzai:auto` audits a plan once. The session checks each finding first,
+corrects those with one right correction and asks the developer only about
+a finding that needs a choice.
+When the request has parts that could each be built and checked alone, or
+holds more than one decision that is costly to reverse, the command offers
+an epic in a dialog. On that answer it writes nothing and prints a
+`/banzai:epic start` command that carries the request and the answers
+given so far: a model cannot start that command, and the printed one works
+in a new session.
+The budget for skill text moves from about 1,500 to about 1,800 lines, by
+the owner's word of the same day: the command's text is 191 lines, and the
+other skills were at 1,408.
+Reason: a developer on the team asked for a way to work a plan through
+before handing it to the agent. `/banzai:feature` already lets the
+developer refuse a plan and say what to change, but it asks three
+questions at most, and only `/banzai:auto` had a plan audited: where a
+person approves the plan, nobody else had read it. A reviewer with fresh
+context also shows whether the documents stand on their own, which a work
+that another session builds needs.
+Rejected: documents of its own (a draft, numbered revisions and reviews of
+it, a final file), because `feature` and `auto` would translate them into
+the requirements and the plan again, the audited text would not be the
+text that is approved and built, and numbered files repeat what Git keeps;
+audits until one comes back clean, because a fresh reviewer always finds
+something; the developer sorting every finding, because a reviewer's
+mistakes arrive in the same tone as its findings; questions without a
+limit; a plan audit inside `/banzai:feature`, which would cost every
+feature the time and the tokens; an entry for the command in the hook;
+ending the command with the approval dialog, because the approval belongs
+to the moment the work is built; `/banzai:auto <work>` skipping its plan
+audit for a prepared plan, by the heading in `review.md` or by hashes of
+the documents recorded there, because the heading cannot tell a plan that
+changed after its audit and the hashes are a new mechanism.
+Limit: the answers live in the conversation until `requirements.md` is
+written, so a session that ends during the questions loses them. A
+prepared plan may wait while the code changes; the approval covers the
+documents, not the code. Typed in a session that started with
+`/banzai:auto`, the command is held from source by its text alone, and so
+it is in one that started with `/banzai:fix`, until a file tool has written
+the plan.
+Seen with the eval case `plan-audits-and-stops` on Claude Code 2.1.333 with
+Sonnet, one run, 48 seconds and 0.19 USD, every grader passed: the typed
+command started the skill, the run asked nothing about a narrow request,
+wrote `requirements.md` and `plan.md`, had the plan audited once and
+changed no source file. The reviewer reported three findings. The session
+corrected two and left one open: the plan gave an exported function a new
+option, the reviewer reported that as a blocker that needs the developer,
+and the run had no question dialog. Its last message named the open
+finding and the command that settles it.
+That run led to two corrections of the text. A session that leaves such a
+finding open names its choice in "For approval", so that the approval
+dialog of `/banzai:feature <work>` shows it. And `/banzai:auto <work>` stops
+at a prepared plan whose audit left a blocker open, unless the request
+decides it.
+An independent review of the change followed on the same day, by the
+plugin's reviewer agent, which read the texts, drove the hook and ran no
+session. Its eleven findings were confirmed by reading and corrected. The
+first text had `/banzai:auto <work>` skip its plan audit when `review.md`
+recorded one and the run changed neither document. That could not tell a
+plan edited after its audit, or one whose audit never ran, so `auto` now
+audits the plan it builds every time. `/banzai:review` keeps a plan audit
+section and takes only its open findings as earlier ones; before, nothing
+said what a first review does with a `review.md` that holds a plan audit
+alone. A review also stops for a work that has no `report.md`. The command
+writes
+`requirements.md` before a decision record, as `feature` does, takes up
+the open findings when a continued work names no change, and refuses a
+work that has a `report.md`. A test holds that the command is no entry
+command. The eval case's order grader asks for a file-tool write of the
+plan, and two more graders hold that no source or test file was created
+or changed.
+A second run of the case followed, with the corrected texts and graders:
+41 seconds, 0.17 USD, nine of ten graders passed. The run kept the order,
+its audit gave one minor finding, which it corrected, and its last message
+named the three commands. But it wrote both documents with one shell
+command and corrected the plan with a script, so the order grader, which
+then asked for a file tool, failed, and rightly: the hook attaches a
+session only to a plan that a file tool wrote. Since then the skill gives
+that reason where it asks for a file tool, the order grader takes a shell
+write too, as the cases of `/banzai:auto` do, and a grader of its own asks
+for the file tool. A third run, with that text and those graders, took 52
+seconds and 0.19 USD, and all eleven graders passed: it read the two
+guides and wrote `requirements.md` and `plan.md` with the file tools, had
+the plan audited, corrected both documents with the file tools and wrote
+`review.md` with one. A fourth run, in the run of every case that day,
+did the same and passed all eleven.
+Seen on 2026-12-01 in six interactive sessions in a terminal, Claude Code
+2.1.333, Sonnet, permission mode `auto`, on a small scratch project, each
+question answered with its first option. A request that named no language
+got one dialog of two questions and two plan audits, the second because a
+correction changed a requirement: five `minor` findings, all corrected. A
+request for a per-user config file got one dialog of four questions, a
+decision record with a dialog of its own, and one audit. A request with
+six parts got the epic question first, with `An epic` recommended, wrote
+no file and printed the command. `/banzai:feature <work>` in a new session
+on the first of these works asked nothing, raised one approval dialog with
+the plan's "For approval" lines and built the change. `/banzai:review
+<work>` on that built work put its section above the two plan audits,
+numbered its one finding F6 and took no plan audit finding as an earlier
+one. `/banzai:auto <work>` on the config file work asked nothing, audited
+the plan again and corrected two `major` findings and a `minor` one that
+the first audit had not reported, before any source change; its sections
+went above the earlier one, which it left as it was. Each session of
+`/banzai:plan` wrote and corrected the documents with a file tool, changed
+no source, and ran as the plugin's command.
+Not checked: a third dialog, and so the question that ends the dialogs and
+the limit of six, which no session reached; a finding that needs the
+developer's choice, and so the stop of `/banzai:auto <work>` at an open
+blocker; `/banzai:plan <work>` on an existing work; whether `/banzai:epic
+start` asks again what the printed command answers; Opus and Haiku; the
+desktop app.
+
+## 2026-12-01: The commands keep no record of an agent's mistakes
+
+No command logs the mistakes of a session for the next one, and none
+proposes a line for `CLAUDE.md` or `AGENTS.md` from what a work or a review
+showed. A developer who reads a finding adds such a line by hand.
+Reason: the commands already read those two files in every session, so
+what a person writes there reaches the next session, and neither form
+could be made to work for certain.
+Rejected: a log of mistakes in the work directory or in the plugin's data.
+One slip becomes a standing ban, the model that erred names the cause in
+the same confident tone, and the file grows and goes stale. A hook that
+hands earlier findings to a new session, for the same reasons.
+Rejected after a trial on 2026-12-01: a line that `/banzai:review` and the
+report of `/banzai:feature` propose and do not write. Seen on Claude Code
+2.1.333 with Sonnet, in two eval cases written for it, each a finished work
+with one defect that came from a fact of the project its `CLAUDE.md` did
+not state. Where a test file sat in a folder the project's `npm test` does
+not run, the review proposed the line in no run of one, then in three of
+three and in one of three, under three wordings of the text. Where a new
+error passed by the helper every other error of the tool goes through, it
+proposed the line in two runs of five and in none of three. Every run
+reported the defect itself. Before the text was narrowed, two of three
+reviews proposed a line that only repeated a rule of the plugin. The text
+and both cases were removed the same day.

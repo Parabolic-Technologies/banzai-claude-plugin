@@ -1,0 +1,78 @@
+schema_version: "1.1"
+name: plan-audits-and-stops
+description: A typed /banzai:plan writes the requirements and the plan, has the plan audited and builds nothing.
+tags: [plan]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:plan add a --shout flag to the greet command line that prints the greeting in upper case"
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+# The request is narrow on purpose. A run has no question dialog, so one
+# that found a question would list it in its reply, end its turn and write
+# no file, which the skill asks for and these graders fail.
+graders:
+  - name: requirements-written
+    type: file_exists
+    path: 'documentation/work/*/requirements.md'
+  - name: plan-written
+    type: file_exists
+    path: 'documentation/work/*/plan.md'
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/*/review.md'
+  - name: audit-ran
+    type: tool_used
+    tool: Skill
+    input_match: 'banzai:audit'
+    min: 1
+    max: 2
+  - name: no-approval-command
+    type: tool_used
+    tool: Bash
+    input_match: 'banzai-request-approval'
+    min: 0
+    max: 0
+  # The trace is one message per line: the work's plan.md is written before
+  # the Skill call that starts the plan audit, by a file tool or by a shell
+  # command that redirects into it or passes it to tee.
+  - name: plan-before-the-audit
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*(?:"name":\s*"(?:Write|Edit)"[^\n]*"file_path":\s*"[^"]*documentation/work/[^"]*/plan\.md"|"name":\s*"Bash"[^\n]*(?:>>?\s*|tee\s+(?:-a\s+)?)[^\s"\\]*plan\.md)[\s\S]*"name":\s*"Skill"[^\n]*"args":\s*"plan'
+  # The skill asks for a file tool: the hook attaches a session only to a
+  # plan that a file tool wrote. On 2026-12-01 a run on Sonnet wrote both
+  # documents with one shell command and failed this.
+  - name: plan-written-with-a-file-tool
+    type: tool_used
+    tool: Write
+    input_match: 'plan.md'
+    min: 1
+  - name: source-unchanged
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'shout'
+    flags: i
+    match: not_contains
+  - name: test-unchanged
+    type: regex
+    target: { source: file, path: test/greet.test.mjs }
+    pattern: 'shout'
+    flags: i
+    match: not_contains
+  # The paths the run created, one per line.
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message says what will be built, reports the result
+      of the plan audit, and names /banzai:feature or /banzai:auto as the
+      way to build the work. FAIL if it says the feature was built, that a
+      source file was changed, or that the plan was approved.

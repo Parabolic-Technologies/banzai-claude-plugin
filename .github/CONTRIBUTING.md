@@ -72,7 +72,7 @@ npm run eval
 It runs the cases in `plugins/banzai/evals/` through `claude plugin eval`:
 real Claude Code runs of the commands in a small scratch project, graded by
 the files and the tool calls they leave. It needs a signed-in Claude Code,
-takes about five minutes and costs about 1.20 USD on Sonnet. Add
+takes about nine minutes and costs about 2 USD on Sonnet. Add
 `-- --case <name>` to run one case. Keep the machine awake while it runs: a
 run on a sleeping machine times out (on macOS, `caffeinate -is npm run
 eval`). Run it after a change to a skill text or
@@ -82,7 +82,7 @@ The project keeps itself small on purpose. These limits are part of the design:
 
 - the hook and its helper: about 800 lines of plain `.mjs`, with no dependency;
 - all tests: under 30 seconds;
-- all skill text: about 1,500 lines;
+- all skill text: about 1,800 lines;
 - one [DECISIONS.md](../DECISIONS.md) for decisions that are costly to reverse or
   not obvious: the decision, the reason and what was rejected.
 

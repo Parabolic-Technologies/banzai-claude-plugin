@@ -97,6 +97,7 @@ test('only the plugin\'s own entry commands count', () => {
   entry(root, 'banzai:fix', '', { command_source: 'bundled' });
   entry(root, 'other:fix');
   entry(root, 'banzai:review');
+  entry(root, 'banzai:plan', 'add a thing');
   entry(root, 'fix');
   entry(root, 'banzai:auto', '', { command_source: 'bundled' });
   entry(root, 'other:auto');

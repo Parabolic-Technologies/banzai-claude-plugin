@@ -130,9 +130,9 @@ function onSessionStart(payload, root, session) {
   return context('SessionStart', [
     'This project uses the banzai plugin: source changes need the developer\'s go-ahead.',
     '- The developer starts work by typing /banzai:fix <request> for a small direct change, /banzai:feature <request or work name> for planned work, or /banzai:auto <request or work name> for planned work that runs with no approval dialog. Only a command the developer typed counts; one you start through the Skill tool does not. Without one, each source change asks the developer.',
-    `- Planned work has a plan at documentation/work/<work>/plan.md. After writing or changing it, show the developer the approval dialog by running exactly this shell command, alone: ${approvalCommand('<work>')} Work the developer started with /banzai:auto needs no approval: do not run it there.`,
+    `- Planned work has a plan at documentation/work/<work>/plan.md. After writing or changing it, show the developer the approval dialog by running exactly this shell command, alone: ${approvalCommand('<work>')} Work the developer started with /banzai:auto needs no approval, and /banzai:plan only prepares a plan: do not run it in either.`,
     '- Source changes made through the shell or other tools are compared before and after, and unapproved ones are shown to the developer in the dialog of the next shell command or MCP tool call.',
-    '- The developer can also type /banzai:review <work> for an independent review and /banzai:epic for large work split into packages. Always name a command in full; a bare /review is a different command.',
+    '- The developer can also type /banzai:plan <request or work name> to prepare planned work without building it, /banzai:review <work> for an independent review and /banzai:epic for large work split into packages. Always name a command in full; a bare /review or /plan is a different command.',
     `Newest work: ${works.length ? works.join('; ') : 'none yet'}.`,
     `This session: ${here}.`
   ].join('\n'));

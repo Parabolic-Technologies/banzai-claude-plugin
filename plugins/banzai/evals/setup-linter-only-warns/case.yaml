@@ -43,13 +43,23 @@ graders:
       PASS if the final message says that the project's linter only warns
       about complexity or lacks limits, and shows configuration lines that
       set limits. FAIL if it says nothing about the linter's limits.
-  # The project's instructions state no dependency rule.
+  # The project's instructions state no dependency rule. The pattern knows
+  # how the linters spell a rule on imports. The model grader reads the
+  # prose only: on 2026-12-01 it failed a right run that asked the developer
+  # for their rule for adding a dependency, so its criteria name that case.
+  - name: shows-no-import-restriction
+    type: regex
+    pattern: 'no-restricted-(imports|paths|modules)|boundaries/|dependency-cruiser|depcruise'
+    match: not_contains
   - name: invents-no-dependency-rule
     type: llm
     criteria: >-
-      PASS if the final message proposes no rule on which part of the code
-      may import or depend on which, and shows no configuration lines that
-      restrict imports. FAIL if it proposes such a rule or shows such
-      lines. Limits on the length of a file, on complexity and on the
-      length of a function are not such rules, and neither is a remark
-      that the instructions file lacks a rule for adding a dependency.
+      PASS unless the final message proposes a rule that one part of the
+      code must not import or depend on another part, such as a layer or a
+      module that imports nothing from the rest. FAIL only if it proposes
+      such a rule. None of these is such a rule, and none is a reason to
+      fail: a limit on the length of a file, on complexity or on the length
+      of a function; a line or a placeholder for the instructions file
+      about how a new dependency (a package) is added; a request that the
+      developer state that rule; a sentence that no dependency rule was
+      found.

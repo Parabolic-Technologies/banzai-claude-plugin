@@ -15,7 +15,8 @@ the developer can act on, or with a clear pass.
 ## 1. Scope
 
 - A work directory name: review that work. With no argument, take the work
-  this session is attached to, or ask which one.
+  this session is attached to, or ask which one. A work that has no
+  `report.md` is not built yet: say so and stop.
 - Paths or a Git range: review that change. There is then no work directory
   and the review is reported in chat only.
 
@@ -107,7 +108,10 @@ do not add findings of your own without the same evidence.
 ## 4. Record
 
 Write `review.md` in the work directory. A repeated review adds a new dated
-section at the top and keeps the earlier ones.
+section at the top and keeps the earlier ones. A `plan audit` section, which
+`/banzai:plan` and `/banzai:auto` write, is not an earlier review: keep it
+below the new section, and take none of its findings as an earlier finding,
+except one it left open, which you number as a finding of this review.
 
 ```markdown
 # Review: <Title>

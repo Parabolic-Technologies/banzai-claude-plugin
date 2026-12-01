@@ -58,7 +58,8 @@ continues a work from them, and they need no plugin to be read.
 - **A spec before the code.** `requirements.md` says what must be true when
   the work is done, and `plan.md` says how it will be built. Each choice the
   model made for you is named: before the approval click in
-  `/banzai:feature`, and in the last message of `/banzai:auto`.
+  `/banzai:feature`, and in the last message of `/banzai:auto` and of
+  `/banzai:plan`.
 - **A report after it.** `report.md` says what was built and how it was
   checked.
 - **An independent code review.** The reviewer is a subagent with fresh
@@ -67,7 +68,8 @@ continues a work from them, and they need no plugin to be read.
   nothing, and a review fixes nothing. Every finding is checked again before
   `review.md` is written, and one that cannot be confirmed is dropped.
   `/banzai:review` starts a review when you type it; `/banzai:auto` has its
-  plan and its finished change reviewed without being asked.
+  plan and its finished change reviewed without being asked, and
+  `/banzai:plan` has a plan reviewed before anything is built.
 
 ### When a work is finished
 
@@ -108,6 +110,11 @@ Around both, Banzai adds:
 
 - **Quick fix** with `/banzai:fix`. A small change needs no plan: you type
   the command and it runs directly.
+- **Preparation** with `/banzai:plan`. It asks until the request is
+  settled, writes the requirements and the plan, has an independent
+  reviewer audit the plan and builds nothing. Then `/banzai:feature <work>`
+  asks you to approve a plan that was already audited, or
+  `/banzai:auto <work>` builds it.
 - **Large work** with `/banzai:epic`. Work too large for one plan is split
   into stages and packages and tracked across sessions.
 - **Guardrails.** One hook holds the session to your approval. After
@@ -118,7 +125,7 @@ Around both, Banzai adds:
   `/banzai:feature` asks for your approval in a question dialog, and
   nothing is held back.
 
-That is six slash commands and one guardrail hook.
+That is seven slash commands and one guardrail hook.
 
 Compared with Claude Code's plan mode: the plan is a file in your project,
 your approval is bound to that file's content, and it still holds in a new
@@ -133,9 +140,10 @@ and the finished change, and tells you which choices it made for you.
 Banzai runs no agent loop of its own. It is built from Claude Code's
 extension points: skills, a subagent and one hook.
 
-- **Skills.** Each of the six commands is a skill that only a typed command
-  starts. A seventh skill, `audit`, is not a command: `/banzai:auto` runs
-  it in a forked context for its two audits.
+- **Skills.** Each of the seven commands is a skill that only a typed
+  command starts. An eighth skill, `audit`, is not a command:
+  `/banzai:auto` and `/banzai:plan` run it in a forked context for their
+  audits.
 - **A reviewer agent.** The audits and the reviewer of `/banzai:review` run
   as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
   and `Bash`. It has no file-writing tool, and it sees none of the
@@ -282,6 +290,15 @@ Or let it run to the end and report:
 /banzai:auto let the greet CLI print the greeting in upper case
 ```
 
+Or settle a request first and build nothing yet:
+
+```text
+/banzai:plan let the greet CLI greet in other languages too
+```
+
+It asks what the request leaves open, writes the plan, has it audited and
+names the commands that build it.
+
 ### For a team
 
 Commit the files `setup` wrote so that your team shares them. The settings
@@ -300,10 +317,12 @@ You type every command yourself; the model cannot start one.
 | `/banzai:fix <what to change>`    | A small, direct change with no plan.                              |
 | `/banzai:feature <what to build>` | Planned work: plan, your approval, code, tests, report.           |
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
+| `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change.                       |
 | `/banzai:epic <mode>`             | Work too large for one plan; see [Large work](#large-work).       |
 
-Always type the full name. A bare `/review` is a different command.
+Always type the full name. A bare `/review` or `/plan` is a different
+command.
 
 A *work* is one change with its own directory,
 `documentation/work/<work>/`. Its name is the date and the subject, such as
@@ -337,7 +356,8 @@ When the work is done, your project holds the files shown under
 [What a piece of work leaves behind](#what-a-piece-of-work-leaves-behind).
 
 To continue a work in a new session, type `/banzai:feature <work>`. An
-approval of unchanged files still holds.
+approval of unchanged files still holds. The same command builds a work
+that `/banzai:plan` prepared: it asks you to approve that plan.
 
 ## Human on the loop: `/banzai:auto`
 
@@ -369,7 +389,40 @@ in its default mode it asks before edits and shell commands. Typing
 
 The work leaves `requirements.md`, `plan.md`, `report.md` and `review.md`,
 and `review.md` also records the audit of the plan. To continue the work in
-a new session, type `/banzai:auto <work>`.
+a new session, type `/banzai:auto <work>`. The same command builds a work
+that `/banzai:plan` prepared, after a new audit of its plan.
+
+## Prepare first: `/banzai:plan`
+
+`/banzai:plan <what to build>` is for a request you want settled before
+anything is built. It ends with a plan that an independent reviewer has
+audited, and it changes no source file.
+
+1. The model reads the code. When the request is too large for one plan, it
+   says so and offers an epic, the first part only, or one plan. For an
+   epic it prints a `/banzai:epic start` command with your request and your
+   answers, for you to copy.
+2. It asks what the request leaves open about what users get, and about
+   each choice that is costly to reverse: up to four questions in a dialog,
+   each with the answer it recommends, in up to six dialogs. From the third
+   dialog to the fifth you can end the questions and have the plan written;
+   the sixth is the last. It decides matters of form itself and marks each
+   such choice.
+3. It writes `requirements.md` and `plan.md`. A choice that is costly to
+   reverse first gets a decision record, which you accept.
+4. A reviewer that has not seen the conversation audits the plan. The model
+   corrects what it confirms and asks you about a finding that needs your
+   choice. After a correction that closes a blocker or changes a
+   requirement the reviewer checks once more; two audits are the limit.
+   `review.md` records the findings.
+5. The last message lists what will be built, what you decided, what was
+   decided for you and the audit's result.
+
+Then `/banzai:feature <work>` asks you to approve the plan and builds it,
+and `/banzai:auto <work>` builds it with no approval, after a plan audit of
+its own; it stops when the earlier audit left a blocker open that your
+request does not decide. `/banzai:plan <work> <what to change>` changes the
+plan first.
 
 ## Large work
 
@@ -408,6 +461,9 @@ too.
   written in it needs no approval.
 - After `/banzai:feature`, the file tools write no source file until the plan
   is approved.
+- `/banzai:plan` gives no go-ahead and changes nothing above. Once a file
+  tool has written its plan, the session is held to that plan as after
+  `/banzai:feature`, unless it started with `/banzai:auto`.
 - A source change made through the shell or an MCP tool cannot be stopped
   beforehand. The hook finds it by comparing the project before and after
   the call, and the next shell command or MCP tool call shows you the

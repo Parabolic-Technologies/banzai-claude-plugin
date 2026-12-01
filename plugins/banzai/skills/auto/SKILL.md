@@ -108,6 +108,12 @@ nothing is built yet and checks the plan against the code as it is.
 
 ## 5. Plan review
 
+A work that `/banzai:plan` prepared has a plan audit in `review.md` already.
+Audit the plan all the same: you build the documents as they are now. When
+the newest such section leaves a `blocker` open and the request does not
+decide it, stop as in step 2, before any source change, and name
+`/banzai:plan <work>`.
+
 Call the Skill tool with the skill `banzai:audit` and the args
 `plan <work>`, with nothing added: it starts a reviewer that has not seen
 this conversation. Wait for its findings before you do anything else.
@@ -122,7 +128,8 @@ audit for it again.
 Start `review.md` in the work directory with the heading `# Review: <Title>`
 and a section `## <YYYY-MM-DD> · plan audit`: each finding in one line, with
 its severity and what you did with it (corrected, left open or dropped), or
-that there were none. No other file holds the reviewer's findings.
+that there were none. In a `review.md` that exists, add the section above
+the earlier ones. No other file holds the reviewer's findings.
 
 A confirmed finding that the work decides something costly to reverse, which
 the developer did not decide in step 2, ends the run: stop as in step 2,

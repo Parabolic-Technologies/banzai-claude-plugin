@@ -24,8 +24,9 @@ Stop before you change anything, say why, and suggest
 - makes a choice that many parts of the code will have to follow;
 - cannot be described in a few sentences before you start.
 
-Never write a `plan.md` here. A plan belongs to `/banzai:feature`, and the
-hook treats a session that wrote one as planned work.
+Never write a `plan.md` here. A plan belongs to `/banzai:feature`,
+`/banzai:auto` and `/banzai:plan`, and the hook treats a session that wrote
+one as planned work.
 
 ## Work
 

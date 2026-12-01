@@ -4,6 +4,28 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.4.0 - 2026-12-01
+
+### Added
+
+- `/banzai:plan <what to build>` prepares planned work and builds nothing.
+  It asks until the request is settled, in up to six dialogs of four
+  questions, writes `requirements.md` and `plan.md`, has an independent
+  reviewer audit the plan and lists the result in its last message. For a
+  request too large for one plan it prints a `/banzai:epic start` command
+  to copy. `/banzai:feature <work>` or `/banzai:auto <work>` then builds
+  the work.
+
+### Changed
+
+- `/banzai:auto <work>` stops before any source change when an earlier plan
+  audit of the work left a blocker open and the request does not decide it.
+- `/banzai:feature <work>` settles a finding that an earlier plan audit of
+  the work left open with you before it asks for your approval.
+- `/banzai:review <work>` keeps the plan audit that `/banzai:plan` or
+  `/banzai:auto` recorded in `review.md`, and stops for a work that has no
+  `report.md`.
+
 ## 1.3.0 - 2026-11-30
 
 ### Added
