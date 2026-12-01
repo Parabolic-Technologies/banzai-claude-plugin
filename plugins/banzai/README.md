@@ -1,8 +1,8 @@
 # Banzai
 
-**Spec-driven development for Claude Code: an independent reviewer checks
-what the AI agent built, and the requirements, the plan, the report and the
-review stay in your repository as Markdown.**
+**Spec-driven development for Claude Code: a plan before the code, an
+independent review after it, and every document kept in your repository as
+Markdown.**
 
 Banzai is a Claude Code plugin for developers who want the agent to work
 from a spec and a plan, want its change checked by a reviewer that did not

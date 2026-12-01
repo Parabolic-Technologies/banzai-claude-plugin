@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 526" width="714" height="526" role="img" aria-labelledby="t d">
+<title id="t">A /banzai:feature session in a terminal, shortened</title>
+<desc id="d">Four steps. 1: the developer types /banzai:feature and what to build. 2: the model reads the code and writes plan.md. 3: the approval dialog quotes the plan, names the file the answer approves, and the developer answers Yes. 4: the model changes the code and the tests, runs npm test, writes report.md and names the review command.</desc>
+<style>@keyframes v0{0%{opacity:1}14%{opacity:0}100%{opacity:0}}.v0{animation:v0 30s step-end infinite}@keyframes v1{0%{opacity:0}14%{opacity:1}28%{opacity:0}100%{opacity:0}}.v1{animation:v1 30s step-end infinite}@keyframes v2{0%{opacity:0}15.67%{opacity:1}28%{opacity:0}100%{opacity:0}}.v2{animation:v2 30s step-end infinite}@keyframes v3{0%{opacity:0}17%{opacity:1}28%{opacity:0}100%{opacity:0}}.v3{animation:v3 30s step-end infinite}@keyframes v4{0%{opacity:0}19.67%{opacity:1}28%{opacity:0}100%{opacity:0}}.v4{animation:v4 30s step-end infinite}@keyframes v5{0%{opacity:0}22.33%{opacity:1}28%{opacity:0}100%{opacity:0}}.v5{animation:v5 30s step-end infinite}@keyframes v6{0%{opacity:0}25%{opacity:1}28%{opacity:0}100%{opacity:0}}.v6{animation:v6 30s step-end infinite}@keyframes v7{0%{opacity:0}28%{opacity:1}52%{opacity:0}100%{opacity:0}}.v7{animation:v7 30s step-end infinite}@keyframes v8{0%{opacity:0}47.33%{opacity:1}52%{opacity:0}100%{opacity:0}}.v8{animation:v8 30s step-end infinite}@keyframes v9{0%{opacity:0}53%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v9{animation:v9 30s step-end infinite}@keyframes v10{0%{opacity:0}54.33%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v10{animation:v10 30s step-end infinite}@keyframes v11{0%{opacity:0}56.67%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v11{animation:v11 30s step-end infinite}@keyframes v12{0%{opacity:0}58%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v12{animation:v12 30s step-end infinite}@keyframes v13{0%{opacity:0}60.33%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v13{animation:v13 30s step-end infinite}@keyframes v14{0%{opacity:0}63.33%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v14{animation:v14 30s step-end infinite}@keyframes v15{0%{opacity:0}66.67%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v15{animation:v15 30s step-end infinite}@keyframes v16{0%{opacity:0}68.33%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v16{animation:v16 30s step-end infinite}@keyframes v17{0%{opacity:0}72%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v17{animation:v17 30s step-end infinite}@keyframes v18{0%{opacity:0}74%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v18{animation:v18 30s step-end infinite}@keyframes v19{0%{opacity:0}76%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v19{animation:v19 30s step-end infinite}@keyframes v20{0%{opacity:0}78%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v20{animation:v20 30s step-end infinite}@keyframes v21{0%{opacity:0}80.67%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v21{animation:v21 30s step-end infinite}@keyframes v22{0%{opacity:0}52%{opacity:1}98.67%{opacity:0}100%{opacity:0}}.v22{animation:v22 30s step-end infinite}@keyframes type{0%{transform:translateX(0)}2%{transform:translateX(0);animation-timing-function:steps(66,end)}10.67%{transform:translateX(557.7px)}100%{transform:translateX(557.7px)}}.type{animation:type 30s linear infinite}.a{opacity:0}@media (prefers-reduced-motion:reduce){.a,.type{animation:none}.still{opacity:1}}</style>
+<rect width="714" height="526" rx="10" fill="#0d1117"/>
+<path d="M0 10a10 10 0 0 1 10-10h694a10 10 0 0 1 10 10v20H0z" fill="#161b22"/>
+<circle cx="20" cy="15" r="5.5" fill="#ff5f57"/><circle cx="39" cy="15" r="5.5" fill="#febc2e"/><circle cx="58" cy="15" r="5.5" fill="#28c840"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+<text x="80" y="20" fill="#9198a1">Human in the loop · /banzai:feature</text>
+<text class="a v0" opacity="0" x="694" y="20" text-anchor="end"><tspan fill="#9198a1">1 of 4 · </tspan><tspan fill="#afd7ff">You ask</tspan></text>
+<text class="a v1" opacity="0" x="694" y="20" text-anchor="end"><tspan fill="#9198a1">2 of 4 · </tspan><tspan fill="#afd7ff">It plans</tspan></text>
+<text class="a v7 still" x="694" y="20" text-anchor="end"><tspan fill="#9198a1">3 of 4 · </tspan><tspan fill="#afd7ff">You approve</tspan></text>
+<text class="a v22" opacity="0" x="694" y="20" text-anchor="end"><tspan fill="#9198a1">4 of 4 · </tspan><tspan fill="#afd7ff">It builds and reports</tspan></text>
+</g>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<g class="a v0" opacity="0">
+<text x="20" y="60"><tspan fill="#afd7ff">❯</tspan></text>
+<text x="36.9" y="60"><tspan fill="#afd7ff">/banzai:feature</tspan><tspan fill="#d0d0d0"> let the greet CLI print the greeting in upper case</tspan></text>
+<rect class="type" x="36.9" y="45" width="565.7" height="22" fill="#0d1117"/>
+<rect class="type" x="36.9" y="47" width="8.45" height="17" fill="#d0d0d0"/>
+</g>
+<g class="a v1" opacity="0"><text x="20" y="60"><tspan fill="#949494">❯</tspan></text><text x="36.9" y="60"><tspan fill="#949494">/banzai:feature let the greet CLI print the greeting in upper case</tspan></text></g>
+<g class="a v2" opacity="0"><text x="20" y="100"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="100"><tspan fill="#d0d0d0" font-weight="bold">Read</tspan><tspan fill="#d0d0d0">(src/greet.mjs)</tspan></text></g>
+<g class="a v3" opacity="0"><text x="36.9" y="120"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="120"><tspan fill="#949494">Read 12 lines</tspan></text></g>
+<g class="a v4" opacity="0"><text x="20" y="160"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="160"><tspan fill="#d0d0d0" font-weight="bold">Write</tspan><tspan fill="#d0d0d0">(documentation/work/261118-greet-upper-case/plan.md)</tspan></text></g>
+<g class="a v5" opacity="0"><text x="36.9" y="180"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="180"><tspan fill="#949494">Wrote 34 lines to documentation/work/261118-greet-upper-case/plan.md</tspan></text></g>
+<g class="a v6" opacity="0"><text x="20" y="220"><tspan fill="#d0d0d0">●</tspan></text><text x="36.9" y="220"><tspan fill="#d0d0d0" font-weight="bold">Bash</tspan><tspan fill="#d0d0d0">(: banzai-request-approval 261118-greet-upper-case)</tspan></text></g>
+<g class="a v6" opacity="0"><text x="36.9" y="240"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="240"><tspan fill="#949494">Waiting…</tspan></text></g>
+<g class="a v7 still">
+<text x="20.0" y="60" fill="#d0d0d0">●</text>
+<text x="36.9" y="60" fill="#d0d0d0">Bash(: banzai-request-approval 261118-greet-upper-case)</text>
+<text x="36.9" y="80" fill="#949494">⎿  Waiting…</text>
+<line x1="20" x2="694" y1="115" y2="115" stroke="#afd7ff" stroke-width="1"/>
+<text x="28.4" y="140" fill="#afd7ff" font-weight="bold">Bash command</text>
+<text x="28.4" y="160" fill="#949494">Show the developer the plan approval dialog</text>
+<line x1="20" x2="694" y1="175" y2="175" stroke="#4e4e4e" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28.4" y="200" fill="#d0d0d0">: banzai-request-approval 261118-greet-upper-case</text>
+<line x1="20" x2="694" y1="215" y2="215" stroke="#4e4e4e" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28.4" y="240" fill="#949494">│</text>
+<text x="45.3" y="240" fill="#ffd700">Adds an option to the greet CLI that prints the greeting in upper case.</text>
+<text x="28.4" y="260" fill="#949494">│</text>
+<text x="45.3" y="260" fill="#ffd700">- The option works before or after the name; it is dropped from args.</text>
+<text x="28.4" y="280" fill="#949494">│</text>
+<text x="45.3" y="280" fill="#ffd700">- Upper case covers the whole greeting, the name included.</text>
+<text x="28.4" y="300" fill="#949494">│</text>
+<text x="45.3" y="300" fill="#ffd700">- greet() keeps its signature; only the CLI path upper-cases.</text>
+<text x="28.4" y="320" fill="#949494">│</text>
+<text x="45.3" y="320" fill="#ffd700">Approval requested for work "261118-greet-upper-case".</text>
+<text x="28.4" y="340" fill="#949494">│</text>
+<text x="45.3" y="340" fill="#ffd700">Allowing this command approves these files until one of them changes:</text>
+<text x="28.4" y="360" fill="#949494">│</text>
+<text x="62.2" y="360" fill="#ffd700">• documentation/work/261118-greet-upper-case/plan.md</text>
+<text x="28.4" y="380" fill="#949494">│</text>
+<text x="45.3" y="380" fill="#ffd700">Not approved until the developer allows it here. <tspan opacity="0.6">[plugin:banzai]</tspan></text>
+<text x="28.4" y="420" fill="#d0d0d0">Do you want to proceed?</text>
+<text x="28.4" y="440" fill="#afd7ff">❯</text>
+<text x="45.3" y="440" fill="#949494">1.</text>
+<text x="70.6" y="440" fill="#afd7ff">Yes</text>
+<text x="45.3" y="460" fill="#949494">2.</text>
+<text x="70.6" y="460" fill="#d0d0d0">No</text>
+<text x="28.4" y="500" fill="#949494">Esc to cancel · Tab to amend</text>
+</g>
+<rect class="a v8" opacity="0" x="22" y="425" width="84" height="21" rx="3" fill="#afd7ff" fill-opacity="0.22"/>
+<g class="a v9" opacity="0"><text x="20" y="60"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="60"><tspan fill="#d0d0d0" font-weight="bold">Update</tspan><tspan fill="#d0d0d0">(src/greet.mjs)</tspan></text></g>
+<g class="a v10" opacity="0"><text x="36.9" y="80"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="80"><tspan fill="#949494">Added 7 lines, removed 1 line</tspan></text></g>
+<g class="a v11" opacity="0"><text x="20" y="100"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="100"><tspan fill="#d0d0d0" font-weight="bold">Update</tspan><tspan fill="#d0d0d0">(tests/greet.test.mjs)</tspan></text></g>
+<g class="a v12" opacity="0"><text x="36.9" y="120"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="120"><tspan fill="#949494">Added 24 lines</tspan></text></g>
+<g class="a v13" opacity="0"><text x="20" y="140"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="140"><tspan fill="#d0d0d0" font-weight="bold">Bash</tspan><tspan fill="#d0d0d0">(npm test)</tspan></text></g>
+<g class="a v14" opacity="0"><text x="36.9" y="160"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="160"><tspan fill="#949494"># pass 6</tspan></text></g>
+<g class="a v14" opacity="0"><text x="62.2" y="180"><tspan fill="#949494"># fail 0</tspan></text></g>
+<g class="a v15" opacity="0"><text x="20" y="200"><tspan fill="#3fb950">●</tspan></text><text x="36.9" y="200"><tspan fill="#d0d0d0" font-weight="bold">Write</tspan><tspan fill="#d0d0d0">(documentation/work/261118-greet-upper-case/report.md)</tspan></text></g>
+<g class="a v16" opacity="0"><text x="36.9" y="220"><tspan fill="#949494">⎿</tspan></text><text x="62.2" y="220"><tspan fill="#949494">Wrote 41 lines to documentation/work/261118-greet-upper-case/report.md</tspan></text></g>
+<g class="a v17" opacity="0"><text x="20" y="260"><tspan fill="#f0f6fc">●</tspan></text></g>
+<g class="a v17" opacity="0"><text x="36.9" y="260"><tspan fill="#d0d0d0">I added the --upper option. </tspan><tspan fill="#afd7ff">node src/greet.mjs --upper Ann</tspan><tspan fill="#d0d0d0"> prints</tspan></text></g>
+<g class="a v17" opacity="0"><text x="36.9" y="280"><tspan fill="#afd7ff">HELLO, ANN!</tspan><tspan fill="#d0d0d0">, and </tspan><tspan fill="#afd7ff">npm test</tspan><tspan fill="#d0d0d0"> passes all 6 tests.</tspan></text></g>
+<g class="a v18" opacity="0"><text x="36.9" y="320"><tspan fill="#d0d0d0">You approved the plan before any source was changed.</tspan></text></g>
+<g class="a v19" opacity="0"><text x="36.9" y="360"><tspan fill="#d0d0d0">The work is in documentation/work/261118-greet-upper-case/</tspan></text></g>
+<g class="a v19" opacity="0"><text x="36.9" y="380"><tspan fill="#d0d0d0">(plan.md and report.md). Nothing is staged or committed.</tspan></text></g>
+<g class="a v20" opacity="0"><text x="36.9" y="420"><tspan fill="#d0d0d0">For an independent review, run</tspan></text></g>
+<g class="a v20" opacity="0"><text x="36.9" y="440"><tspan fill="#afd7ff">/banzai:review 261118-greet-upper-case</tspan></text></g>
+<g class="a v21" opacity="0"><text x="20" y="490"><tspan fill="#afd7ff">❯</tspan></text><rect x="36.9" y="477" width="8.45" height="17" fill="#d0d0d0"/></g>
+</g>
+</svg>
