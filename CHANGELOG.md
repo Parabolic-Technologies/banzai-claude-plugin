@@ -4,6 +4,14 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.4.1 - 2026-12-01
+
+### Changed
+
+- `/banzai:plan` marks the option it recommends in each question, and words
+  every option in the language you write in.
+- `/banzai:epic next` also names `/banzai:auto` for building a package.
+
 ## 1.4.0 - 2026-12-01
 
 ### Added

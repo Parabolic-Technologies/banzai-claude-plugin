@@ -1076,12 +1076,38 @@ the first audit had not reported, before any source change; its sections
 went above the earlier one, which it left as it was. Each session of
 `/banzai:plan` wrote and corrected the documents with a file tool, changed
 no source, and ran as the plugin's command.
+Seen the same day in a session of the owner in the desktop app, Claude Code
+2.1.331, Opus 5.5, on a request written in Ukrainian: one dialog, the epic
+question, in Ukrainian but with the three options under the English labels
+the text gave, `An epic` first and no mark on it. On that answer the
+session wrote no file and printed the command. `/banzai:epic start` with
+that command did not ask about the epic again: it asked seven other
+questions in two dialogs, wrote the brief, the tracker and the log, and
+named `/banzai:feature` for the first package. The owner typed
+`/banzai:auto` with the same request instead, and it built the package:
+five plan audit findings corrected before any source change, then a `pass`
+with two `minor` findings left open.
+That session led to two corrections of the text, by the owner's word. The
+command now names its options and gives no fixed labels: the recommended
+option comes first with `(Recommended)` at the end of its label, or that
+word in the developer's language, and every label is worded in the
+language the developer writes in. And `/banzai:epic next` adds, below the
+command it prints, that `/banzai:auto` with the same request builds the
+package with no approval step; the epic's text had named `/banzai:feature`
+and `/banzai:fix` only.
+Seen with the new text in two terminal sessions, Claude Code 2.1.333,
+Sonnet, permission mode `auto`: a request of six parts typed in Ukrainian
+got the three options in Ukrainian, the epic first with `(Recommended)` at
+the end of its label, wrote no file and printed the command; and
+`/banzai:epic next` on an epic of two packages printed the
+`/banzai:feature` command and the line about `/banzai:auto`. One run of the
+eval case with the new text passed all eleven graders, 43 seconds and 0.18
+USD.
 Not checked: a third dialog, and so the question that ends the dialogs and
 the limit of six, which no session reached; a finding that needs the
 developer's choice, and so the stop of `/banzai:auto <work>` at an open
-blocker; `/banzai:plan <work>` on an existing work; whether `/banzai:epic
-start` asks again what the printed command answers; Opus and Haiku; the
-desktop app.
+blocker; `/banzai:plan <work>` on an existing work; Haiku; on Opus and in
+the desktop app, the new option labels and anything past the epic question.
 
 ## 2026-12-01: The commands keep no record of an agent's mistakes
 

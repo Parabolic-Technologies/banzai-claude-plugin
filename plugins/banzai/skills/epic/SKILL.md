@@ -10,9 +10,9 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
 Request: $ARGUMENTS
 
 An epic is large work split into stages and packages. Each package is later
-built as its own `/banzai:feature` or `/banzai:fix`. This command keeps the
-epic's documents; it builds nothing, changes no source file and writes only
-under `documentation/epics/`.
+built as its own `/banzai:feature`, `/banzai:auto` or `/banzai:fix`. This
+command keeps the epic's documents; it builds nothing, changes no source
+file and writes only under `documentation/epics/`.
 
 `documentation/epics/<epic>/` holds three files:
 
@@ -59,7 +59,7 @@ their brief.
 3. Ask a second dialog, again of four questions at most, when questions of
    that kind still stand after the first answers or an answer opened a new
    one. Two dialogs are the limit. Decide the rest yourself: a detail of one
-   package is asked later by that package's own `/banzai:feature`, and a
+   package is asked later by the command that plans that package, and a
    question that no package waits for goes under "Open questions" in the
    tracker. Do not ask for an approval of the plan: nothing is built from a
    brief until the owner starts a package, and the brief changes at their
@@ -102,7 +102,8 @@ Writes nothing.
    an epic package: `/banzai:feature P7 of
    documentation/epics/<epic>/brief.md: <what to build>` for most packages,
    and `/banzai:fix` with the same request for a small one with no new
-   behaviour.
+   behaviour. Add in one line that `/banzai:auto` with the same request
+   builds the package with no approval step.
 
 ## `record [epic] <entry>`
 

@@ -58,10 +58,11 @@ A request is too large for one plan when it has two or more parts that
 could each be built and checked on its own, each with requirements of its
 own, or when it decides more than one thing that is costly to reverse
 (step 5 names the kinds). When you see that, ask about it first, in a
-dialog of its own: name the parts in the question and offer `An epic`,
-`The first part only` and `One plan`, the one you recommend first.
+dialog of its own: name the parts in the question and offer three options,
+an epic, the first part only and one plan. Step 3 says how to order, mark
+and word the options.
 
-- `An epic`: write no file. Reply with the parts you saw and with this
+- An epic: write no file. Reply with the parts you saw and with this
   command, filled in, for the developer to copy into this session or a new
   one. Then stop.
 
@@ -74,9 +75,9 @@ dialog of its own: name the parts in the question and offer `An epic`,
   Parts seen so far: <part>; <part>; <part>
   ```
 
-- `The first part only`: plan that part. The other parts go under "Out of
+- The first part only: plan that part. The other parts go under "Out of
   scope" in the plan, and your last message names them.
-- `One plan`: go on.
+- One plan: go on.
 
 ## 3. Questions
 
@@ -91,19 +92,22 @@ request that leaves nothing of substance open gets no dialog.
 
 Use the session's question dialog (the `AskUserQuestion` tool): four
 questions at most in a dialog, the ones that change the most of the plan
-first, each with the options that differ and the one you recommend first.
-The developer sees the dialog alone, so each question and its options carry
-what is needed to answer. Ask in the language the developer writes in. Put
-into one dialog only questions whose answers do not depend on each other; a
-question that depends on an answer waits for the next dialog.
+first, each with the options that differ. Put the option you recommend
+first and end its label with `(Recommended)`, or with that word in the
+developer's language. The developer sees the dialog alone, so each question
+and its options carry what is needed to answer. Ask in the language the
+developer writes in, and word every option's label in it too, the options
+this file names included. Put into one dialog only questions whose answers
+do not depend on each other; a question that depends on an answer waits for
+the next dialog.
 
 Go on with another dialog while questions of substance stand: an answer
 often opens the next one. Six dialogs are the limit. In the third, the
 fourth and the fifth dialog, the last question asks whether to go on, with
-the options `Keep asking` and `Write the plan`, and `An epic` as a third
-when the answers have added parts (step 2). After `Write the plan`, and
-after the sixth dialog, each question that still stands becomes your own
-choice.
+two options, to keep asking and to write the plan, and an epic as a third
+when the answers have added parts (step 2). After the developer chooses to
+write the plan, and after the sixth dialog, each question that still stands
+becomes your own choice.
 
 Write no file while the questions run. Where the session has no such
 dialog, or nobody answers it, reply with the questions as a numbered list,

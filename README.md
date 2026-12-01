@@ -312,10 +312,11 @@ plan first.
 
 `/banzai:epic` keeps track of work that is too large for one plan. The work
 is split into stages and packages, and each package is then built with its
-own `/banzai:feature` or `/banzai:fix`. Bring your own plan, or give only
-the goal: the command asks a few questions, writes the plan and shows it,
-and you change it by saying what to change. It keeps the epic's plan,
-tracker and log in `documentation/epics/<epic>/` and changes no source file.
+own `/banzai:feature`, `/banzai:auto` or `/banzai:fix`. Bring your own
+plan, or give only the goal: the command asks a few questions, writes the
+plan and shows it, and you change it by saying what to change. It keeps the
+epic's plan, tracker and log in `documentation/epics/<epic>/` and changes
+no source file.
 
 | Mode              | What it does                                                         |
 | ----------------- | -------------------------------------------------------------------- |
