@@ -2,8 +2,8 @@
 
 Decisions about the plugin's own development that are costly to reverse or
 not obvious. Each entry gives the decision, the reason and what was rejected.
-The observations behind them were made on Claude Code 2.1.326 and 2.1.327,
-in the terminal client.
+Unless an entry says otherwise, the observations behind them were made on
+Claude Code 2.1.326 and 2.1.327, in the terminal client.
 
 ## 2026-11-17: The approval click is the hook's answer to a no-op shell command
 
@@ -164,6 +164,21 @@ its project. Before, it was lost, and every source write there asked. A work
 that such a command names is not looked up: its first source write is denied
 until the approval command is run for it. A session has one project; a
 second one that it reaches is outside the gate.
+Since 2026-12-07 the shell call that brings such a session into its project
+is not counted as a change. It began before a project was found, so nothing
+was kept to compare it with, and until then every session started above a
+project opened with a notice about a call that could not be compared. A
+session that started in its project and lost its state still counts such a
+call. Seen on Claude Code 2.1.337 in headless sessions: the host reports the
+new working directory when the call ends, the hook of 1.4.1 refused the next
+command, and the changed hook gave no notice. A call that ran beside it and
+ends later is not counted either: the session keeps a mark until its next
+shell or MCP call starts. That part was checked with the hook's events, not
+in a session. Not covered: such a call that ends after the next one started.
+Since the same day a `Documentation/` directory in another case is read as
+`documentation/` for the project's documents. A file system that does not
+tell cases apart found the project there before, and then the plan could be
+neither written nor approved.
 
 ## 2026-11-17: Names
 
@@ -249,6 +264,10 @@ hashed file: changing them ends the approval. The host's dialog shows up to
 twelve rows of a hook's text, its own first row included, fewer in a short
 terminal, and folds the rest. At 80 columns a row holds 72 characters, so
 five such lines, the hook's other three rows and three file names fit.
+Seen again on Claude Code 2.1.337 in a terminal of 80 columns: twelve rows
+are shown whole; with a fourth file name the host shows eleven and "… (+2
+more lines)", which hides that name and the hook's last line; a terminal of
+24 rows shows ten.
 Seen on 2026-11-20 in the desktop app: its dialog shows about three rows of
 the hook's text above a scroll bar, drops the line breaks, and names its
 buttons "Allow once" and "Deny". So the quoted lines come first in the
@@ -373,6 +392,12 @@ to reverse, and names `/banzai:feature`. One such decision that a single
 question settles goes into the dialog instead, and the developer's answer
 decides it; with no dialog the command stops. After that it asks nothing and
 reports in its last message.
+Since 2026-12-07 the text says that this answer accepts the decision's
+record, which is written before the plan. The plan guide asks for an
+accepted record and the design guide for the developer's yes to the record
+itself, and the command said neither. Since the same day a plan audit that
+cannot start is done by the session and reported as not independent, as the
+change audit already was.
 Two audits take the place of the developer's reading: one of the plan before
 any source change, one of the finished change. Each runs as a hidden skill
 with `context: fork` and the plugin's own agent, which has no file-writing
@@ -781,7 +806,6 @@ relative path, and none breaks the rule. The check reads `import` and
 `export ... from` statements and `import()` calls. It does not see a
 module loaded through `createRequire`, or a `package.json` in that
 directory.
-Not checked: the lint job on GitHub.
 
 ## 2026-11-30: `setup` shows how to check a dependency rule the project states
 

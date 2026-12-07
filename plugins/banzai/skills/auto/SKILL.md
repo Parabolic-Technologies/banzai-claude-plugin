@@ -102,9 +102,15 @@ section as the guide says: your last message quotes it, and it is what the
 developer approves if they later type `/banzai:feature <work>`. Do not run
 the approval command: this work needs none.
 
-Steps 3 and 4 write `requirements.md` and `plan.md` and nothing else. Change
-no source or test file before step 5 has ended: the reviewer is told that
-nothing is built yet and checks the plan against the code as it is.
+A decision that the developer settled in the dialog of step 2 gets its
+decision record before the plan. Guide: `design.md`. The answer in the
+dialog is the acceptance that guide asks for: give the record the status
+Accepted and do not ask again.
+
+Steps 3 and 4 write `requirements.md`, `plan.md` and such a record, and
+nothing else. Change no source or test file before step 5 has ended: the
+reviewer is told that nothing is built yet and checks the plan against the
+code as it is.
 
 ## 5. Plan review
 
@@ -116,7 +122,10 @@ decide it, stop as in step 2, before any source change, and name
 
 Call the Skill tool with the skill `banzai:audit` and the args
 `plan <work>`, with nothing added: it starts a reviewer that has not seen
-this conversation. Wait for its findings before you do anything else.
+this conversation. Wait for its findings before you do anything else. When
+the Skill call fails, audit the plan yourself against `requirements.md` and
+the code, and say in `review.md` and in your last message that this audit
+was not independent.
 
 Check every finding yourself: read the lines it cites. Drop a finding you
 cannot confirm, and keep it for your last message. Correct `requirements.md`

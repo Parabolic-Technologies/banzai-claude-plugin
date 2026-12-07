@@ -143,10 +143,11 @@ function onSessionStart(payload, root, session) {
 function onExpansion(payload, root) {
   const entry = payload.command_source === 'plugin' ? ENTRY_COMMANDS[payload.command_name] : null;
   if (!entry) return null;
-  // The developer may type the work as its name or as its path, with quotes or
-  // a comma around it. The exact word wins when it names a work itself.
+  // The developer may type the work as its name, its path or its plan's path,
+  // in quotes or with a comma. The exact word wins when it names a work itself.
   const first = String(payload.command_args || '').trim().split(/\s+/)[0];
-  const plain = first.replace(/^[`'"]+|[`'",.;:]+$/g, '').replace(/^(\.\/)?documentation\/work\//, '').replace(/\/+$/, '');
+  const typed = first.replace(/^[`'"]+|[`'",.;:]+$/g, '');
+  const plain = ((root && path.isAbsolute(typed) && relativeTo(root, typed)) || typed).replace(/^(\.\/)?documentation\/work\//i, '').replace(/\/+$/, '').replace(/\/plan\.md$/, '');
   // Typed before a project is found, the command names no work.
   const work = (entry === 'feature' && root && [first, plain].find((name) => isWork(root, name))) || null;
   updateSession(payload.session_id, (session) => Object.assign(session, { entry, work, cleared: work }));
@@ -225,6 +226,8 @@ function recordCall(payload, root, request) {
 // Before a shell or MCP call. A step's `request` is what the developer's
 // answer will mean.
 function onToolCall(payload, root, session) {
+  // A call that starts in the project is followed: one with no entry counts.
+  if (session.arrived) session = updateSession(payload.session_id, (current) => { current.arrived = false; });
   // Where every change passes, none waits for the developer any longer.
   if (session.unapproved.length && isOpen(session)) session = updateSession(payload.session_id, (current) => { current.unapproved = []; });
   const isShell = payload.tool_name === 'Bash';
@@ -289,8 +292,9 @@ function onAfterTool(payload, root) {
   const notes = pending && payload.is_interrupt !== true ? settleAnswer(pending, root, sessionId) : [];
 
   // A call with no entry was not compared: the session was open when it
-  // started, or its state was lost or removed.
-  const changed = pending ? changedSource(root, pending.before).map(printable) : [NOT_COMPARED];
+  // started, or its state was lost or removed. One that began above the
+  // project is no change.
+  const changed = pending ? changedSource(root, pending.before).map(printable) : readSession(sessionId).arrived ? [] : [NOT_COMPARED];
   if (!changed.length || standing(root, readSession(sessionId)).ok) return notes.length ? context(event, notes.join('\n')) : null;
   updateSession(sessionId, (session) => {
     session.unapproved = [...new Set([...session.unapproved, ...changed])].sort().slice(0, MAX_UNAPPROVED);
@@ -313,7 +317,11 @@ function handle(payload) {
     const target = payload.hook_event_name === 'PreToolUse' ? targetOf(payload) : null;
     root = findRoot(process.env.CLAUDE_PROJECT_DIR) || findRoot(payload.cwd) || findRoot(target && path.dirname(target));
     if (!root) return payload.hook_event_name === 'UserPromptExpansion' ? onExpansion(payload, null) : null;
-    session = updateSession(sessionId, (current) => { current.root = root; });
+    // A session started above the project reaches it with the call that moved
+    // the working directory. It and the calls beside it began outside the gate.
+    const arrived = payload.hook_event_name.startsWith('PostToolUse') && !FILE_TOOLS.has(payload.tool_name) && !findRoot(process.env.CLAUDE_PROJECT_DIR);
+    session = updateSession(sessionId, (current) => Object.assign(current, { root, arrived }));
+    if (arrived) return null;
   }
   switch (payload.hook_event_name) {
     case 'SessionStart':

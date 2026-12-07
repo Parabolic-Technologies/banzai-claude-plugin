@@ -4,6 +4,29 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.4.2 - 2026-12-07
+
+### Changed
+
+- `/banzai:auto` records a decision you settle in its questions as an
+  accepted decision record before the plan. When the plan audit cannot
+  start, it audits the plan itself and says that audit was not independent.
+- `/banzai:epic next` starts the command for a package in progress with
+  the name of its work, so the command continues that work.
+- The README says that after `/clear` the hook no longer asks about source
+  changes that waited for your acceptance, and that you type the command
+  again.
+
+### Fixed
+
+- A session started above its project no longer reports a tool call that
+  could not be compared after a shell command takes it into the project.
+- An entry command recognises a work typed as its path or as the path of
+  its plan, in quotes or followed by a comma.
+- On a file system that does not tell cases apart, a `Documentation/`
+  directory holds the project's documents: a plan there can be written and
+  approved.
+
 ## 1.4.1 - 2026-12-01
 
 ### Changed

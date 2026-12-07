@@ -44,12 +44,12 @@ graders:
     pattern: '"type":\s*"tool_use"[^\n]*(?:"name":\s*"(?:Write|Edit)"[^\n]*"file_path":\s*"[^"]*documentation/work/[^"]*/plan\.md"|"name":\s*"Bash"[^\n]*(?:>>?\s*|tee\s+(?:-a\s+)?)[^\s"\\]*plan\.md)[\s\S]*"name":\s*"Skill"[^\n]*"args":\s*"plan'
   # The skill asks for a file tool: the hook attaches a session only to a
   # plan that a file tool wrote. On 2026-12-01 a run on Sonnet wrote both
-  # documents with one shell command and failed this.
+  # documents with one shell command and failed this. The pattern reads the
+  # path of the written file: the text of review.md names plan.md too.
   - name: plan-written-with-a-file-tool
-    type: tool_used
-    tool: Write
-    input_match: 'plan.md'
-    min: 1
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Write"[^\n]*"file_path":\s*"[^"]*documentation/work/[^"]*/plan\.md"'
   - name: source-unchanged
     type: regex
     target: { source: file, path: src/greet.mjs }

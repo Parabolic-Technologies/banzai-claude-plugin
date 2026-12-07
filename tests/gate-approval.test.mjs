@@ -48,6 +48,12 @@ test('the approval dialog quotes the plan\'s "For approval" section, and a plan 
   }
   plan(`\n## for approval\n${`\n${'x'.repeat(72)}`.repeat(5)}\n`);
   assert.equal(shell(root, `${COMMAND} demo`).decision, 'ask', 'five lines fit');
+  for (const heading of ['# Notes', '### Detail']) {
+    plan(`\n## For approval\n\nAdds a --shout flag.\n\n${heading}\n\n- Hidden.\n`);
+    const cut = shell(root, `${COMMAND} demo`);
+    assert.equal(cut.decision, 'ask', heading);
+    assert.doesNotMatch(cut.reason, /Notes|Detail|Hidden/, `"${heading}" ends the section`);
+  }
 });
 
 test('"Yes" creates the record and source writes pass', () => {
@@ -229,6 +235,21 @@ test('a new session that names approved work in /banzai:feature passes', () => {
   assert.equal(write(root, 'src/a.js', { session_id: 's2' }).decision, null);
   put(root, 'documentation/work/demo/plan.md', 'changed\n' + SUMMARY);
   assert.equal(write(root, 'src/a.js', { session_id: 's2' }).decision, 'deny');
+});
+
+test('approved work may be named by its path or by the path of its plan', () => {
+  const root = plannedRepo();
+  approve(root, 'demo');
+  const names = [path.join(root, 'documentation/work/demo'), `${root}/documentation/work/demo/`, 'documentation/work/demo/plan.md', './documentation/work/demo'];
+  names.forEach((name, index) => {
+    const session = { session_id: `n${index}` };
+    entry(root, 'banzai:feature', `${name} continue`, session);
+    assert.equal(write(root, 'src/a.js', session).decision, null, name);
+  });
+  // A work of the same name in another project is not this one.
+  const session = { session_id: 'other' };
+  entry(root, 'banzai:feature', `${path.join(path.dirname(root), 'elsewhere/documentation/work/demo')} continue`, session);
+  assert.equal(write(root, 'src/a.js', session).decision, 'deny');
 });
 
 test('the session approval does not outrank planned work', () => {

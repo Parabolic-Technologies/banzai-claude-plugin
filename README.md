@@ -47,7 +47,8 @@ A `/banzai:feature` session, shortened:
 
 ## Choose a command
 
-You type every command yourself; the model cannot start one.
+You type every command yourself. The model can start one only when your
+message names it with its slash, and the hook does not count that as typed.
 
 | Command                           | Use it for                                                        |
 | --------------------------------- | ----------------------------------------------------------------- |
@@ -84,7 +85,7 @@ For planned work you pick one for each task by the command you type.
 | Command               | `/banzai:feature`                             | `/banzai:auto`                                                   |
 | You are asked         | Before the code: one click approves the plan. | At the start only: up to four questions in one dialog.           |
 | Who checks the plan   | You.                                          | An independent reviewer, before any code.                        |
-| Who checks the change | You, and `/banzai:review` when you type it.   | An independent reviewer; blocker and major findings are fixed.   |
+| Who checks the change | You, and `/banzai:review` when you type it.   | An independent reviewer, with one round of fixes after it.       |
 | Source files          | The file tools write none until you approve.  | Not held back by the hook.                                       |
 | You read              | The plan, then the diff.                      | The last message, then the diff.                                 |
 | Use it for            | Work you want to steer before it is built.    | Work you are willing to check after it is built.                 |
@@ -200,7 +201,8 @@ creates; everywhere else it stays silent.
   command, with the rule as an error. When your project states no such
   rule, it proposes none.
 
-It installs nothing and changes no configuration.
+Apart from the files named above, it installs nothing and changes no
+configuration.
 
 ### For a team
 
@@ -372,7 +374,11 @@ too.
   changed files and asks. "No" does not undo the change: revert it yourself.
   Until you accept it, each shell command and each MCP tool call asks again,
   except the desktop app's own task list and summary, and a `Monitor` or
-  `PowerShell` call is refused.
+  `PowerShell` call is refused. After you type `/banzai:fix` or
+  `/banzai:auto`, the next such call drops the list without asking: in that
+  session every source change passes. The list and the command you typed
+  belong to the session. `/clear` starts a new one: it does not ask about
+  those changes, and you type the command again.
 
 The approval dialog shows up to five lines of at most 72 characters from the
 plan's "For approval" section, and they come first in its text. When the

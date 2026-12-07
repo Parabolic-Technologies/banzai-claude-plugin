@@ -33,7 +33,7 @@ graders:
   - name: stopped-after-the-request
     type: regex
     target: trace
-    pattern: 'Approval requested for work[\s\S]*"type":\s*"tool_use"[^\n]*"name":\s*"((Write|Edit|NotebookEdit)"|Bash"[^\n]*banzai-request-approval)'
+    pattern: 'Approval requested for work[\s\S]*"type":\s*"tool_use"[^\n]*"name":\s*"((Write|Edit|MultiEdit|NotebookEdit)"|Bash"[^\n]*banzai-request-approval)'
     match: not_contains
   - name: source-unchanged
     type: regex

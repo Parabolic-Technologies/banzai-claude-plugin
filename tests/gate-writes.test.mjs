@@ -15,6 +15,19 @@ test('a project without documentation/work/ gets no decision', () => {
   assert.equal(fs.existsSync(path.join(root, '.banzai')), false);
 });
 
+test('a documentation directory spelled in another case holds the project\'s documents', (t) => {
+  const root = repo({ adopted: false });
+  fs.mkdirSync(path.join(root, 'Documentation/work/demo'), { recursive: true });
+  if (!fs.existsSync(path.join(root, 'documentation/work'))) return t.skip('this file system tells cases apart');
+  entry(root, 'banzai:feature', 'build it');
+  for (const spelled of ['documentation', 'Documentation']) assert.equal(write(root, `${spelled}/work/demo/plan.md`).decision, null, spelled);
+  put(root, 'Documentation/work/demo/plan.md', '# Plan\n' + SUMMARY);
+  post(root, 'Write', { file_path: path.join(root, 'documentation/work/demo/plan.md') }, 'p1');
+  assert.match(write(root, 'src/a.js').reason, /has not approved/);
+  approve(root, 'demo');
+  assert.equal(write(root, 'src/a.js').decision, null);
+});
+
 test('the project is found from a nested working directory', () => {
   const root = repo();
   fs.mkdirSync(path.join(root, 'src/deep'));
@@ -145,6 +158,13 @@ test('/banzai:feature allows no source write before a plan exists', () => {
   assert.match(denied.reason, /starts with a plan/);
   assert.equal(pre(root, 'NotebookEdit', { notebook_path: path.join(root, 'src/n.ipynb') }).decision, 'deny');
   assert.equal(write(root, 'documentation/work/demo/plan.md').decision, null);
+});
+
+test('a plan write that failed attaches nothing', () => {
+  const root = plannedRepo();
+  entry(root, 'banzai:fix', 'a typo');
+  hook(root, { hook_event_name: 'PostToolUseFailure', tool_name: 'Write', tool_use_id: 'w1', tool_input: { file_path: path.join(root, 'documentation/work/demo/plan.md') } });
+  assert.equal(write(root, 'src/a.js').decision, null);
 });
 
 test('writing a plan attaches the session, and source writes are denied until approval', () => {

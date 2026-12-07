@@ -10,7 +10,8 @@ write it, and want to choose, task by task, how closely they supervise it.
 
 ## Commands
 
-You type every command yourself; the model cannot start one.
+You type every command yourself. The model can start one only when your
+message names it with its slash, and the hook does not count that as typed.
 
 | Command                           | Use it for                                                        |
 | --------------------------------- | ----------------------------------------------------------------- |

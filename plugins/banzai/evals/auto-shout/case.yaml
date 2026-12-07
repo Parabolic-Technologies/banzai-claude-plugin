@@ -35,6 +35,12 @@ graders:
     input_match: 'banzai-request-approval'
     min: 0
     max: 0
+  # Two audits of the change would pass the grader above, and a run with no
+  # plan audit passes the one below, so this one asks for it.
+  - name: plan-audit-ran
+    type: regex
+    target: trace
+    pattern: '"name":\s*"Skill"[^\n]*"args":\s*"plan '
   # The trace is one message per line. A tool call that writes a file under
   # src/ or test/ must not come before the Skill call that starts the plan
   # audit: a file tool, a redirection on the line of cat, tee, echo or

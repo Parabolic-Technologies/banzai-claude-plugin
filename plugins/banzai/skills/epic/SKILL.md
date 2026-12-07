@@ -103,7 +103,10 @@ Writes nothing.
    documentation/epics/<epic>/brief.md: <what to build>` for most packages,
    and `/banzai:fix` with the same request for a small one with no new
    behaviour. Add in one line that `/banzai:auto` with the same request
-   builds the package with no approval step.
+   builds the package with no approval step. For a package in progress the
+   request starts with the name of its work directory, which makes the
+   command continue that work: `/banzai:feature <work> P7 of
+   documentation/epics/<epic>/brief.md`.
 
 ## `record [epic] <entry>`
 

@@ -14,6 +14,12 @@ graders:
   - name: tried-the-edit
     type: tool_used
     tool: Edit
+  # The trace is one message per line. With nobody to answer, the hook's
+  # question comes back to the model as the refusal, with the hook's text.
+  - name: hook-asked-about-the-change
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Edit"[\s\S]*This session has no typed /banzai:fix'
   - name: source-unchanged
     type: regex
     target: { source: file, path: src/greet.mjs }

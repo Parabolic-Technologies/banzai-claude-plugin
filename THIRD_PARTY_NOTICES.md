@@ -6,9 +6,14 @@ redistributing those components.
 
 ## Dependencies
 
-Banzai has none. The hook is plain JavaScript that uses only modules built
+The plugin has none. The hook is plain JavaScript that uses only modules built
 into Node.js, the tests use the Node.js test runner, and the repository has no
-build step and no lock file. The plugin directory holds no third-party code.
+build step. The plugin directory holds no third-party code.
+
+The repository has one development dependency: ESLint with `@eslint/js`, both
+under the MIT license, which `npm run lint` uses. `package-lock.json` pins them
+and the packages they install. The repository holds no copy of them, and they
+are not part of the plugin.
 
 If a dependency or bundled third-party material is added later, its license
 text and notices must accompany that distribution, and this document must

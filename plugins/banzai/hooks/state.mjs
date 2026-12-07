@@ -97,8 +97,12 @@ export function isState(root, target) {
   return folded === RECORDS_DIR || folded.startsWith(`${RECORDS_DIR}/`);
 }
 
+// A file system that does not tell cases apart finds `Documentation/work/` as
+// the project's directory and reports that spelling: read it as lower case.
+const folded = (rel) => rel.replace(/^documentation(\/work)?(?=\/|$)/i, (dir) => dir.toLowerCase());
+
 export function isFree(rel) {
-  return rel.startsWith('documentation/') || FREE_FILES.has(rel);
+  return folded(rel).startsWith('documentation/') || FREE_FILES.has(rel);
 }
 
 // Source, for the comparison around a tool call: not free and not under .banzai/.
@@ -106,7 +110,7 @@ const isSource = (rel) => !isFree(rel) && !rel.normalize('NFKC').toLowerCase().s
 
 // The work name when `rel` is that work's plan file.
 export function planOwner(rel) {
-  const match = /^documentation\/work\/([^/]+)\/plan\.md$/.exec(rel);
+  const match = /^documentation\/work\/([^/]+)\/plan\.md$/.exec(folded(rel));
   return match && SLUG.test(match[1]) ? match[1] : null;
 }
 
@@ -114,7 +118,7 @@ export function planOwner(rel) {
 export function isWork(root, work) {
   if (!SLUG.test(work || '')) return false;
   const dir = path.join(root, WORK_DIR, work);
-  return isDir(dir) && relativeTo(root, dir) === `${WORK_DIR}/${work}`;
+  return isDir(dir) && folded(relativeTo(root, dir) || '') === `${WORK_DIR}/${work}`;
 }
 
 function hashFile(root, rel) {
@@ -232,6 +236,7 @@ const sessionPath = (sessionId, suffix) => path.join(dataDir(), `${sessionName(s
 //   work       the work this session is attached to
 //   cleared    the work the developer named or approved in this session
 //   unapproved source files that tool calls changed without approval
+//   arrived    a call above the project brought the session into it; others may run
 export function readSession(sessionId) {
   const stored = readState(sessionPath(sessionId, '.json'), `${sessionName(sessionId)}.json`) || {};
   const text = (value) => (typeof value === 'string' && value ? value : null);
@@ -240,6 +245,7 @@ export function readSession(sessionId) {
     entry: ['fix', 'feature', 'auto'].includes(stored.entry) ? stored.entry : null,
     work: text(stored.work),
     cleared: text(stored.cleared),
+    arrived: stored.arrived === true,
     unapproved: Array.isArray(stored.unapproved) ? stored.unapproved.filter((item) => typeof item === 'string') : []
   };
 }

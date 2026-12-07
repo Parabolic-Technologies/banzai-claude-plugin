@@ -1,5 +1,6 @@
 // What the second review found.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -64,6 +65,34 @@ test('an entry command typed above the project counts once the project is found'
   assert.equal(write(direct, 'packages/x/src/a.js').decision, null);
 });
 
+test('the shell call that brings a session into its project is not a change', () => {
+  const top = repo({ adopted: false });
+  const inside = path.join(top, 'packages/x');
+  fs.mkdirSync(path.join(inside, 'documentation/work'), { recursive: true });
+  const moved = shell(top, 'cd packages/x && ls');
+  assert.equal(moved.decision, null);
+  assert.equal(full(top, moved.id, { cwd: inside }), null);
+  assert.equal(shell(top, 'ls', { cwd: inside }).decision, null);
+
+  // A call that ran beside the one that moved the directory ends after it.
+  // The next call is followed, and from then on a call with no entry counts.
+  const pair = repo({ adopted: false });
+  const within = path.join(pair, 'packages/x');
+  fs.mkdirSync(path.join(within, 'documentation/work'), { recursive: true });
+  const [first, second] = [shell(pair, 'cd packages/x && ls'), shell(pair, 'sleep 1')];
+  assert.equal(full(pair, first.id, { cwd: within }), null);
+  assert.equal(full(pair, second.id, { cwd: within }), null);
+  const next = shell(pair, 'ls', { cwd: within });
+  assert.equal(full(pair, next.id, { cwd: within }), null);
+  assert.match(full(pair, 'gone', { cwd: within }).hookSpecificOutput.additionalContext, /could not be compared/);
+
+  // A session that started in the project and lost its state still counts
+  // a call it did not follow.
+  const root = gitRepo('demo');
+  const lost = hook(root, { hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: {}, tool_use_id: 'gone' }, { env: { CLAUDE_PROJECT_DIR: root } });
+  assert.match(lost.additionalContext, /could not be compared/);
+});
+
 test('files Git was told not to look at are compared', () => {
   const root = gitRepo('demo');
   entry(root, 'banzai:feature', 'demo');
@@ -122,6 +151,44 @@ test('a branch Git cannot compare after the call counts as a change', () => {
     git(amended, 'gc', '-q', '--prune=now');
   });
   assert.match(rewritten.note, /could not be compared/);
+});
+
+test('a merge that stops at a conflict is a change', () => {
+  const root = gitRepo('demo');
+  git(root, 'checkout', '-q', '-b', 'other');
+  put(root, 'src/base.js', 'theirs\n');
+  commit(root, 'theirs');
+  git(root, 'checkout', '-q', '-');
+  put(root, 'src/base.js', 'ours\n');
+  commit(root, 'ours');
+  entry(root, 'banzai:feature', 'demo');
+  const merged = call(root, () => {
+    const merge = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', 'merge', '-q', 'other'], { cwd: root });
+    assert.equal(merge.status, 1, 'the merge stops at the conflict');
+  });
+  assert.match(merged.note, /approval: src\/base\.js\./);
+});
+
+test('a project below the top of its repository is compared alone', () => {
+  const top = repo({ adopted: false });
+  const root = path.join(top, 'packages/x');
+  put(root, 'documentation/work/demo/plan.md', '# Plan\n' + SUMMARY);
+  put(root, 'src/a.js', 'a\n');
+  put(top, 'other.js', 'one\n');
+  git(top, 'init', '-q');
+  git(top, 'add', '-A');
+  git(top, 'commit', '-q', '-m', 'base');
+  entry(root, 'banzai:feature', 'demo');
+  // A commit outside the project, and the gate's own state, which this
+  // project does not ignore.
+  const outside = call(root, () => {
+    put(top, 'other.js', 'two\n');
+    put(root, '.banzai/approvals/demo.json', '{}\n');
+    commit(top, 'outside');
+  });
+  assert.equal(outside.note, '');
+  const inside = call(root, () => { put(root, 'src/a.js', 'b\n'); commit(top, 'inside'); });
+  assert.match(inside.note, /approval: src\/a\.js\./);
 });
 
 test('a first commit and a nested repository are compared', () => {
