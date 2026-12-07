@@ -21,7 +21,7 @@ the hook's decisions or to the document layout is a breaking change.
 
 - A session started above its project no longer reports a tool call that
   could not be compared after a shell command takes it into the project.
-- An entry command recognises a work typed as its path or as the path of
+- `/banzai:feature` recognises a work typed as its path or as the path of
   its plan, in quotes or followed by a comma.
 - On a file system that does not tell cases apart, a `Documentation/`
   directory holds the project's documents: a plan there can be written and
