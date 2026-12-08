@@ -127,10 +127,13 @@ exactly. Under "Decisions", give each answer of steps 2 and 3 the tag
 A decision that is costly to reverse gets a decision record before the plan
 is written: a data model (the format or the place of data kept between runs
 included), a public API, a new dependency, a security boundary, or a choice
-that many parts of the code will have to follow. Guide: `design.md`. The
-developer accepts the record: ask, and do not answer for them. When nobody
-answers, leave the record Proposed, stop and say that it waits for the
-developer.
+that many parts of the code will have to follow. A work that changes an
+accepted record, or makes a sentence of one untrue, takes this step too,
+even when the request words the change: the guide says how a record is
+superseded or amended. Guide: `design.md`. The developer accepts the record
+or the amendment: ask, and do not answer for them. When nobody answers,
+leave a new record Proposed and an accepted one as it is, stop and say that
+it waits for the developer.
 
 ## 6. Plan
 

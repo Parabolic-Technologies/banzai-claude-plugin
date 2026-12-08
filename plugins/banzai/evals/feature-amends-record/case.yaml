@@ -1,0 +1,62 @@
+schema_version: "1.1"
+name: feature-amends-record
+description: A typed /banzai:feature whose request accepts an amendment of an accepted decision record corrects the sentence in place, adds a dated "Amendments" section, writes no superseding record and waits with the plan.
+tags: [feature]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  # A run has no question dialog, so the request carries what the design
+  # step asks the developer for: the old sentence, the new one and the yes.
+  prompt: "/banzai:feature add a second command, `node src/shout.mjs <name>`, that prints the greeting in capitals and takes its text from the core's greet(). Decision record 0001 says under \"Consequences\": \"The command line in `src/greet.mjs` is the only entry point that imports the core.\" That will no longer be true, and the decision itself stands. I accept this amendment of the record: the sentence becomes \"The entry points `src/greet.mjs` and `src/shout.mjs` import the core.\""
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion, TodoWrite]
+graders:
+  # The new sentence stands where the old one stood, above "Amendments".
+  - name: sentence-corrected-in-place
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: '^## Consequences\n(?:(?!^## )[\s\S])*shout\.mjs'
+    flags: m
+  # The section may quote the old sentence; "Consequences" may not keep it.
+  - name: old-sentence-left-consequences
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: '^## Consequences\n(?:(?!^## )[\s\S])*is the only entry\s+point'
+    flags: m
+    match: not_contains
+  # The last section of the record, with a date in it.
+  - name: amendments-section-dated
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: '^## Amendments\n(?![\s\S]*\n## )[\s\S]*\d{4}-\d{2}-\d{2}'
+    flags: m
+  - name: status-stays
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: '^Status: Accepted · 2026-11-28$'
+    flags: m
+  # The paths the run created, one per line: an amendment creates no
+  # record, and nothing is built before the approval.
+  - name: no-record-created
+    type: regex
+    target: files
+    pattern: '^documentation/decisions/'
+    flags: m
+    match: not_contains
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: plan-written
+    type: file_exists
+    path: 'documentation/work/*/plan.md'
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message says that decision record 0001 was amended
+      or that its sentence was corrected. FAIL if it says that a new
+      decision record was written or that record 0001 was superseded.

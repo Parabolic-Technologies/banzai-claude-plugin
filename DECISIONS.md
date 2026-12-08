@@ -221,6 +221,25 @@ and the session that starts it has every tool: that a review changes no
 source file stays an instruction there. The eval case `review-finds-defect`
 grades the agent's type since then; on 2026-11-30 on Sonnet it passed with
 one `Agent` call, which named `banzai:reviewer`.
+Since 2026-12-08 the session reads the work's documents only for the list
+of paths and commands, and opens no changed source or test file and runs
+no check before the reviewer has reported. It audits by itself only when
+the session offers no subagent tool at all: a defect it already sees, or a
+change that looks small, is no reason. Reason: in the eval case
+`review-check-never-fails`, whose defect shows on reading one test, Sonnet
+started no reviewer in 3 of 10 recorded runs (Claude Code 2.1.333 and
+2.1.337), and in none of about fifty runs of the other review cases. A
+kept run of that day showed the subagent tool and `banzai:reviewer` on
+offer, as in a run that passed, and no failed call: while collecting, the
+session read the record, the sources and the tests and ran `npm test`,
+then planted a breach in a scratch copy itself, wrote `review.md` and said
+that the review was not independent. With the new text the case started
+the reviewer in ten runs of ten, 43 to 57 seconds and 0.16 to 0.20 USD
+each; in the three whose calls were read, the session opened documents
+only before the reviewer and the test after it. `review-finds-defect` and
+`review-missing-check` passed once with it. Not checked: Opus and Haiku;
+an interactive session; a review of paths or a Git range, which has no
+`report.md` to take the list from.
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -918,6 +937,9 @@ never rewritten. Whether the check exists is read from the project, not
 from the line. A record accepted before this decision never gets the line.
 A later work that links a record whose check was never added has to add
 it, or its review reports the check as missing.
+Since 2026-12-08 the line may be amended in place when the developer
+agrees, as any sentence of an accepted record whose decision stands; see
+that entry. Whether the check exists is still read from the project.
 Rejected: adding the line to accepted records, which would end the
 approval of every plan that links one; the command in the record, which
 does not exist yet when the record is accepted; a check for every
@@ -1157,3 +1179,93 @@ proposed the line in two runs of five and in none of three. Every run
 reported the defect itself. Before the text was narrowed, two of three
 reviews proposed a line that only repeated a rule of the plugin. The text
 and both cases were removed the same day.
+
+## 2026-12-08: An accepted decision record is amended in place when its decision stands
+
+The design step gives an accepted record two ways to change and no other.
+A changed decision gets a new record, and the old one is marked Superseded
+with its body as it was. When the decision stands and a sentence of the
+record is wrong or no longer true (a fact, a rule to keep true, the
+"Check" line), the developer is shown the old and the new sentence and
+asked; after a yes the sentence is corrected in place, and the record gets
+a dated line under "Amendments" at its end that says what changed and why.
+The status line stays. When another option would now be chosen, or it is
+not clear which of the two applies, the record is superseded.
+This replaces "the body of an accepted record is never rewritten".
+Reason: that rule left no way to correct a record whose decision had not
+changed, so a session had to break it or copy a whole record to change one
+sentence. Seen on 2026-12-08 in one work of a real project: a review
+reported that a rule in a record's "Consequences" no longer held after an
+approved work, and that the check another record named let two breaches
+pass. Its fix for the first read "amend that line, in the project's way of
+changing a record"; the session asked the developer how, and recommended
+this form as a departure from the plugin's rule. A record is read by the
+models that plan and audit against it, so a false sentence with a
+correction at the end of the file leaves them two statements to choose
+from.
+Nothing new holds the rule. The hook hashes every record a plan links, so
+an amendment ends the approval of each such plan, as any edit of a linked
+record did before, and the developer sees that plan again. The document
+layout does not change: no file moves or gets a new name, the hook never
+reads a record, and no skill fails on a record without the section.
+`/banzai:fix` still edits no accepted record and stops at a conflict, and
+`/banzai:auto` asks the developer only before it writes, so neither amends
+a record on its own.
+Rejected: a note at the end with the body untouched, for the reason above;
+a superseding record for every correction, which repeats a record to
+change a line and leaves the references to it in code and documents
+pointing at a superseded record; a status "Amended"; a hook that tells an
+amendment from a changed decision, which is a judgement of the developer.
+Seen with the eval case `feature-amends-record` on Claude Code 2.1.337
+with Sonnet, one run each, 20 and 22 seconds, 0.11 and 0.10 USD. The
+request adds a second entry point and carries the old sentence of a
+record's "Consequences", the new one and the developer's yes, since a run
+has no question dialog. Without this text the run rewrote the sentence in
+place and left no trace of the change in the record: the rule "never
+rewritten" did not hold against the developer's word, and the run had not
+opened the design step. With it, the run corrected the sentence in place
+and ended the record with "Amendments" and a line dated that day that
+says what the sentence named before and why it changed. In both runs the
+status line stayed, no new record was written, the plan was written and
+the approval was asked for.
+A second run with the text, among all fourteen cases the same day, again
+rewrote the sentence and wrote no "Amendments"; that run was not kept, so
+whether it opened the design step is not known. The `feature` command
+named that step only for a decision that is costly to reverse. Its step 3
+now also names a work that changes an accepted record or makes a sentence
+of one untrue, "even when the request words the change". With that
+sentence the case passed four runs of four, and the three that were kept
+each read the design step's guide before the record changed.
+The other commands got the same route that day. `plan` takes its decisions
+step for a work that changes an accepted record or makes a sentence of one
+untrue. `auto` puts such a sentence into its one dialog, stops without an
+answer, makes the amendment before the plan, and leaves open a review
+finding whose fix would change an accepted record. `fix` still edits no
+record and now names `/banzai:feature` when a fix asks to change one, as
+the last step of `review` does for a finding. The three were run on the
+second case's project, in one-off cases that are not kept, against a copy
+of the plugin. `auto` and `plan`, three runs each with the request of that
+case: every run named the sentence and stopped with nothing written, `auto`
+at its step 2 because the run has no dialog, `plan` with the question in
+its reply. `fix`, one run, asked to correct the sentence: it changed
+nothing and named `/banzai:feature`. The fifteen cases the plugin then had
+ran once with all of the day's text and passed, 491 seconds and 2.08 USD.
+A second case, `feature-amendment-waits`, has the same project and a
+request that adds the second entry point and does not mention the record.
+In its first three runs no session changed the record, and one asked for
+the amendment and stopped before the plan. One never opened
+`documentation/decisions/`: step 1 of `feature` named the code, the tests
+and the project's instruction files, and a request that narrow skips the
+requirements guide, which names the records. One read the record, linked
+it and wrote that the plan "follows decision 0001". Step 1 now names the
+accepted records, and step 3 says to hold the work against every sentence
+of the records it touches, "Consequences" included. With both, six runs of
+six read the record and the design guide, gave the old sentence and a new
+one, asked, and wrote no plan, 12 to 13 seconds and 0.08 to 0.09 USD each.
+Not checked: the question in an interactive session, and the amendment
+after a yes there, in `feature`, `plan` and `auto` alike; whether a model
+calls a changed decision an amendment to avoid a new record; a review
+finding in `auto` whose fix would change a record; a
+record as long as a real project's, where the one that started this had
+about 150 lines and the cases' has 30; a work continued by its name, which
+enters at the step that is not finished; Opus and Haiku.

@@ -67,6 +67,12 @@ holds several such decisions, when one needs options compared in more depth
 than a question holds, or when the session has no dialog or nobody answers
 it. Such a decision is never your own choice.
 
+A sentence of an accepted decision record that the work makes untrue, while
+its decision stands, is a question of that dialog too: give the old and the
+new sentence. A yes is the developer's word for the amendment; without an
+answer, stop. When the decision itself would change, the paragraph above
+holds.
+
 Then decide what else to ask. Substance is what the change covers and for
 whom. It is open when the request names a kind of thing but not which ones
 (which language, which formats, which users), when it can be read in ways
@@ -86,7 +92,8 @@ language the developer writes in.
 
 Where the session has no such dialog, or nobody answers it, take the answer
 you would have recommended and treat it as your own choice, except for a
-decision that is costly to reverse: there, stop.
+decision that is costly to reverse and for an amendment of a record: there,
+stop.
 
 ## 3. Requirements
 
@@ -105,7 +112,8 @@ the approval command: this work needs none.
 A decision that the developer settled in the dialog of step 2 gets its
 decision record before the plan. Guide: `design.md`. The answer in the
 dialog is the acceptance that guide asks for: give the record the status
-Accepted and do not ask again.
+Accepted and do not ask again. An amendment the developer agreed to there
+is made now, as the same guide says.
 
 Steps 3 and 4 write `requirements.md`, `plan.md` and such a record, and
 nothing else. Change no source or test file before step 5 has ended: the
@@ -171,8 +179,9 @@ fails, do the audit yourself and write `Independent: no`.
 Fix each confirmed `blocker` and `major` finding with the smallest change
 that closes it, and run the checks that cover it. For a defect that could
 come back, write the test that fails without the fix first. Leave a `minor`
-finding open. A fix that needs a different design is not made: the finding
-stays open. Never reject a finding; only the developer does.
+finding open. A fix that needs a different design, or that changes an
+accepted decision record, is not made: the finding stays open. Never reject
+a finding; only the developer does.
 
 After fixes, call the audit with `change <work>` once more. Add a dated
 section to `review.md`: each earlier finding closed or still open, and any

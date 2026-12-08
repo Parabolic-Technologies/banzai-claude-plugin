@@ -49,8 +49,9 @@ one as planned work.
 6. Update a document or a `CLAUDE.md` or `AGENTS.md` fact only when the
    change made it wrong.
 
-Do not edit an accepted decision record. If the fix conflicts with one, stop
-and say so.
+Do not edit an accepted decision record. If the fix conflicts with one, or
+asks to change one, stop, say so and suggest `/banzai:feature <request>`:
+its design step is where a record is amended or superseded.
 
 ## Report
 

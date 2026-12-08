@@ -44,9 +44,10 @@ before step 5, and take a decision that is costly to reverse through step 3.
 Otherwise start new work. Name it `<YYMMDD>-<subject>`: today's date and two
 to five lowercase words joined by hyphens, such as `261118-export-as-csv`.
 Use ASCII letters and digits only, whatever language the request is in: the
-hook does not recognise a work under another name. Read the code, the tests
-and the project's `CLAUDE.md` or `AGENTS.md` that the request touches before
-you write anything.
+hook does not recognise a work under another name. Read the code, the
+tests, the project's `CLAUDE.md` or `AGENTS.md` and the accepted records in
+`documentation/decisions/` that the request touches before you write
+anything.
 
 ## 2. Requirements
 
@@ -65,7 +66,11 @@ reverse: a data model (the format or the place of data kept between runs
 included), a public API, a new dependency, a security boundary, or a choice
 that many parts of the code will have to follow. A choice of these kinds
 that is cheap to undo needs no record; the plan's "For approval" section
-names it. Guide: `steps/design.md`. The developer accepts the decision
+names it. Take it also when the work changes an accepted decision record or
+makes a sentence of one untrue, even when the request words the change:
+hold the work against every sentence of the records it touches,
+"Consequences" included. The guide says how a record is superseded or
+amended. Guide: `steps/design.md`. The developer accepts the decision
 record before the plan is written.
 
 ## 4. Plan

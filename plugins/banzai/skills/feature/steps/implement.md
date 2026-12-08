@@ -47,9 +47,9 @@ cannot be met, a different public contract, or work the plan does not cover.
 
 - A different public contract, work the plan does not cover and a conflict
   with an accepted decision record always change what the developer
-  approved. Stop before the change. Explain it, change the plan (and write a
-  superseding record through the design step when a decision changes), and
-  run the approval command again.
+  approved. Stop before the change. Explain it, change the plan (and
+  supersede or amend the record through the design step when a decision or
+  a sentence of its record changes), and run the approval command again.
 - Any other deviation, while the requirements still hold: go on and record
   it under "Deviations" in the report, with the reason.
 

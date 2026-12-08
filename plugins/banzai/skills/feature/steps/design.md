@@ -76,7 +76,16 @@ approval ends it.
 ## Lifecycle
 
 - A plan links only records with status Accepted.
-- The body of an accepted record is never rewritten. To change a decision,
-  write a new record that names the old one, then set the old record's
-  status line to `Status: Superseded by <NNNN> · <date>` and update the
-  index.
+- An accepted record is edited in the two ways below and in no other.
+- A changed decision: write a new record that names the old one, then set
+  the old record's status line to `Status: Superseded by <NNNN> · <date>`
+  and update the index. The old body stays as it was.
+- An amendment, when the decision stands and a sentence of the record is
+  wrong or no longer true (a fact, a rule to keep true, the "Check" line):
+  show the developer the old and the new sentence and ask. After a yes,
+  correct the sentence in place and add a dated line under `## Amendments`
+  at the end of the record: what changed and why. The status line stays.
+  When nobody can answer, leave the record as it is, stop before the plan
+  and say that the amendment waits for the developer.
+- When another option would now be chosen, or you cannot tell which of the
+  two it is, the decision has changed: supersede.

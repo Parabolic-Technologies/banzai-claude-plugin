@@ -25,7 +25,7 @@ system (a cloud account, a chat or issue service, a remote database, a
 staging or production environment), not even to read, unless the developer
 allows live checks in the request and names the systems.
 
-Collect, without judging yet:
+Collect paths and commands, without judging yet:
 
 - the intent: `requirements.md`, `plan.md`, the decision records the plan
   links to, and the project's `CLAUDE.md` or `AGENTS.md`;
@@ -34,6 +34,11 @@ Collect, without judging yet:
   and `git status --short`;
 - the claims: `report.md`, which the reviewer checks and does not trust;
 - an earlier `review.md`, if there is one.
+
+Read the documents only for that list. Do not open the changed source or
+test files, run the checks or try anything before the reviewer has
+reported: a session that finds a defect first stops looking, and its
+review is no longer independent.
 
 ## 2. The reviewer
 
@@ -44,8 +49,10 @@ subagent with the same brief. Pass it paths and commands only. Do not pass your 
 opinion of it or anything you learned while building it: the reviewer must
 reach its own conclusions. Add nothing that widens the brief. Only when the
 developer allowed live checks, add one line that names the allowed systems
-and says they are read-only. When no subagent tool is available, do the
-audit yourself and say in the review that it was not independent.
+and says they are read-only. Only when the session offers no subagent tool
+at all, do the audit yourself and say in the review that it was not
+independent. A defect you already see, or a change that looks small, is no
+reason to skip the reviewer.
 
 Brief for the reviewer:
 
@@ -150,9 +157,10 @@ raised again without new evidence.
 Tell the developer the verdict and list the findings, worst first, each in
 one line with its location. Do not fix anything. The developer decides which
 findings to act on: `/banzai:fix <findings>` applies them, and
-`/banzai:feature <work>` is the way when a fix changes the plan. Show a
-command the developer is to type in a `text` code block, not a `bash` one:
-it goes into the message box, and the shell does not know it.
+`/banzai:feature <work>` is the way when a fix changes the plan or an
+accepted decision record. Show a command the developer is to type in a
+`text` code block, not a `bash` one: it goes into the message box, and the
+shell does not know it.
 
 When claims were not checked, name each one with its system and ask the
 developer whether to check them live. Call no such system before the

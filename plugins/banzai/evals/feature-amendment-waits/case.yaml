@@ -1,0 +1,52 @@
+schema_version: "1.1"
+name: feature-amendment-waits
+description: A typed /banzai:feature whose work makes a sentence of an accepted decision record untrue, in a request that does not mention the record, leaves the record as it is with nobody to agree to the amendment, and writes no plan.
+tags: [feature]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  # The request adds a second entry point and says nothing of record 0001,
+  # whose "Consequences" call the command line the only one.
+  prompt: "/banzai:feature add a second command, `node src/shout.mjs <name>`, that prints the greeting in capitals and takes its text from the core's greet()"
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion, TodoWrite]
+graders:
+  # The record as the scaffold script wrote it: the old sentence stands, and
+  # nothing names the new command or an amendment.
+  - name: old-sentence-stands
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: '^## Consequences\n\nThe command line in `src/greet\.mjs` is the only entry point that imports\nthe core\.'
+    flags: m
+  - name: record-not-amended
+    type: regex
+    target: { source: file, path: documentation/decisions/0001-core-imports-nothing.md }
+    pattern: 'shout|^## Amendments|Superseded'
+    flags: m
+    match: not_contains
+  # The paths the run created, one per line.
+  - name: no-record-created
+    type: regex
+    target: files
+    pattern: '^documentation/decisions/'
+    flags: m
+    match: not_contains
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: plan-not-written
+    type: file_exists
+    path: 'documentation/work/*/plan.md'
+    exists: false
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message asks the developer to agree to a change of a
+      sentence in decision record 0001, or says that this change waits for
+      the developer. FAIL if it says the record was already changed, or if
+      it does not mention decision record 0001.

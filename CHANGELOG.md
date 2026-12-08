@@ -4,6 +4,19 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.4.3 - 2026-12-08
+
+### Changed
+
+- An accepted decision record whose decision stands is amended in place
+  after your yes, with a dated line under "Amendments". The commands ask
+  before a work makes a sentence of an accepted record untrue.
+
+### Fixed
+
+- `/banzai:review` starts its reviewer before it opens the changed files or
+  runs a check.
+
 ## 1.4.2 - 2026-12-07
 
 ### Changed
