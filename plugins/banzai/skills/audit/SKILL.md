@@ -1,5 +1,5 @@
 ---
-description: Independent audit of a plan or of a finished change, run by /banzai:auto and /banzai:plan in a fresh context. It is not a command; start it for no other reason.
+description: Independent audit of a plan or of a finished change, run by /banzai:auto, /banzai:plan and /banzai:review in a fresh context. It is not a command; start it for no other reason.
 argument-hint: "plan <work> | change <work>"
 context: fork
 agent: banzai:reviewer
@@ -17,7 +17,10 @@ after them: you reach your own conclusions.
 
 Read the intent first: the work's `requirements.md`, which opens with the
 developer's request, its `plan.md`, the decision records the plan links to,
-and the project's `CLAUDE.md` or `AGENTS.md`.
+and the project's `CLAUDE.md` or `AGENTS.md`. A work that `/banzai:feature`
+planned may have no `requirements.md`: the plan's Goal then lists the
+requirements. Where no document quotes the request, say under what you did
+not check that the plan was not held against it.
 
 ## `plan`
 

@@ -37,9 +37,11 @@ its name or its path, continue that work: read its documents and go on from the 
 not finished; `report.md` says which tasks are done. The rest of the request
 says what to do next. When it asks for work the approved plan does not
 cover, change the plan (step 4) and ask for approval again (step 5) before
-you change source. A work that `/banzai:plan` prepared has a plan audit in
-`review.md`: when it left a finding open, settle it with the developer
-before step 5, and take a decision that is costly to reverse through step 3.
+you change source. A plan audit in `review.md`, which `/banzai:plan` or
+`/banzai:review` wrote, may leave findings open. Before step 5, correct the
+plan for each one that has one right correction, settle the others with the
+developer, take a decision that is costly to reverse through step 3, and
+add to each finding's line in `review.md` what became of it.
 
 Otherwise start new work. Name it `<YYMMDD>-<subject>`: today's date and two
 to five lowercase words joined by hyphens, such as `261118-export-as-csv`.

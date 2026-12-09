@@ -1,7 +1,8 @@
 ---
-description: Independent review of a finished change against its requirements, plan and decisions. Typed by the developer only.
+description: Independent review of a finished change against its requirements, plan and decisions, or of a plan before it is built. Typed by the developer only.
 argument-hint: "[work directory | paths | git range]"
 disable-model-invocation: true
+allowed-tools: Skill(banzai:audit)
 ---
 
 # review
@@ -16,7 +17,8 @@ the developer can act on, or with a clear pass.
 
 - A work directory name: review that work. With no argument, take the work
   this session is attached to, or ask which one. A work that has no
-  `report.md` is not built yet: say so and stop.
+  `report.md` is not built yet: review its plan, as "A plan" at the end of
+  this file says, in place of the steps below.
 - Paths or a Git range: review that change. There is then no work directory
   and the review is reported in chat only.
 
@@ -116,9 +118,10 @@ do not add findings of your own without the same evidence.
 
 Write `review.md` in the work directory. A repeated review adds a new dated
 section at the top and keeps the earlier ones. A `plan audit` section, which
-`/banzai:plan` and `/banzai:auto` write, is not an earlier review: keep it
-below the new section, and take none of its findings as an earlier finding,
-except one it left open, which you number as a finding of this review.
+`/banzai:plan`, `/banzai:auto` and the review of a plan write, is not an
+earlier review: keep it below the new section, and take none of its findings
+as an earlier finding, except one it left open, which you number as a
+finding of this review.
 
 ```markdown
 # Review: <Title>
@@ -166,3 +169,28 @@ When claims were not checked, name each one with its system and ask the
 developer whether to check them live. Call no such system before the
 answer. After a yes, check them read-only and add the result to
 `review.md`.
+
+## A plan
+
+A work that has a `plan.md` and no `report.md` gets its plan reviewed, as a
+developer asks before approving it. With no `plan.md` there is nothing to
+review: say so and stop. Do not read the plan or the code it names before
+the reviewer has reported.
+
+Call the Skill tool with the skill `banzai:audit` and the args
+`plan <work>`, with nothing added: it starts the plugin's reviewer with a
+fresh context. Wait for its findings. When the call fails, say that the plan
+was not reviewed and stop: do not audit it yourself.
+
+Check every finding as step 3 says, by reading the lines it cites. Then
+write `review.md` in the work directory: the heading `# Review: <Title>` and
+a section `## <YYYY-MM-DD> · plan audit`, above any earlier section. The
+section holds each confirmed finding in a line or two, with its severity,
+the place in the plan, what is wrong and the smallest correction, marked
+`left open`; what became of each finding an earlier section left open; and
+what the reviewer did not check. With no finding it says so.
+
+Tell the developer the findings, worst first. Change neither `plan.md` nor
+`requirements.md`. Name `/banzai:feature <work>`, which corrects the plan
+for the open findings and asks for the approval, and `/banzai:plan <work>`,
+which corrects it and has it audited again.

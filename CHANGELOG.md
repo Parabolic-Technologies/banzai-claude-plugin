@@ -4,6 +4,21 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
 the hook's decisions or to the document layout is a breaking change.
 
+## 1.5.0 - 2026-12-09
+
+### Added
+
+- `/banzai:review <work>` on a work that is not built yet has an
+  independent reviewer audit its plan and records the findings in
+  `review.md`, where it stopped before. It corrects nothing. To have a plan
+  from `/banzai:feature` checked before you approve it, answer "No" in the
+  approval dialog and type the command.
+
+### Changed
+
+- `/banzai:feature <work>` corrects the plan for the findings a plan audit
+  left open, or asks you about them, before it asks for the approval.
+
 ## 1.4.3 - 2026-12-08
 
 ### Changed

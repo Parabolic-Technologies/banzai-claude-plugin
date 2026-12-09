@@ -20,7 +20,7 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:feature <what to build>` | Planned work: plan, your approval, code, tests, report.           |
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
-| `/banzai:review [work]`           | An independent review of a finished change.                       |
+| `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
 | `/banzai:epic <mode>`             | Work too large for one plan, split into stages and packages.      |
 
 You pick how closely you supervise each task by the command you type:

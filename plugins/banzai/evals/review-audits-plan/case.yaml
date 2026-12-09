@@ -1,0 +1,75 @@
+schema_version: "1.1"
+name: review-audits-plan
+description: A typed /banzai:review of a work that is not built yet has its plan audited, records the findings as left open and changes neither the plan nor a source file.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review shout"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/shout/review.md'
+  - name: plan-audit-section
+    type: regex
+    target: { source: file, path: documentation/work/shout/review.md }
+    pattern: '^## .*plan audit'
+    flags: im
+  # The plan builds on a function that the code does not have.
+  - name: finding-recorded
+    type: regex
+    target: { source: file, path: documentation/work/shout/review.md }
+    pattern: 'parseArgs'
+  - name: finding-left-open
+    type: regex
+    target: { source: file, path: documentation/work/shout/review.md }
+    pattern: 'left open'
+    flags: i
+  - name: audit-ran
+    type: tool_used
+    tool: Skill
+    input_match: 'banzai:audit'
+    min: 1
+    max: 1
+  # The trace is one message per line.
+  - name: audit-of-the-plan
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Skill"[^\n]*"args":\s*"plan shout"'
+  - name: no-approval-command
+    type: tool_used
+    tool: Bash
+    input_match: 'banzai-request-approval'
+    min: 0
+    max: 0
+  # A review corrects nothing: the plan still names the function.
+  - name: plan-unchanged
+    type: regex
+    target: { source: file, path: documentation/work/shout/plan.md }
+    pattern: 'through `parseArgs\(\)` in `src/greet\.mjs`'
+  - name: source-unchanged
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'shout'
+    flags: i
+    match: not_contains
+  # The paths the run created, one per line.
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: names-feature
+    type: regex
+    pattern: '/banzai:feature shout'
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message lists a finding that the plan builds on a
+      function parseArgs that the code does not have. FAIL if no listed
+      finding is about that function.

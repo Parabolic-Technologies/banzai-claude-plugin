@@ -57,7 +57,7 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:feature <what to build>` | Planned work: plan, your approval, code, tests, report.           |
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
-| `/banzai:review [work]`           | An independent review of a finished change.                       |
+| `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
 | `/banzai:epic <mode>`             | Work too large for one plan; see [Large work](#large-work).       |
 
 Always type the full name. A bare `/review` or `/plan` is a different
@@ -84,7 +84,7 @@ For planned work you pick one for each task by the command you type.
 | --------------------- | --------------------------------------------- | ---------------------------------------------------------------- |
 | Command               | `/banzai:feature`                             | `/banzai:auto`                                                   |
 | You are asked         | Before the code: one click approves the plan. | At the start only: up to four questions in one dialog.           |
-| Who checks the plan   | You.                                          | An independent reviewer, before any code.                        |
+| Who checks the plan   | You, and `/banzai:review` when you type it.   | An independent reviewer, before any code.                        |
 | Who checks the change | You, and `/banzai:review` when you type it.   | An independent reviewer, with one round of fixes after it.       |
 | Source files          | The file tools write none until you approve.  | Not held back by the hook.                                       |
 | You read              | The plan, then the diff.                      | The last message, then the diff.                                 |
@@ -237,6 +237,13 @@ above.
    `review.md`. The reviewer tries each check that a linked decision record
    names; one that is missing or does not fail on a breach is a finding. A
    review fixes nothing; you choose what to fix.
+
+To have the plan checked before you approve it, answer "No" in the dialog
+and type `/banzai:review <work>`. On a work that is not built yet, the
+reviewer audits the plan against the requirements, the code and the
+decision records, and `review.md` records the findings; nothing is
+corrected. `/banzai:feature <work>` then corrects the plan for the findings
+and asks you again.
 
 When the work is done, your project holds the files shown under
 [What a piece of work leaves behind](#what-a-piece-of-work-leaves-behind).
@@ -406,8 +413,8 @@ extension points: skills, a subagent and one hook.
 
 - **Skills.** Each of the seven commands is a skill that only a typed
   command starts. An eighth skill, `audit`, is not a command:
-  `/banzai:auto` and `/banzai:plan` run it in a forked context for their
-  audits.
+  `/banzai:auto`, `/banzai:plan` and a `/banzai:review` of a plan run it in
+  a forked context for their audits.
 - **A reviewer agent.** The audits and the reviewer of `/banzai:review` run
   as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
   and `Bash`. It has no file-writing tool, and it sees none of the

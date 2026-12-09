@@ -240,6 +240,67 @@ only before the reviewer and the test after it. `review-finds-defect` and
 `review-missing-check` passed once with it. Not checked: Opus and Haiku;
 an interactive session; a review of paths or a Git range, which has no
 `report.md` to take the list from.
+Owner decision of 2026-12-09: `review` of a work that has a `plan.md` and
+no `report.md` reviews the plan, where it stopped before. It calls the
+`audit` skill with `plan <work>`, checks each finding, records the
+confirmed ones under `plan audit` in `review.md` as left open and corrects
+nothing. `/banzai:feature <work>` then corrects the plan for the open
+findings, settles with the developer the ones that need a choice and asks
+for the approval.
+Reason: a plan that `/banzai:feature` wrote had no independent reader
+before the developer's click. Only `/banzai:auto` and `/banzai:plan` had a
+plan audited, and `/banzai:plan <work>` with no change named stops at such
+a work.
+Rejected: `audit` as a command, because its findings would reach the
+developer unchecked and unrecorded, and it would be the one command a model
+can start; a new command, which would repeat the steps of `review`; an
+audit when `/banzai:plan <work>` names no change, because that command
+prepares by asking and always writes `requirements.md`. The audit inside
+`/banzai:feature`, rejected on 2026-12-01, stays rejected.
+Limit: `/banzai:feature` quotes the request in no document, so the reviewer
+holds such a plan against its requirements, the code and the linked
+records, not against the request, and says so.
+Seen on Claude Code 2.1.340 with Sonnet, in one run of the new eval case
+`review-audits-plan` (33 seconds, 0.15 USD, all twelve graders): the
+session found no `report.md`, called the skill with `plan shout` and
+nothing else, confirmed three findings by reading, the planted one as a
+`blocker`, wrote them as left open, changed neither document and named
+both commands. The reviewer said that no document quotes the request.
+`review-finds-defect`, `review-check-never-fails` and `feature-waits`
+passed once with the new texts. All sixteen cases then passed in one run,
+at 10:57 UTC: 527 seconds, 2.28 USD.
+Seen the same day in the desktop app with Opus 5.5, in one session of the
+owner's: `/banzai:feature` wrote a plan with no `requirements.md`, its
+requirements and the quoted request under Goal; the owner denied the
+approval and typed `/banzai:review <work>`. Its first call started the
+audit, which ran five minutes. The reviewer tried the plan's test in a
+scratch folder and found that a wrong start time set at module load would
+pass about half the runs, a `minor` finding; the session confirmed it and
+wrote it as left open. Then `/banzai:feature <work>` corrected the plan as
+the finding said, marked it closed in `review.md` and showed the dialog
+again; after the yes it built the work, and the new break check failed the
+wrong start time in three runs of three. Before the dialog it wrote no
+message about the correction, which the app's task list named, and the
+"For approval" lines were the same as before; its last message named it.
+Not checked: a finding that needs the developer's
+choice; a work with `requirements.md` in such a session; Sonnet and Haiku
+there.
+The eval case `feature-corrects-reviewed-plan`, added the same day, holds
+that step of `feature`: a planned work whose plan audit left one finding
+open that has one right correction. Four runs on Sonnet, 14 to 16 seconds
+and 0.08 or 0.09 USD each: every run corrected the plan, said in
+`review.md` what became of the finding ("Fixed: ..."), sent the approval
+command afterwards and stopped, and its last message named the
+correction. One run made both changes with `sed -i` in the shell. One of
+the four named the correction in a message before the approval command.
+Two graders' patterns were widened after these runs, for the word
+"Fixed" and for the shell change; with them the case passed twice.
+All seventeen cases then ran once, at 13:00 UTC: 538 seconds, 2.33 USD,
+sixteen passed. `auto-shout` failed `no-source-before-the-plan-audit`, for
+the first time in its eleven recorded runs. That run's trace was not kept,
+so what it wrote before the audit is not known; the texts of `auto`, of
+the agent and of the hook were not changed that day, and the case alone
+passed twice right after (61 and 62 seconds, 0.26 and 0.24 USD).
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -1080,7 +1141,8 @@ plan edited after its audit, or one whose audit never ran, so `auto` now
 audits the plan it builds every time. `/banzai:review` keeps a plan audit
 section and takes only its open findings as earlier ones; before, nothing
 said what a first review does with a `review.md` that holds a plan audit
-alone. A review also stops for a work that has no `report.md`. The command
+alone. A review also stops for a work that has no `report.md` (until
+2026-12-09, when it began to review such a work's plan). The command
 writes
 `requirements.md` before a decision record, as `feature` does, takes up
 the open findings when a continued work names no change, and refuses a
