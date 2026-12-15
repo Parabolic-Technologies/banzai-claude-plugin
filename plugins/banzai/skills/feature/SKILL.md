@@ -66,14 +66,14 @@ section then states the requirements.
 Take this step only when the work decides something that is costly to
 reverse: a data model (the format or the place of data kept between runs
 included), a public API, a new dependency, a security boundary, or a choice
-that many parts of the code will have to follow. A choice of these kinds
-that is cheap to undo needs no record; the plan's "For approval" section
-names it. Take it also when the work changes an accepted decision record or
-makes a sentence of one untrue, even when the request words the change:
-hold the work against every sentence of the records it touches,
-"Consequences" included. The guide says how a record is superseded or
-amended. Guide: `steps/design.md`. The developer accepts the decision
-record before the plan is written.
+that many parts of the code will have to follow. A choice that is cheap to
+undo, of these kinds too, needs no record; the plan's "For approval"
+section names it. Take it also when the work changes a choice of an
+accepted record or makes a sentence of one untrue, even when the request
+words the change: hold the work against the "Decision" section of each
+record it touches. The guide says how a record is superseded or amended. Guide:
+`steps/design.md`. The developer accepts a new decision record before the
+plan is written; an amendment asks nothing.
 
 ## 4. Plan
 

@@ -277,10 +277,40 @@ test('many untracked files are compared without reading them', () => {
 test('session start removes state of sessions long gone', () => {
   const root = plannedRepo();
   entry(root, 'banzai:fix', '', { session_id: 'old' });
+  entry(root, 'banzai:fix', '', { session_id: 'new' });
   const file = path.join(dataOf(root), 'sessions/old.json');
   const past = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
   fs.utimesSync(file, past, past);
   hook(root, { hook_event_name: 'SessionStart', source: 'startup' });
   assert.equal(fs.existsSync(file), false);
+  assert.equal(fs.existsSync(path.join(dataOf(root), 'sessions/new.json')), true);
   assert.equal(fs.existsSync(path.join(dataOf(root), 'state-key')), true);
+});
+
+test('a renamed source file is a change under both names, committed or staged', () => {
+  const root = gitRepo('demo');
+  entry(root, 'banzai:feature', 'demo');
+  const committed = call(root, () => { git(root, 'mv', 'src/base.js', 'src/moved.js'); commit(root, 'moved'); });
+  assert.match(committed.note, /approval: src\/base\.js, src\/moved\.js\./);
+
+  const fields = { session_id: 's2' };
+  entry(root, 'banzai:feature', 'demo', fields);
+  const staged = call(root, () => git(root, 'mv', 'src/moved.js', 'src/again.js'), { fields });
+  assert.match(staged.note, /approval: src\/again\.js, src\/moved\.js\./);
+});
+
+test('a change inside a submodule is seen, whatever Git is told to ignore there', () => {
+  const lib = repo({ adopted: false });
+  put(lib, 'lib.js', 'lib\n');
+  for (const args of [['init', '-q'], ['add', '-A'], ['commit', '-q', '-m', 'lib']]) git(lib, ...args);
+  const root = gitRepo('demo');
+  git(root, '-c', 'protocol.file.allow=always', 'submodule', '--quiet', 'add', lib, 'src/vendor');
+  git(root, 'commit', '-q', '-m', 'vendor');
+  ['', 'submodule.src/vendor.ignore=dirty', 'diff.ignoreSubmodules=dirty', 'submodule.src/vendor.ignore=all'].forEach((setting, index) => {
+    const fields = { session_id: `sub${index}` };
+    if (setting) git(root, 'config', ...setting.split('='));
+    entry(root, 'banzai:feature', 'demo', fields);
+    const out = call(root, () => put(root, 'src/vendor/lib.js', `${index}\n`), { fields });
+    assert.match(out.note, /approval: src\/vendor\./, setting || 'no setting');
+  });
 });

@@ -54,7 +54,10 @@ Stop, say why and suggest `/banzai:feature <request>` when the work decides
 something that is costly to reverse and no accepted decision record covers
 it: a data model (the format or the place of data kept between runs
 included), a public API, a new dependency, a security boundary, or a choice
-that many parts of the code will have to follow. Name the decision.
+that many parts of the code will have to follow. Name the decision. It is
+costly when undoing it means moving stored data, making users or other
+systems adapt, reworking many files or taking back access or data that it
+gave away; no other choice is a reason to stop.
 
 One such decision goes into the dialog below instead of a stop, when a
 single question settles it: you can lay out the real options in a few lines,
@@ -66,12 +69,6 @@ project already has in its place or says against it. Stop when the work
 holds several such decisions, when one needs options compared in more depth
 than a question holds, or when the session has no dialog or nobody answers
 it. Such a decision is never your own choice.
-
-A sentence of an accepted decision record that the work makes untrue, while
-its decision stands, is a question of that dialog too: give the old and the
-new sentence. A yes is the developer's word for the amendment; without an
-answer, stop. When the decision itself would change, the paragraph above
-holds.
 
 Then decide what else to ask. Substance is what the change covers and for
 whom. It is open when the request names a kind of thing but not which ones
@@ -92,8 +89,7 @@ language the developer writes in.
 
 Where the session has no such dialog, or nobody answers it, take the answer
 you would have recommended and treat it as your own choice, except for a
-decision that is costly to reverse and for an amendment of a record: there,
-stop.
+decision that is costly to reverse: there, stop.
 
 ## 3. Requirements
 
@@ -112,8 +108,8 @@ the approval command: this work needs none.
 A decision that the developer settled in the dialog of step 2 gets its
 decision record before the plan. Guide: `design.md`. The answer in the
 dialog is the acceptance that guide asks for: give the record the status
-Accepted and do not ask again. An amendment the developer agreed to there
-is made now, as the same guide says.
+Accepted and do not ask again. An accepted record that the same guide says
+to amend is amended now, with no question.
 
 Steps 3 and 4 write `requirements.md`, `plan.md` and such a record, and
 nothing else. Change no source or test file before step 5 has ended: the
@@ -122,11 +118,13 @@ code as it is.
 
 ## 5. Plan review
 
-A work that `/banzai:plan` prepared has a plan audit in `review.md` already.
-Audit the plan all the same: you build the documents as they are now. When
-the newest such section leaves a `blocker` open and the request does not
-decide it, stop as in step 2, before any source change, and name
-`/banzai:plan <work>`.
+A work may have a plan audit in `review.md` already, from `/banzai:plan` or
+`/banzai:review`. First correct the plan for each finding its newest such
+section leaves open that has one right correction, and add to the finding's
+line what became of it. When a `blocker` it leaves open needs a choice and
+the request does not decide it, stop as in step 2, before any source
+change, and name `/banzai:plan <work>`. Then audit the plan all the same:
+you build the documents as they are now.
 
 Call the Skill tool with the skill `banzai:audit` and the args
 `plan <work>`, with nothing added: it starts a reviewer that has not seen
@@ -156,7 +154,10 @@ before any source change.
 
 Guide: `implement.md`. When the work needs a different public contract or
 work the plan does not cover, change `requirements.md` and `plan.md` first,
-record the change under "Deviations" in `report.md` and go on.
+record the change under "Deviations" in `report.md` and go on. When it
+conflicts with the decision of an accepted record, change neither the
+record nor the source it rules: build the rest, record the conflict under
+"Deviations" and name it in your last message.
 
 ## 7. Test
 
@@ -179,9 +180,9 @@ fails, do the audit yourself and write `Independent: no`.
 Fix each confirmed `blocker` and `major` finding with the smallest change
 that closes it, and run the checks that cover it. For a defect that could
 come back, write the test that fails without the fix first. Leave a `minor`
-finding open. A fix that needs a different design, or that changes an
-accepted decision record, is not made: the finding stays open. Never reject
-a finding; only the developer does.
+finding open. A fix that needs a different design, or that changes the
+decision of an accepted record, is not made: the finding stays open. Never
+reject a finding; only the developer does.
 
 After fixes, call the audit with `change <work>` once more. Add a dated
 section to `review.md`: each earlier finding closed or still open, and any

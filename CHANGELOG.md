@@ -2,7 +2,71 @@
 
 All notable changes to the Banzai plugin are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). A change to a command name, to
-the hook's decisions or to the document layout is a breaking change.
+the hook's decisions or to the document layout is a breaking change. When an
+update asks something of you, its section opens with "Action needed".
+
+## 1.6.0 - 2026-12-15
+
+### Action needed
+
+Once in each project that has decision records, while no approved plan is
+being built (an edit of a record that a plan links to ends its approval):
+
+- Move a rule that must still hold from another section of an accepted
+  record, such as "Consequences", into its "Decision" section, and add a
+  dated line under "Amendments". Left where it is, the rule no longer binds
+  later work. The format did not change: nothing else in a record needs an
+  edit.
+- Compare the project's own rules for records, such as those in
+  `documentation/decisions/README.md`, with the changes below. A rule that
+  an accepted record is never edited contradicts them. While it stays,
+  Claude reads two opposite instructions and may follow either.
+
+### Changed
+
+- A new decision record says what a later addition of the same kind must
+  follow, such as a new field of a stored format, so that a work which
+  adds one under that rule does not have to replace the record.
+- Only the "Decision" section of a decision record binds later work. A new
+  record leaves values, versions and lists to the code.
+- A sentence of an accepted record that a work makes untrue, while its
+  decision stands, is corrected without a question: the plan's "For
+  approval" section names the amendment, and your approval of the plan
+  accepts it. One found while an approved plan is built is corrected once
+  the work's report is complete, and the report names it. `/banzai:fix`
+  corrects such a sentence and names it in its report. Before, each
+  amendment waited for your yes.
+- A choice gets a decision record only when undoing it would mean moving
+  stored data, making users or other systems adapt, reworking many files or
+  taking back access or data. Any other choice is named in the plan's "For
+  approval" section.
+- A work that replaces a choice of an accepted record which is cheap to
+  undo, such as a wait or a limit, amends the record. Before, it wrote a
+  second record and waited for your yes.
+- A review tries a record's check with a breach made by mistake. A way
+  round the check that has to be written on purpose is no finding.
+- A review that ends in `pass` says that the work can go as it is. A review
+  after a `pass` checks the fixes made since and reports a new finding
+  only when it is a `blocker` or a `major`.
+- A review does not take a search that finds nothing as proof that
+  something never happens, such as "no code reads this column": it runs
+  the code and looks at what it does, or says that only a search held
+  the claim.
+- `/banzai:auto <work>` corrects the plan for the findings a plan audit
+  left open that have one right correction, and stops only at a `blocker`
+  that needs your choice. Before, it stopped at every `blocker` that
+  `/banzai:review <work>` recorded.
+- `/banzai:auto` that meets a conflict with an accepted decision record
+  while it builds changes neither the record nor the source it rules, and
+  names the conflict in its last message.
+- The hook's notice and dialog say that source files changed during a tool
+  call, where they said the call changed them.
+
+### Fixed
+
+- A shell or MCP change inside a Git submodule is found when the repository
+  tells Git to ignore changes there (`submodule.<name>.ignore`,
+  `diff.ignoreSubmodules`).
 
 ## 1.5.0 - 2026-12-09
 

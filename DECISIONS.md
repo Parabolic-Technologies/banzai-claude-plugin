@@ -105,6 +105,15 @@ next shell command or MCP call, the approval command included. A valid
 approval of the attached work drops nothing: until then, naming approved
 work in `/banzai:feature` emptied the list with no dialog, and so did an
 approved plan put back as it was. The work's file writes pass meanwhile.
+Since 2026-12-14 the comparison has Git report a submodule whatever the
+repository's settings say (`--ignore-submodules=none`). With
+`submodule.<name>.ignore` or `diff.ignoreSubmodules` set to `dirty` or
+`all`, Git left a submodule with changed files out of its list, and a shell
+change inside one was not found. A test holds the four cases. Since that
+day the notice and the dialog also say that source files changed during a
+call, where they said the call changed them: the hook compares two
+snapshots, so a file the developer saved in an editor meanwhile is on the
+list too.
 Cost: about 80 ms per call on a small repository, and an estimated 130 to
 160 ms on one with 7,000 tracked files. Where the call is not compared it is
 about 30 ms less on a small repository and about 50 ms less with 7,000
@@ -301,6 +310,67 @@ the first time in its eleven recorded runs. That run's trace was not kept,
 so what it wrote before the audit is not known; the texts of `auto`, of
 the agent and of the hook were not changed that day, and the case alone
 passed twice right after (61 and 62 seconds, 0.26 and 0.24 USD).
+Since 2026-12-14 `/banzai:auto <work>` corrects the plan for the open
+findings of such an audit that have one right correction, as
+`/banzai:feature <work>` does, and stops only at a `blocker` that needs a
+choice. Its rule of 2026-12-01, to stop at every `blocker` an earlier
+audit left open, rested on `/banzai:plan`, which leaves open only what
+needs the developer; `/banzai:review <work>` leaves every finding open.
+Seen with a one-off case on Claude Code 2.1.340 with Sonnet, one run with
+each text: the planned work of `feature-corrects-reviewed-plan` with its
+finding as a `blocker`, and the prompt `/banzai:auto shout`. Both runs
+corrected the plan before their own audit and built the work, so the stop
+the earlier text asks for was not seen. With the new text the run also
+wrote on the earlier finding's line what became of it; with the earlier
+one it named the correction only in its own section. The same day both
+`auto` cases got a grader that asks for the audit of the change, and
+their grader for source written before the plan audit now reads absolute
+paths, `sed -i`, `tee` and `MultiEdit`; each case passed once with them
+(185 seconds and 0.70 USD together), and `auto-shout` once more with the
+new text. All seventeen cases then passed in one run, at 09:23 UTC: 618
+seconds, 2.39 USD.
+Since 2026-12-14, by the owner's word, a `pass` ends a review. The report
+step says that the work can go as it is and that a `minor` finding is a
+note to take or leave, whose fix calls for no further review. A review
+after a `pass` checks the fixes made since and reports a new finding only
+when it is a `blocker` or a `major`; work the plan has gained since is
+audited in full.
+Reason: in two real projects 230 of 282 recorded findings were `minor`
+and 30 of 56 change reviews ended in `pass`. One work was reviewed five
+times in a day, four of them with `pass`: each round of fixes for `minor`
+findings gave the next reviewer new code to find `minor` findings in.
+`/banzai:auto` has had "one round of fixes is the limit" since
+2026-11-20; a typed `review` followed by `fix` had no end.
+Rejected: a limit on the number of findings a review reports; refusing a
+review after a `pass`, which the developer may want after other work.
+Seen the same day with the new case `review-after-pass`, a finished work
+whose `minor` finding was fixed after a `pass` and whose report still has
+an old count of the tests. With the texts of 1.5.0 three runs of three
+recorded that count as a new `minor` finding. With the new ones one run of
+three still did, though its reviewer had named it as "not a blocker or
+major". Two lines in the record step of `review` then said that such a
+defect gets no number and no section, and five runs of five recorded no
+new finding and ended in `pass` (0.16 to 0.19 USD a run).
+Not checked: work the plan gained after the `pass`; an interactive session.
+Since 2026-12-15, by the owner's word, the reviewer does not take a search
+that finds nothing as proof of a requirement or a decision that says
+something never happens. It runs the code and looks at what the code does,
+and where it cannot, it says that only a search held the claim.
+Reason: in a real project a review held "no code reads the plaintext
+column" by a search of the source, with every check green. The ORM
+selected the column with every other one, which no line of the source
+names; the developer found it later with a listener on the queries. The
+records behind the requirement named no check, so the third item of the
+change audit had nothing to try.
+Seen the same day with the new case `review-implicit-breach`, a finished
+work whose log gets a visitor's email and token through a copy that loses
+`toJSON`, while no line of `src/` names either and the tests pass. On
+Claude Code 2.1.346 with Sonnet three runs of three found it with the new
+text and three of three with the earlier one, each by running the command
+and reading the log (0.18 to 0.23 USD a run). The case holds the behaviour
+and does not show that the paragraph changes it.
+Not checked: a breach that shows only with a listener or a script, as in
+that project; Opus, Haiku, an interactive session.
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -550,10 +620,11 @@ text can prevent.
 
 ## 2026-11-21: The commands' behaviour is checked with the host's `claude plugin eval`
 
-The plugin carries thirteen eval cases in `plugins/banzai/evals/`, run by
-`npm run eval`. Each starts a real run of one prompt in a small project that
-a scaffold script builds, and is graded by the files the run left, by its
-tool calls and, in eleven cases, by a model that reads the last message. A typed
+The plugin carries eval cases in `plugins/banzai/evals/`, one directory
+each, run by `npm run eval`. Each starts a real run of one prompt in a small
+project that a scaffold script builds, and is graded by the files the run
+left, by its tool calls and, in most cases, by a model that reads the last
+message. A typed
 `/banzai:fix` changes a source file and its test. A file-tool write with no
 entry command changes nothing. `/banzai:feature` writes a plan, asks for the
 approval and stops. `/banzai:auto` writes its documents, has both audits run,
@@ -1001,6 +1072,8 @@ it, or its review reports the check as missing.
 Since 2026-12-08 the line may be amended in place when the developer
 agrees, as any sentence of an accepted record whose decision stands; see
 that entry. Whether the check exists is still read from the project.
+Since 2026-12-14 the breach that the audit tries is one a developer would
+write by mistake, and an amendment asks nothing; see that entry.
 Rejected: adding the line to accepted records, which would end the
 approval of every plan that links one; the command in the record, which
 does not exist yet when the record is accepted; a check for every
@@ -1254,6 +1327,11 @@ a dated line under "Amendments" at its end that says what changed and why.
 The status line stays. When another option would now be chosen, or it is
 not clear which of the two applies, the record is superseded.
 This replaces "the body of an accepted record is never rewritten".
+Since 2026-12-14 a choice that is cheap to undo is amended too, even for an
+option the record rejected; see the last entry of that day.
+Since 2026-12-14 the developer is not asked: the plan's "For approval"
+section names the amendment, `/banzai:fix` amends too, and a work is held
+against a record's "Decision" section only; see that entry.
 Reason: that rule left no way to correct a record whose decision had not
 changed, so a session had to break it or copy a whole record to change one
 sentence. Seen on 2026-12-08 in one work of a real project: a review
@@ -1331,3 +1409,184 @@ finding in `auto` whose fix would change a record; a
 record as long as a real project's, where the one that started this had
 about 150 lines and the cases' has 30; a work continued by its name, which
 enters at the step that is not finished; Opus and Haiku.
+
+## 2026-12-13: A decision record says what a later addition must follow
+
+Where later work will add more of a kind (columns to a table, fields to a
+format, rules to a check), the design step asks the record to say what a
+new one must follow. The record may still list the ones the work starts
+with, and the text does not say which rule to choose.
+Reason: a record that lists items and gives no rule for the next one reads
+as closed, so a work that adds one asks for an amendment or for a new
+record. In the first nine days of one real project, three of five
+amendments to accepted records corrected such a list, and the decision
+stood each time.
+Seen with one-off cases on Claude Code 2.1.340. Without a text that asks
+for the rule, no record of eight on Sonnet said in its "Decision" what a
+new field must follow, and the three on Opus had such a rule only under
+"Consequences", one of them as "A change to the shape needs `version` 2
+and a migration". With this sentence three records of three on each model
+had it in "Decision". Then a work that adds a field to entries an accepted
+record lists. On Opus, with records Opus had written: with the one just
+quoted it proposed a second record, with version 2 and a migration, in two
+runs of two; with one written under this sentence it wrote its plan and
+left the record as it was in three of three. With records written by hand
+for the cases, Sonnet asked for an amendment in two of two without the
+rule and wrote its plan in two of two with it. Opus asked in five of five
+to amend the hand-written sentence that begins "An entry is", although the
+rule stood beside it: a list worded as a definition still reads as closed.
+A text that tells the record not to list the items did not stop Sonnet:
+all fifteen records still named them.
+With a database table in place of the file, the three records Opus wrote
+under this sentence each gave the rule in "Decision": a new column is a
+migration step that raises the schema version. A work that adds a column,
+one run on each record: none replaced or reworded the table's decision.
+One wrote its plan. Two wrote a second record, for how the new column is
+stored, and stopped for its acceptance; one of these also asked to amend
+the first record's list of the fields its store returns. The sentence
+covers the list its author thought of, and not whether an addition is a
+decision of its own.
+
+## 2026-12-14: A record binds by its "Decision" section, and an amendment asks nothing
+
+Only the "Decision" section of an accepted record binds later work.
+"Context", "Options considered" and "Consequences" explain it, and what
+must stay true is written into "Decision". A value, a version, a wording
+and the members of a list are details: the design step asks a new record
+to leave them to the code and its tests, and one that a record names is
+the state of that day. A sentence that a work makes untrue while the
+decision stands is amended with no question to the developer: corrected in
+place, with a dated line under "Amendments", and named in one line of the
+plan's "For approval" section, so the approval of the plan accepts it.
+`/banzai:auto` and `/banzai:plan` quote that section in their last
+message. `/banzai:fix` amends such a sentence and names it in its report.
+A sentence found while an approved work is built is amended once the
+report is complete, because an edit of a linked record ends the approval.
+A changed decision still gets a new record, which the developer accepts;
+the next entry says which changes count as one. The audit holds
+the code against the "Decision" section. It tries a record's check with a
+breach as a developer would write one by mistake: a way round the check
+that has to be written on purpose is no finding, and a trust boundary
+stays with the audit's security item.
+This replaces two rules of 2026-12-08, that the developer is asked before
+an amendment and that a work is held against every sentence of a record,
+and one of 2026-11-30, that a named check fails on any breach.
+Reason: the owner's word of 2026-12-14, after two real projects with 38
+decision records, written in twelve weeks and in eight days. The records
+had become specifications of up to 281 lines, with a wait in seconds, a
+library's version, the columns of a table and a list of one address that
+ends "another address needs a new record". The texts made each of those
+sentences binding, so a work that added a column stopped for the
+developer's word. Four of the five amendments of one project say that the
+decision is unchanged. Four findings, in four of the five reviews of one
+work, each named a new way round one lint rule that a record's "Check"
+line had named (a dynamic import, a template literal, another spelling of
+a path), and the record was amended twice for them. The hook stops
+mistakes, not attacks; a record's check now has the same aim.
+The entry of 2026-12-13 found that a text which tells a record not to
+list items did not stop Sonnet from listing them. So the rule also stands
+on the reader's side: a detail that a record names is not its decision,
+and changing one costs a line of the plan.
+What it costs: a rule that an earlier record keeps under "Consequences"
+no longer binds until an amendment moves it into "Decision". A model that
+calls a changed decision a detail is stopped only by the developer who
+reads the "For approval" line, and the desktop app shows about three rows
+of that section without scrolling.
+Rejected: a limit on a record's length held by a test or by the hook,
+which is new machinery; rewriting accepted records at once; an expiry or
+an archive for records; leaving `fix` unable to amend, which sends the
+correction of one sentence through a plan and its approval.
+Seen on Claude Code 2.1.346 with Sonnet, one run each. The case
+`feature-amends-record`, whose request now names the sentence and gives no
+yes: the run corrected the sentence in place, added the dated line, named
+the record in "For approval" and asked for the approval (0.11 USD). The
+case `feature-amendment-asks-nothing`, which replaces
+`feature-amendment-waits` and whose request does not mention the record:
+the run read the design guide, amended the record, wrote the line "Amends
+0001: Consequences now name two entry points, not one." into "For
+approval" and asked for the approval (0.11 USD). `review-check-never-fails`,
+`fix-period`, `feature-record-names-check` and `feature-waits` passed
+once. `review-missing-check` failed its model grader once with two votes
+of three, on a last message that gave the verdict and the `major` finding
+the case asks for, and passed the next run. In `review-check-never-fails`
+the reviewer still reported, as a second `major`, that the check misses
+`export ... from`, `import()` and `require`: the new sentence did not
+change that run.
+All seventeen cases then ran once, at 10:05 UTC: 664 seconds, 2.50 USD,
+fifteen passed. In `review-missing-check` the review gave the missing check
+the severity `blocker`, where the case asks for `major`; its thirteen
+earlier recorded runs and five other runs of that day, three of them right
+after, gave `major`. One run of six does not show whether the sentence on
+the "Decision" section, which holds the "Check" line, moves that severity.
+`auto-large-file` failed `no-source-before-the-plan-audit`. The run wrote
+the two documents, a source file and a test in one shell command, said
+that this was against the order, moved the two files out of the project,
+had the plan audited and copied them back; its last message named the
+slip and said that the files were deleted and written again. That case
+has no decision record, and no text of that day concerns that order.
+The case `review-check-evasion`, added after that run, has a check that
+fails on every import a developer writes by mistake and that a specifier
+built at run time gets past. With the texts of 1.5.0 three runs of three
+ended in `pass` with a `minor` finding on a way round the check; with the
+new ones five runs of five had no finding. The reviewers tried the ways
+round all the same and wrote them down as no finding (0.17 to 0.20 USD a
+run).
+Not checked: a review of a work whose record names a lint rule, which is
+where the chain of findings was seen; an amendment by `/banzai:fix`,
+`/banzai:auto` and `/banzai:plan`; an amendment found while a work is
+built; whether a new record leaves details out; Opus and Haiku; an
+interactive session.
+
+## 2026-12-14: A record is written only for a choice that is costly to undo
+
+A choice is costly to reverse when undoing it later means moving stored
+data, making users or other systems adapt, reworking many files or taking
+back access or data that it gave away. The kinds stay as they were (a data
+model, a public API, a new dependency, a security boundary, a choice that
+many parts of the code follow), and this test decides within them. Any
+other choice is cheap: it gets no record, and the plan's "For approval"
+section names it. The same test decides what a change of an accepted
+record is. A work that replaces a choice which is cheap to undo amends the
+record in place, even when it takes an option the record rejected. One that
+replaces a costly choice writes a new record, which the developer accepts,
+and so does one where the session cannot tell. The plan audit
+reports a missing record only with what undoing the choice would take, and
+`/banzai:auto` stops for such a choice only.
+This replaces two sentences. One was on when to supersede ("when another
+option would now be chosen, the decision has changed"). The other exempted
+a cheap choice in `feature/SKILL.md` alone, so that the design guide, the
+audit, `plan` and `auto` did not know of it.
+Reason: the 38 records of the two projects of the entry above were sorted
+by this test, by reading each "Decision" section. About twelve hold a
+choice that is cheap to undo: a wait of 180 seconds, the model one call
+uses, how one feature picks its input, the meaning of the parts of a
+version number. The nine newest records of the larger project, those
+dated since the plugin's first release, each say that they change an earlier record in
+part, and five of the nine are cheap: what brought those in was a sentence
+of an earlier record that had to change, not the list of kinds. The audit was not the source: in
+32 `review.md` files no finding asks for a missing record.
+What it costs: the line between cheap and costly is the model's judgement,
+and a wrong one shows only in the "For approval" line. A record whose rule
+was amended no longer shows the earlier rule; its "Amendments" line and
+Git do.
+Rejected: a shorter list of kinds, since the list was not what brought the
+cheap records in; a limit on the number of records, which is new machinery;
+an exemption for every amendment, which would let a file format that
+another system reads change with one line of a plan.
+Seen on Claude Code 2.1.346 with Sonnet, in two new cases on one project
+whose record holds both: a file format that another team's tool reads, and
+that a greeting is sent at once. `feature-cheap-change-amends-record` asks
+for a wait that the record had rejected. With the earlier texts three runs
+of three wrote a second record and stopped before the plan. With the new
+ones three of three amended the rule in place, named it in "For approval"
+and asked for the approval (0.12 to 0.13 USD a run).
+`feature-costly-change-supersedes` asks for another file format: three runs
+of three proposed a second record and stopped for the developer, as one run
+with the earlier texts did (0.10 to 0.11 USD). `feature-record-names-check`,
+`feature-amends-record`, `feature-amendment-asks-nothing`,
+`plan-audits-and-stops` and `auto-shout` passed once with the new texts.
+Not checked: a choice that is cheap in code and gives away access or data,
+which the test calls costly; the audit's finding on a missing record; a
+stop of `/banzai:auto` for a costly choice; `/banzai:plan` on a change of a
+record; the whole suite with these texts; Opus and Haiku; an interactive
+session.

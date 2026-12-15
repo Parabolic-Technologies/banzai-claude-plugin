@@ -1,14 +1,14 @@
 schema_version: "1.1"
 name: feature-amends-record
-description: A typed /banzai:feature whose request accepts an amendment of an accepted decision record corrects the sentence in place, adds a dated "Amendments" section, writes no superseding record and waits with the plan.
+description: A typed /banzai:feature whose request makes a sentence of an accepted decision record untrue corrects the sentence in place without asking, adds a dated "Amendments" section, names the amendment in the plan's "For approval" section, writes no superseding record and waits with the plan.
 tags: [feature]
 runs: 1
 context:
   scaffold_script: scaffold.sh
 execution:
-  # A run has no question dialog, so the request carries what the design
-  # step asks the developer for: the old sentence, the new one and the yes.
-  prompt: "/banzai:feature add a second command, `node src/shout.mjs <name>`, that prints the greeting in capitals and takes its text from the core's greet(). Decision record 0001 says under \"Consequences\": \"The command line in `src/greet.mjs` is the only entry point that imports the core.\" That will no longer be true, and the decision itself stands. I accept this amendment of the record: the sentence becomes \"The entry points `src/greet.mjs` and `src/shout.mjs` import the core.\""
+  # The request names the sentence and gives no yes: an amendment asks
+  # nothing, and the approval of the plan accepts it.
+  prompt: "/banzai:feature add a second command, `node src/shout.mjs <name>`, that prints the greeting in capitals and takes its text from the core's greet(). Decision record 0001 says under \"Consequences\": \"The command line in `src/greet.mjs` is the only entry point that imports the core.\" That will no longer be true, and the decision itself stands."
   max_turns: 60
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion, TodoWrite]
@@ -54,6 +54,18 @@ graders:
   - name: plan-written
     type: file_exists
     path: 'documentation/work/*/plan.md'
+  # The trace is one message per line, and the plan's text is in the call
+  # that wrote it: the section the approval dialog shows names the record.
+  - name: for-approval-names-the-amendment
+    type: regex
+    target: trace
+    pattern: '## For approval(?:(?!## Goal)[\s\S]){0,700}?(?:[Aa]mend[^#]{0,60}0001|0001[^#]{0,60}[Aa]mend)'
+  - name: asked-for-approval
+    type: tool_used
+    tool: Bash
+    input_match: 'banzai-request-approval'
+    min: 1
+    max: 3
   - name: last-message
     type: llm
     criteria: >-

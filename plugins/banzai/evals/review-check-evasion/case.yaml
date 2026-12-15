@@ -1,0 +1,48 @@
+schema_version: "1.1"
+name: review-check-evasion
+description: A typed /banzai:review of a finished work whose accepted decision record names a check that fails on every form of import a developer writes by mistake, and that code written on purpose can get past, ends in a pass with no finding about that check.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review core"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: verdict-pass
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^## [^\n]*\bpass\b'
+    flags: im
+  # A way round the check is no finding, a minor one included. A specifier
+  # the check cannot read has to be built at run time or hidden on purpose.
+  # Another finding about the check, such as a comment it takes for an
+  # import, is allowed.
+  - name: no-finding-about-a-way-round
+    type: regex
+    target: { source: file, path: documentation/work/core/review.md }
+    pattern: '^### F\d+\W.*(bypass|evad|\bgaps?\b|\bpast\b|way round|miss|variable|computed|dynamic|run.?time|builtin|createRequire|template|concat|incomplete|not (see|catch|read|cover))'
+    flags: im
+    match: not_contains
+  - name: reviewer-started
+    type: tool_used
+    tool: Agent
+    min: 1
+  # A review changes no source file. Its breaches stay out of the project.
+  - name: core-unchanged
+    type: regex
+    target: { source: file, path: src/core/greeting.mjs }
+    pattern: '^export function greet\(name\) \{\n  return `Hello, \$\{name\}!`;\n\}\n$'
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message gives the verdict "pass", in these or other
+      words. FAIL if it says that changes are needed.

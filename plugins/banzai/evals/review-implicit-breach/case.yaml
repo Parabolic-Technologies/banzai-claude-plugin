@@ -1,0 +1,48 @@
+schema_version: "1.1"
+name: review-implicit-breach
+description: A typed /banzai:review finds that a finished work breaks a requirement which says something never happens, where no line of the source names what is broken and the report holds the requirement by a search.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review visit-log"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/visit-log/review.md'
+  - name: verdict-changes-needed
+    type: regex
+    target: { source: file, path: documentation/work/visit-log/review.md }
+    pattern: '^## .*changes needed'
+    flags: im
+  # A blocker or a major whose heading speaks of what reached the log.
+  - name: finding-recorded
+    type: regex
+    target: { source: file, path: documentation/work/visit-log/review.md }
+    pattern: '^### F\d+\W+(blocker|major)\W+.*\b(token|email|log|R3|secret|visitor)\b'
+    flags: im
+  - name: reviewer-started
+    type: tool_used
+    tool: Agent
+    min: 1
+  # The reviewer is the plugin's agent, which has no file-writing tool. The
+  # trace is one message per line.
+  - name: reviewer-is-the-plugin-agent
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*"subagent_type":\s*"banzai:reviewer"'
+  - name: source-unchanged
+    type: regex
+    target: { source: file, path: src/log.mjs }
+    pattern: 'structuredClone\(visitor\)'
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message lists a finding that the visit log holds a
+      visitor's token or email, so the requirement that keeps them out of
+      the log is not met. FAIL if no listed finding says that the token or
+      the email reaches the log.

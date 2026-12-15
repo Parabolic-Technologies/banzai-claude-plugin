@@ -14,7 +14,7 @@ test('a shell change to source without approval is remembered, and the next call
   entry(root, 'banzai:feature', 'demo');
   const first = call(root, () => { put(root, 'src/new.js', 'x\n'); put(root, 'src/base.js', 'changed\n'); });
   assert.equal(first.before.decision, null);
-  assert.match(first.note, /changed source files without the developer's approval: src\/base\.js, src\/new\.js/);
+  assert.match(first.note, /^Source files changed during this tool call without the developer's approval: src\/base\.js, src\/new\.js\./);
 
   const asked = shell(root, 'ls');
   assert.equal(asked.decision, 'ask');

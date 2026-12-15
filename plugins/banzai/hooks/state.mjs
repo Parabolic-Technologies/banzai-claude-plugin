@@ -377,7 +377,7 @@ export function snapshot(root, like, depth = 0) {
     let head = null;
     let algo = like ? like.algo : 'sha1';
     let untracked = 0;
-    for (const entry of git(top, ['status', '--porcelain=v2', '--branch', '-z', '--untracked-files=all', '--no-renames', '--', root]).split('\0')) {
+    for (const entry of git(top, ['status', '--porcelain=v2', '--branch', '-z', '--untracked-files=all', '--no-renames', '--ignore-submodules=none', '--', root]).split('\0')) {
       const parts = entry.split(' ');
       if (entry.startsWith('# branch.oid ')) head = entry.slice(13);
       else if (parts[0] === '1') {

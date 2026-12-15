@@ -223,12 +223,15 @@ above.
 3. The model writes `plan.md` in the work's directory. A larger request
    first gets `requirements.md`, and a choice that is costly to reverse gets
    a decision record under `documentation/decisions/`, which you accept in
-   chat before the plan is written. The record names the check that fails
+   chat before the plan is written: one whose undoing would mean moving
+   stored data, making users or other systems adapt, reworking many files or
+   taking back access or data. The record names the check that fails
    when code leaves the decision (a lint rule, a test, a type, a schema),
    or says "review only" and why; the plan adds a check the project lacks.
 4. An approval dialog appears. It quotes the plan's "For approval" section,
    which says what will be built and names each choice the model made for
-   you, and it names the files your answer approves.
+   you and each sentence it corrected in an accepted decision record, and
+   it names the files your answer approves.
 5. "Yes" approves exactly those files as they are. If one of them changes
    later, the approval ends and the dialog comes again.
 6. The model writes the code and the tests, runs the project's checks and

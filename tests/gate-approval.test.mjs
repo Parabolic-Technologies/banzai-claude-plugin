@@ -140,7 +140,8 @@ test('decision records linked from the plan are part of the approval', () => {
   put(root, 'documentation/decisions/0001-storage.md', 'v1\n');
   put(root, 'documentation/decisions/0002-other.md', 'v1\n');
   put(root, 'documentation/decisions/security/0007-auth.md', 'v1\n');
-  put(root, 'documentation/work/demo/plan.md', 'See [storage](../../decisions/0001-storage.md), ../../decisions/security/0007-auth.md and decisions/../../../src/x.md.\n' + SUMMARY);
+  put(root, 'src/x.md', 'outside the records\n');
+  put(root, 'documentation/work/demo/plan.md', 'See [storage](../../decisions/0001-storage.md), ../../decisions/security/0007-auth.md and decisions/../../src/x.md.\n' + SUMMARY);
   const asked = shell(root, `${COMMAND} demo`);
   assert.match(asked.reason, /documentation\/decisions\/0001-storage\.md/);
   assert.match(asked.reason, /documentation\/decisions\/security\/0007-auth\.md/);

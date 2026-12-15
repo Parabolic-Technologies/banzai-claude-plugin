@@ -75,9 +75,12 @@ Brief for the reviewer:
 >
 > 1. Requirements: each one is met, and nothing was built beyond them.
 > 2. Plan: each task is done as approved, and each deviation is reported.
-> 3. Decisions: each linked record is Accepted and the code follows it. A
->    check that a record names exists, runs with the project's checks and
->    fails on a breach, tried in a scratch copy. If not, report a `major`.
+> 3. Decisions: each linked record is Accepted and the code follows its
+>    "Decision" section. A check that a record names exists, runs with the
+>    project's checks and fails on a breach as a developer would write one
+>    by mistake, tried in a scratch copy. If not, report a `major`. A way
+>    round the check that has to be written on purpose is no finding; item
+>    5 covers a trust boundary.
 > 4. Correctness: failure paths, limits, empty and hostile input, concurrent
 >    use, and what happens when an operation is interrupted.
 > 5. Security: every trust boundary the change touches. Try the forbidden
@@ -104,7 +107,10 @@ Brief for the reviewer:
 > will occur) or `minor`. When you find nothing, say what you checked.
 
 For a repeated review, add each earlier finding to the brief, with its
-status, as a thing to check for closure.
+status, as a thing to check for closure. When the newest earlier review has
+the verdict `pass`, add: "The work passed its review. Check the fixes made
+since, and report a new finding only when it is a blocker or a major. Work
+the plan has gained since is audited in full."
 
 ## 3. Verify
 
@@ -153,15 +159,19 @@ A repeated review checks closure first: each earlier finding is closed,
 still open or rejected. Only the developer rejects a finding: in the
 request, in chat, or as their words quoted in the work's `report.md`. Record
 those words. A rejected finding stays rejected and is not
-raised again without new evidence.
+raised again without new evidence. After an earlier `pass`, a new `minor`
+defect that the reviewer names all the same gets no number and no section
+of its own: one line under "Reviewed" at most.
 
 ## 5. Report
 
 Tell the developer the verdict and list the findings, worst first, each in
 one line with its location. Do not fix anything. The developer decides which
 findings to act on: `/banzai:fix <findings>` applies them, and
-`/banzai:feature <work>` is the way when a fix changes the plan or an
-accepted decision record. Show a command the developer is to type in a
+`/banzai:feature <work>` is the way when a fix changes the plan or the
+decision of an accepted record. With `pass`, say that the work can go as it
+is: a `minor` finding is a note to take or leave, and fixing one calls for
+no further review. Show a command the developer is to type in a
 `text` code block, not a `bash` one: it goes into the message box, and the
 shell does not know it.
 

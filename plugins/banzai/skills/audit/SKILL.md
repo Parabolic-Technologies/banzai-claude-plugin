@@ -48,7 +48,10 @@ a copy: that is the next step's work, and the change audit checks it.
    runs included), a public API, a new dependency, a security boundary, or a
    choice that many parts of the code will have to follow. Report such a
    decision as a `blocker` whose summary starts with "Needs the
-   developer:".
+   developer:", and say what undoing it would take: stored data to move,
+   users or other systems to adapt, many files to rework, or access or
+   data given away. Without one of these the choice needs no record, and
+   item 4 covers it.
 7. Size: no task takes a source or test file past the project's size limit
    (the one in `CLAUDE.md` or `AGENTS.md`, or 500 lines when neither names
    one), and none leaves a file that is already past it longer than it was
@@ -66,9 +69,12 @@ check them, do not trust them.
 
 1. Requirements: each one is met, and nothing was built beyond them.
 2. Plan: each task is done as planned, and each deviation is reported.
-3. Decisions: each linked record is Accepted and the code follows it. A
-   check that a record names exists, runs with the project's checks and
-   fails on a breach, tried in a scratch copy. If not, report a `major`.
+3. Decisions: each linked record is Accepted and the code follows its
+   "Decision" section. A check that a record names exists, runs with the
+   project's checks and fails on a breach as a developer would write one
+   by mistake, tried in a scratch copy. If not, report a `major`. A way
+   round the check that has to be written on purpose is no finding; item 5
+   covers a trust boundary.
 4. Correctness: failure paths, limits, empty and hostile input, concurrent
    use, and what happens when an operation is interrupted.
 5. Security: every trust boundary the change touches. Try the forbidden
@@ -84,9 +90,20 @@ check them, do not trust them.
    limit, as the plan audit defines it, and left no file that was already
    past it longer than it was before the work. Report either as `major`.
 
+A requirement or a decision that says something never happens (no code
+reads a column, no secret reaches a log) is not shown by a search that
+finds nothing: a library that selects every column or a value written
+whole does it without naming it. Run the code and look at what it does
+(the queries it sends, the lines it writes), in a scratch copy or with a
+script outside the project. Where you cannot, say under what you did not
+check that only a search held it.
+
 When the work directory has a `review.md`, check the findings of its change
 reviews first: say for each one whether it is closed or still open, with the
-evidence. Its plan audit is background.
+evidence. Its plan audit is background. When the newest of those reviews
+has the verdict `pass`, the work is reviewed: check the fixes made since,
+and report a new finding only when it is a `blocker` or a `major`. Work
+the plan has gained since is audited in full.
 
 ## Reply
 

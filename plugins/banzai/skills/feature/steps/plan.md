@@ -16,6 +16,7 @@ Decisions: [0007 Title](../../decisions/0007-title.md)
 
 <What will be built, in one line.>
 - <A choice you made that the developer did not make.>
+- <Amends 0007: what its sentence says now.>
 
 ## Goal
 
@@ -97,6 +98,7 @@ the approval then covers that record too.
 - When a linked record names a check that the project lacks, a task adds
   it and "Verification" runs it.
 - When the plan finds a choice that belongs to the developer, or conflicts
-  with an accepted record, stop and ask before you finish it.
+  with the decision of an accepted record, stop and ask before you finish
+  it.
 - Do not write task checkboxes. The plan must not change after approval, so
   progress is recorded in `report.md`.

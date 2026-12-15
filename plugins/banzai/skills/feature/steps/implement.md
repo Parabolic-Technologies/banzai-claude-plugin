@@ -24,8 +24,8 @@ now; the code is where the work happens.
   was before the work, put the new code in another file, keep every public
   contract the plan fixes, and go on. When the plan named the file, record
   that under "Deviations" in the report.
-- Follow every decision record the plan links to. Its "Decision" and
-  "Consequences" sections bind the code. The exact command of a check it
+- Follow every decision record the plan links to. Its "Decision" section
+  binds the code; the rest explains it. The exact command of a check it
   names goes under "Verification" in `report.md`.
 - Match the code around the change: naming, error handling, structure and
   the conventions in the project's `CLAUDE.md` or `AGENTS.md`.
@@ -46,12 +46,15 @@ A deviation is a task that cannot be done as written, a requirement that
 cannot be met, a different public contract, or work the plan does not cover.
 
 - A different public contract, work the plan does not cover and a conflict
-  with an accepted decision record always change what the developer
+  with the decision of an accepted record always change what the developer
   approved. Stop before the change. Explain it, change the plan (and
-  supersede or amend the record through the design step when a decision or
-  a sentence of its record changes), and run the approval command again.
+  supersede the record through the design step when its decision changes),
+  and run the approval command again.
 - Any other deviation, while the requirements still hold: go on and record
-  it under "Deviations" in the report, with the reason.
+  it under "Deviations" in the report, with the reason. A sentence of a
+  record that the work makes untrue while its decision stands is one: amend
+  the record as the design step says once the report is complete, because
+  an edit of a linked record ends the approval.
 
 Do not edit the plan to match what you built without asking for approval
 again. The hook ends the approval when an approved file changes, and it then

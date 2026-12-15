@@ -201,9 +201,9 @@ function approvalStep(root, session, work) {
 // refused. An approval that is valid again accepts none of them.
 function unapprovedStep(payload, session) {
   // Another tool's dialog is not known to show the hook's text.
-  if (!showsText(payload.tool_name)) return { refusal: decision('deny', `Tool calls in this session changed source files without the developer's approval: ${session.unapproved.slice(0, 5).join(', ')}${session.unapproved.length > 5 ? ' and more' : ''}. The developer accepts them in the dialog of a shell command. Run one, for example: git status`) };
+  if (!showsText(payload.tool_name)) return { refusal: decision('deny', `Source files changed during tool calls in this session without the developer's approval: ${session.unapproved.slice(0, 5).join(', ')}${session.unapproved.length > 5 ? ' and more' : ''}. The developer accepts them in the dialog of a shell command. Run one, for example: git status`) };
   const output = decision('ask', [
-    'Tool calls in this session changed source files without the developer\'s approval:',
+    'Source files changed during tool calls in this session without the developer\'s approval:',
     ...listed(session.unapproved),
     'They are not accepted until the developer allows this tool call. Allowing it accepts them and runs it.'
   ].join('\n'));
@@ -300,7 +300,7 @@ function onAfterTool(payload, root) {
     session.unapproved = [...new Set([...session.unapproved, ...changed])].sort().slice(0, MAX_UNAPPROVED);
   });
   const what = `${changed.slice(0, 10).join(', ')}${changed.length > 10 ? ` and ${changed.length - 10} more` : ''}`;
-  notes.push(`This tool call changed source files without the developer's approval: ${what}. The next shell command or MCP tool call will ask the developer to accept them.`);
+  notes.push(`Source files changed during this tool call without the developer's approval: ${what}. The next shell command or MCP tool call will ask the developer to accept them.`);
   return { ...context(event, notes.join('\n')), systemMessage: `banzai: source changed without approval (${what}). The next shell command or MCP tool call will ask you to accept it.` };
 }
 
