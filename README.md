@@ -335,7 +335,7 @@ no source file.
 | `start <subject>` | Stores your plan, or drafts one from your goal and answers.          |
 | `next`            | Reports where the epic stands and names the next package to build.   |
 | `record <entry>`  | Records a started or finished package, a question or a decision.     |
-| `gate <N>`        | Lists the evidence for a stage's gate; you decide whether it passed. |
+| `gate <N>`        | Lists what a stage's gate still waits for; you decide if it passed.  |
 
 ### When a work is finished
 

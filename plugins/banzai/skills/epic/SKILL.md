@@ -45,17 +45,21 @@ their brief.
 
 1. Read what the goal touches: code, documents, accepted decision records
    and the project's `CLAUDE.md` or `AGENTS.md`.
-2. Split the goal into stages and packages, then ask the owner only what
-   changes the scope, the order or the split: what is in and out, whose
-   needs count, what must ship first. Rank these questions by how much of
-   the plan each one changes. Use the session's question dialog (the
-   `AskUserQuestion` tool), which takes four questions: ask the four that
-   change the most first, each with the options that differ and the one you
-   recommend first. The owner sees the dialog alone, not your reasoning, so
-   each question and its options carry what is needed to answer. Ask in
-   the language the owner writes in. Where the session has no such dialog,
-   reply with the stages as a table and the questions as a numbered list,
-   eight at most, and end your turn.
+2. Split the goal into packages. A stage ends only where the owner has to
+   try or see the result themselves before more is built on it; with no
+   such point the epic is one stage, with its gate at the end. Then ask the
+   owner only what changes the scope, the order or the split: what is in
+   and out, whose needs count, what must ship first. Ask nothing about the
+   process: where a gate falls, or how a package is committed, reviewed or
+   merged. With nothing of that kind to ask, go on to step 4. Rank the
+   questions by how much of the plan each one changes. Use the session's
+   question dialog (the `AskUserQuestion` tool), which takes four
+   questions: ask the four that change the most first, each with the
+   options that differ and the one you recommend first. The owner sees the
+   dialog alone, not your reasoning, so each question and its options carry
+   what is needed to answer. Ask in the language the owner writes in. Where
+   the session has no such dialog, reply with the stages as a table and the
+   questions as a numbered list, eight at most, and end your turn.
 3. Ask a second dialog, again of four questions at most, when questions of
    that kind still stand after the first answers or an answer opened a new
    one. Two dialogs are the limit. Decide the rest yourself: a detail of one
@@ -77,11 +81,18 @@ their brief.
    by saying what to change.
 
 A brief the owner gave is stored as given; add nothing to it. A brief you
-drafted follows `${CLAUDE_SKILL_DIR}/brief-template.md`. Its "Decisions
-already made" holds the owner's answers, a recommendation they accepted
-included, and each choice of yours that nobody was asked about, marked
-`(proposed)`. The log gets a second entry: that the brief was drafted from
-the owner's request, with the owner's answers in their words.
+drafted follows `${CLAUDE_SKILL_DIR}/brief-template.md`. A gate in it says
+that every package of the stage is done, and then lists what the owner
+tries or sees themselves: at a stage's end the result that later packages
+build on, at the epic's end the whole result. Anything else that a file, a
+command or Git shows, such as an accepted record or a measured result, is
+no gate item: a result is a "Done when" item of the package that completes
+it, the stage's last one when it spans several. The brief says how work is
+committed, reviewed or merged only where the owner's request does. Its
+"Decisions already made" holds the owner's answers, a recommendation they
+accepted included, and each choice of yours that nobody was asked about,
+marked `(proposed)`. The log gets a second entry: that the brief was
+drafted from the owner's request, with the owner's answers in their words.
 
 ## `next [epic]`
 
@@ -127,9 +138,11 @@ One entry per run. Change only the lines the entry names, then set the
 
 ## `gate [epic] <N>`
 
-1. For each item of stage N's gate list, name the evidence: a report, a
-   recorded result, a document or a Git fact. Mark an item with no evidence
-   as "needs the owner".
+1. For each item of stage N's gate list, name the evidence: for what the
+   owner tries or sees, their words in the log or in this session; for any
+   other item a report, a recorded result, a document or a Git fact. Mark
+   an item with no evidence as "needs the owner", and say what the owner is
+   to try.
 2. Report the list. Do not tick anything and do not decide the gate.
 3. When the owner says the gate is passed, tick the items, put
    `· gate passed <date>` on the stage heading and add one log entry that
@@ -157,7 +170,7 @@ Plan: [brief.md](brief.md) · History: [log.md](log.md)
 Gate 2:
 
 - [ ] Every package of the stage is done.
-- [ ] A table of 10,000 rows exports in under two seconds.
+- [ ] The owner exported a table of 10,000 rows and opened the file.
 
 ## Open questions
 

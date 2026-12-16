@@ -511,6 +511,52 @@ was drafted. The owner reads the stages after the files are written.
 Rejected: a draft file edited after every answer; an approval question
 before the files are written; dialogs without a limit; treating ignored files as free in the hook,
 because `.env` is one; a separate `draft` mode.
+Changed on 2026-12-15, at the owner's word: a drafted brief ends a stage
+only where the owner has to try or see the result themselves; a gate says
+that the stage's packages are done and lists what the owner tries or sees,
+at the epic's end the whole result; anything else that a file, a command or
+Git shows is a "Done when" item of a package, not a gate item; `start`
+asks nothing about where a gate falls or how a package is committed,
+reviewed or merged, the brief says that only where the request does, and
+with nothing to ask it writes the files; for the owner's own look `gate`
+takes the owner's words as the evidence and says what to try.
+Reason: one epic of a real project, twelve packages in eight days. Two of
+the four questions of its `start` asked where the gates fall and how a
+package reaches the host, and all four got the recommended answer. "A
+merge request per package" was then set aside by three `record` entries,
+for six of the twelve packages. Two of the four gates passed in six and
+eleven minutes on facts that the packages' own "Done when" items had
+already held; the other two asked for the owner's own look, at the app and
+in a pilot, and the pilot added a package.
+What it costs: an epic with no point at which the owner looks has one gate,
+at its end, and nothing stops a later package from being built on an
+earlier one that nobody tried. Formats did not change: an epic that an
+earlier version wrote reads as before, and an earlier version reads one
+that this text drafted.
+Set aside the same day, after both were written: a log that quotes one line
+of a long start request, which saved nothing while an epic runs, and a gate
+without "every package is done", after which an earlier version's `gate`
+no longer saw an open package.
+Seen on Claude Code 2.1.346 with Sonnet and nobody to answer, on a goal of
+five parts that names one point where the owner tries the tool. With the
+earlier text three runs asked six, six and eight questions, and two of the
+three asked about the gate. With the text as first changed three runs asked
+none, four and one, none about a gate; with the sentence that sends a run
+with nothing to ask on to the files, two of two asked none, wrote the files
+and marked their choices `(proposed)`. With the word to ask nothing, the
+earlier text wrote five gate items, three of them a finished package or a
+"Done when" item again; the final one wrote, in each of two gates, that the
+packages are done and one thing the owner tries. On a goal with nothing for
+the owner to try before the end and a start time to meet, one run wrote one
+stage, such a gate, and the start time as a "Done when" item of the last
+package. Neither text asked or wrote how work is merged: that rule rests on
+the real epic alone. Seen on 2026-12-16 in a session with the question
+dialog, Opus 5.5, Claude Code 2.1.347, on a goal of one sentence that
+leaves its scope open: eight questions in two dialogs, all about the scope
+and none about a gate or about how work is committed; two stages, each
+gate with the line on the packages and what the owner tries, and no word
+in the brief on how work is merged. Not seen: Haiku, a brief the owner
+brings, and `gate` on an epic that this text drafted.
 
 ## 2026-11-19: A review stays inside the working copy
 

@@ -5,6 +5,22 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.6.1 - 2026-12-16
+
+### Changed
+
+- `/banzai:epic start` that drafts a brief ends a stage only where you have
+  to try or see the result yourself. A gate says that the stage's packages
+  are done and lists what you try or see, nothing else. A goal with no
+  such point becomes one stage, whose gate is your look at the whole
+  result. Any other result that a file or a command shows is a "Done
+  when" item of a package.
+- It no longer asks where a gate falls or how a package is committed,
+  reviewed or merged, and the brief says that only where your request
+  does. With nothing left to ask, it writes the epic's files at once.
+- `/banzai:epic gate <N>` says what you are to try for an item that waits
+  for you.
+
 ## 1.6.0 - 2026-12-15
 
 ### Action needed

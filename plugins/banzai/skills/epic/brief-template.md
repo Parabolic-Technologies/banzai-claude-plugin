@@ -38,7 +38,9 @@ package's requirements.>
 
 ### Gate 1
 
-- [ ] <Evidence the owner checks before the next stage starts.>
+- [ ] Every package of the stage is done.
+- [ ] <What the owner tries or sees themselves when the stage ends. Not a
+      "Done when" item again.>
 
 ## Out of scope
 
