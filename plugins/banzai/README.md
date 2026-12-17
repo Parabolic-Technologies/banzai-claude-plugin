@@ -21,6 +21,7 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
+| `/banzai:gpt-review [work]`       | A second review by an OpenAI model. Sends your files to OpenAI.   |
 | `/banzai:epic <mode>`             | Work too large for one plan, split into stages and packages.      |
 
 You pick how closely you supervise each task by the command you type:
@@ -66,6 +67,8 @@ code, and a new session continues a work from them.
   and nothing is held back.
 - A project in Git. The hook finds changes made through the shell by asking
   Git.
+- For `/banzai:gpt-review` only: OpenAI's Codex CLI on your `PATH`, logged
+  in with `codex login`.
 
 ## What the plugin runs and writes
 
@@ -88,6 +91,12 @@ code, and a new session continues a work from them.
   tools are `Read`, `Grep`, `Glob` and `Bash`, with no file-writing tool,
   and it calls no external or deployed system unless you allow a live
   check.
+- **`/banzai:gpt-review`** runs OpenAI's Codex CLI, which you install and
+  log in to yourself, in its read-only sandbox. Codex sends what it reads
+  to OpenAI under your login: `chatgpt.com` and `auth.openai.com` with a
+  ChatGPT login. The sandbox stops writes, not reads. No other part of
+  the plugin starts Codex, and the command writes no file in your
+  project.
 
 The plugin bundles no MCP server and no executable. Its `evals/` folder
 holds the maintainers' eval cases, and nothing in it runs in your sessions.

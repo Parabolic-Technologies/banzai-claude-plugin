@@ -86,7 +86,8 @@ and the names of the files, nothing else. Before you ask, check that the
 section says what will be built and names every choice you made that the
 developer did not make: the decisions tagged `default` in `requirements.md`,
 or, in a plan without that file, each part of Goal that the request did not
-state.
+state. Choices that do not fit are named by the last line that the plan's
+guide describes.
 
 Then show the approval dialog. The hook reads `plan.md` at the moment the
 command starts, so the plan's write must have returned before you send the

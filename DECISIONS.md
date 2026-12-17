@@ -442,6 +442,25 @@ text and invisible or direction-changing characters are not handled, and
 the width counts characters, so lines in wide scripts fold. The plugin is
 for developers on their own projects, and the gate stops mistakes, not an
 attack.
+Since 2026-12-17, at the owner's word, choices that do not fit the five
+lines are covered by the section's last line, which says where the
+documents list every one, and the plan audit takes a choice listed there
+as named. Before that the plan's guide gave the section five lines and the
+audit asked for every choice in it. Seen that day in a real work of 37
+requirements whose `requirements.md` held 16 choices tagged `default`: each
+of three plan audits reported choices that the section left out, and a
+line added for one audit pushed out a choice that the next one reported.
+The hook reads the same section with the same limits. A one-off case on
+Sonnet, not kept in the repository: a plan with 14 such choices whose last
+line is "All my choices: the lines tagged (default) in requirements.md."
+got a finding about the section in two runs of four with the earlier text
+and in none of four with the new one.
+Not checked: a session that writes such a plan, Opus and Haiku, and
+whether the choices a plan names are the costly ones.
+Rejected: a higher limit in the hook, since the desktop app shows about
+three rows and a terminal folds past twelve; an audit of whether the named
+choices are the costliest, an opinion that would bring a finding with
+every pass.
 
 ## 2026-11-18: `setup` declares the marketplace, and each developer installs once
 
@@ -1636,3 +1655,61 @@ which the test calls costly; the audit's finding on a missing record; a
 stop of `/banzai:auto` for a costly choice; `/banzai:plan` on a change of a
 record; the whole suite with these texts; Opus and Haiku; an interactive
 session.
+
+## 2026-12-17: `/banzai:gpt-review` asks a model of another provider through its own CLI
+
+Owner decision. `/banzai:gpt-review` runs OpenAI's Codex CLI (`codex exec
+-s read-only --ephemeral`) over a finished change or a plan, with a brief
+made of the plugin's own audit lists. The session that typed it checks
+every finding, marks it against the work's `review.md`, holds what the
+review says Codex ran against Codex's log, reports in chat and writes no
+file.
+Reason: the reviewer of `/banzai:review` and of the audits takes the
+session's model, so the author and the reader of a work are usually one
+model. Seen on 2026-12-17 with a private skill of the same text, before the
+command existed, on `gpt-6.3-astra` at effort medium. On a plan of 344
+lines with 37 requirements, which the plugin's reviewer had audited twice
+on the author's model, Codex gave seven findings in 67 seconds; the session
+confirmed all seven, six of them new, and rated four of those `major`. On
+a small finished change it gave two: one confirmed `minor` that was there
+before the change, one dropped. The same day the plugin's reviewer, run
+once on another model of the author's provider over the same plan, found
+the five of those six that had been in the plan at both audits, in 14
+minutes. So what that plan lacked was a reader on a model other than the
+author's, and it need not be another provider's; the command gives one in
+about a minute, whatever model the session runs.
+What it costs: the project's files go to OpenAI under the developer's
+Codex login, which no other part of the plugin does. The entry of
+2026-11-19 stands for the plugin's own reviewer. Only the typed command
+starts this one, and its description says what is sent. Codex's sandbox
+stops writes, not reads: the brief asks it to stay in the project and to
+leave alone the files that Git ignores, and the session lists each command
+of the log that did otherwise; in one run Codex read a file of its own
+under `~/.codex/`. A check that has to write does not run there: in a pnpm
+project no `pnpm` command started, a linter, a formatter's check and a
+type check ran from `node_modules/.bin`, and the test runner stopped at
+its temporary files. In two of four reviews of real work the review
+described a command that the log does not show, which is why the session
+holds each such claim against the log. The two readers also rate
+differently: five defects that Codex rated one `blocker` and four `major`
+the session rated three `major` and two `minor`, and the report gives both.
+The brief holds no copy of the audit lists: the session takes them from
+`audit/SKILL.md`, and adds that a scratch copy the list asks for cannot be
+written, so Codex gives its steps as not checked. `plugin.json` lists
+`chatgpt.com` and `auth.openai.com`, seen with a ChatGPT login, and
+`api.openai.com` for a login with an API key, not seen. The limit of the
+skill text went from 1,800 to 2,000 lines for the command.
+Seen with the brief put together as the skill says, typed by hand on a
+scratch project, codex-cli 0.178.0: a change review in 30 seconds and a
+plan review in 33, each with the planted defects among its findings, the
+steps of two scratch-copy checks listed as not checked, no file changed
+and no read outside the project.
+Not checked: the command typed in a session from the plugin; a login with
+an API key; a run longer than the shell tool's ten minutes; a project with
+secrets in files that Git ignores; Windows; whether the plugin's reviewer
+on another model would serve as well over more than one work.
+Rejected: an option of `/banzai:review`, which would send files without a
+command that says so; a call to OpenAI's API from the plugin, which needs
+a key and a dependency; a copy of the audit lists in the skill, which
+would drift from the audit's; a section of `review.md` for these findings,
+since later reviews read that file's verdicts.

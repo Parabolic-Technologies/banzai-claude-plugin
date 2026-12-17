@@ -246,7 +246,7 @@ test('every skill is typed by the developer only, and the skill text stays withi
   const skills = fileURLToPath(new URL('../plugins/banzai/skills/', import.meta.url));
   const files = fs.readdirSync(skills, { recursive: true }).filter((name) => name.endsWith('.md'));
   const read = (name) => fs.readFileSync(path.join(skills, name), 'utf8');
-  for (const name of ['setup', 'fix', 'feature', 'auto', 'plan', 'review', 'epic']) {
+  for (const name of ['setup', 'fix', 'feature', 'auto', 'plan', 'review', 'gpt-review', 'epic']) {
     assert.match(read(`${name}/SKILL.md`), /^---\n[\s\S]*?\ndisable-model-invocation: true\n[\s\S]*?---\n/, name);
   }
   // A review's reviewer is the plugin's agent, which has no file-writing tool.
@@ -255,7 +255,7 @@ test('every skill is typed by the developer only, and the skill text stays withi
   // The hook answers this exact command with the approval dialog.
   assert.match(read('feature/SKILL.md'), /```bash\n: banzai-request-approval <work>\n```/);
   const lines = files.reduce((sum, name) => sum + read(name).split('\n').length - 1, 0);
-  assert.ok(lines <= 1800, `${lines} lines of skill text`);
+  assert.ok(lines <= 2000, `${lines} lines of skill text`);
   // `setup` writes the install id into a project, so it must match the manifests.
   const manifest = (rel) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8'));
   const id = `${manifest('../plugins/banzai/.claude-plugin/plugin.json').name}@${manifest('../.claude-plugin/marketplace.json').name}`;

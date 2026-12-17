@@ -38,7 +38,10 @@ a copy: that is the next step's work, and the change audit checks it.
    formats it fixes collide with nothing.
 4. Choices: each decision tagged `default`, and each choice the plan itself
    makes, is named in the plan's "For approval" section and contradicts
-   neither the request, the code nor an accepted decision record.
+   neither the request, the code nor an accepted decision record. Where
+   the choices do not fit into the section's five lines and its last line
+   says where the documents list every one, a choice listed there is
+   named.
 5. Checks: each task has a check that would fail if the behaviour broke, and
    the commands under "Verification" exist in the project. A check that a
    linked record names and the project lacks has a task that adds it.

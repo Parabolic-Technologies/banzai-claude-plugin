@@ -18,7 +18,7 @@ Markdown.**
 | decides things on the way that are gone with the conversation. | Requirements, plan, report and review are Markdown files in your project, and each choice the model made for you is named.                          |
 | gets the same supervision for every task.                      | You choose task by task: approve the plan before the code, read the reviewed result after it, or make a small fix with no plan.                     |
 
-Banzai is a Claude Code plugin: seven slash commands and one guardrail
+Banzai is a Claude Code plugin: eight slash commands and one guardrail
 hook.
 
 ## Quick start
@@ -58,6 +58,7 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
+| `/banzai:gpt-review [work]`       | A second review by an OpenAI model. Sends your files to OpenAI.   |
 | `/banzai:epic <mode>`             | Work too large for one plan; see [Large work](#large-work).       |
 
 Always type the full name. A bare `/review` or `/plan` is a different
@@ -163,6 +164,8 @@ and the steps for a team.
   back.
 - A project in Git. The hook finds changes made through the shell by asking
   Git, so outside Git it sees only changes made with the file tools.
+- For `/banzai:gpt-review` only: OpenAI's Codex CLI on your `PATH`, logged
+  in with `codex login`. No other command uses it.
 
 Banzai was built and checked in the terminal client on macOS, and its tests
 also run on Linux. In the desktop app the approval dialog and one full
@@ -320,6 +323,29 @@ its own; it stops when the earlier audit left a blocker open that your
 request does not decide. `/banzai:plan <work> <what to change>` changes the
 plan first.
 
+### A second reader: `/banzai:gpt-review`
+
+The reviewer of `/banzai:review` runs on your session's model, usually the
+one that wrote the work. `/banzai:gpt-review [work]` asks a model of
+another provider: it runs OpenAI's Codex CLI over the same audit lists,
+for a finished change or for a plan.
+
+- It needs the Codex CLI on your `PATH`, logged in. The command checks
+  both and stops when one is missing. It installs nothing.
+- Codex runs under your own login and sends what it reads to OpenAI. Its
+  sandbox is read-only: it stops writes, not reads. The brief tells Codex
+  to stay in the project and to leave alone the files that Git ignores,
+  and the session lists each command in Codex's log that did otherwise.
+- The session checks every finding before you see it, says which ones
+  `review.md` already has, and holds what Codex says it ran against the
+  log. It writes no file and fixes nothing.
+- A check that has to write does not run in the sandbox. In a pnpm
+  project no `pnpm` command starts there: Codex runs the linter and the
+  type check from `node_modules/.bin`, and names the tests as not run.
+
+Type it after `/banzai:review` and before the fixes, and where you can in
+a session that did not build the work.
+
 ### Large work
 
 `/banzai:epic` keeps track of work that is too large for one plan. The work
@@ -414,8 +440,8 @@ and a run with nobody to answer stops before it changes source.
 Banzai runs no agent loop of its own. It is built from Claude Code's
 extension points: skills, a subagent and one hook.
 
-- **Skills.** Each of the seven commands is a skill that only a typed
-  command starts. An eighth skill, `audit`, is not a command:
+- **Skills.** Each of the eight commands is a skill that only a typed
+  command starts. A ninth skill, `audit`, is not a command:
   `/banzai:auto`, `/banzai:plan` and a `/banzai:review` of a plan run it in
   a forked context for their audits.
 - **A reviewer agent.** The audits and the reviewer of `/banzai:review` run
@@ -518,6 +544,8 @@ claude plugin uninstall banzai@parabolic-plugins --scope project --keep-data
   one.
 - Plan approvals, checks and reviews are no guarantee that a change is
   correct. Read the diff before you commit.
+- `/banzai:gpt-review` sends the files that Codex reads to OpenAI. No
+  other part of the plugin starts Codex.
 
 [DECISIONS.md](DECISIONS.md) gives the reason for each design choice and
 what was rejected.

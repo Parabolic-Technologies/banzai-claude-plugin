@@ -5,6 +5,25 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.7.0 - 2026-12-17
+
+### Added
+
+- `/banzai:gpt-review [work]`: a second review of a finished change or of
+  a plan by an OpenAI model, through OpenAI's Codex CLI in its read-only
+  sandbox. It sends the files that Codex reads to OpenAI. The session
+  checks every finding, says which ones `review.md` already has, and
+  writes no file. It needs the Codex CLI on your `PATH`, logged in; no
+  other command uses it.
+- `plugin.json` lists the hosts that Codex reaches under `network.hosts`.
+
+### Changed
+
+- A plan whose choices do not fit the five lines of "For approval" names
+  there the ones that would cost the most to change, and its last line
+  says where the documents list every choice. A plan audit takes a choice
+  listed there as named.
+
 ## 1.6.1 - 2026-12-16
 
 ### Changed
