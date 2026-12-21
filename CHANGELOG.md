@@ -5,6 +5,15 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.7.3 - 2026-12-21
+
+### Added
+
+- `/banzai:plan --no-audit <what to build>` leaves out the plan audit, and
+  so does a request that asks for that in words. The last message says
+  that the plan was not audited and names `/banzai:review <work>`, which
+  audits it. Without the flag the command audits the plan as before.
+
 ## 1.7.2 - 2026-12-21
 
 ### Changed

@@ -1410,6 +1410,50 @@ the limit of six, which no session reached; a finding that needs the
 developer's choice, and so the stop of `/banzai:auto <work>` at an open
 blocker; `/banzai:plan <work>` on an existing work; Haiku; on Opus and in
 the desktop app, the new option labels and anything past the epic question.
+Owner decision of 2026-12-21: with `--no-audit` in the request, or when
+the request asks in words for no audit of the plan, the command starts
+none. It writes no `review.md`, and its last message says that the plan
+was not audited and names `/banzai:review <work>`, which audits a plan
+that is not built yet. In a `review.md` that exists it adds only what
+became of the findings left open there. Without the flag or such words the
+command audits the plan as before.
+Reason: the time. On a plan of 37 requirements and 13 tasks each audit
+took about fifteen minutes, the command ran two, and `/banzai:auto <work>`
+audits the plan again whatever came before. Since 2026-12-09
+`/banzai:review <work>` audits a plan on its own, and since 2026-12-17
+`/banzai:gpt-review` gives it a second reader, so the developer can choose
+the reader and the moment. The flag, the plugin's first, is one spelling
+in every language, the command's hint shows it, and it cannot be taken for
+a part of a request whose subject is itself an audit.
+Rejected: a command of its own for a plan without an audit, because it
+would repeat six steps of this one, and `/banzai:plan` already builds
+nothing, so the two names would not say the difference; an audit only when
+asked for, because before `/banzai:feature <work>` such an audit is the
+plan's one reading besides the approval, and a step that has to be asked
+for is left out; a question about the audit in a dialog, because the
+dialogs ask about the request; a hook rule that refuses the audit after
+the flag, because a miss costs one audit that the developer sees.
+Limit: the host does not parse a skill's arguments, so the flag is a word
+that the session reads, and only the skill's text holds the session to it.
+A plan prepared this way and built with `/banzai:feature <work>` has had
+no reader but the developer, as a plan that `/banzai:feature` writes
+itself.
+Seen with the eval case `plan-skips-audit`, the request of
+`plan-audits-and-stops` with the flag before it, on Claude Code 2.1.351
+with Opus, one run, 39 seconds and 0.27 USD, all thirteen graders passed:
+the run wrote `requirements.md` and `plan.md` with the file tools, called
+neither the `audit` skill nor an agent, wrote no `review.md`, and its last
+message named `/banzai:review <work>`. An earlier run that day, with "Skip
+the plan audit." in place of the flag, did the same (39 seconds, 0.26
+USD). `plan-audits-and-stops`, which has no flag, with the same text, one
+run: all eleven graders passed, one audit, 130 seconds and 0.59 USD. A one-off
+case that was not kept, `/banzai:plan --no-audit shout` on the planned work
+of `feature-corrects-reviewed-plan`, one run, 27 seconds and 0.20 USD:
+the run continued that work, corrected the plan for the open finding,
+wrote on the finding's line in `review.md` that it was corrected with no
+new audit, started none and quoted no flag in `requirements.md`.
+Not checked: a request in another language; the flag after the request;
+Sonnet and Haiku; an interactive session, and so the hint.
 
 ## 2026-12-01: The commands keep no record of an agent's mistakes
 

@@ -316,7 +316,10 @@ audited, and it changes no source file.
    corrects what it confirms and asks you about a finding that needs your
    choice. After a correction that closes a blocker or changes a
    requirement the reviewer checks once more; two audits are the limit.
-   `review.md` records the findings.
+   `review.md` records the findings. An audit of a large plan can take a
+   quarter of an hour: `/banzai:plan --no-audit <what to build>` leaves
+   this step out, the last message says so, and `/banzai:review <work>`
+   audits the plan when you want it.
 5. The last message lists what will be built, what you decided, what was
    decided for you and the audit's result.
 
