@@ -72,8 +72,10 @@ npm run eval
 It runs the cases in `plugins/banzai/evals/` through `claude plugin eval`:
 real Claude Code runs of the commands in a small scratch project, graded by
 the files and the tool calls they leave. It needs a signed-in Claude Code,
-takes about fourteen minutes and costs about 3 USD on Sonnet. Add
-`-- --case <name>` to run one case. Keep the machine awake while it runs: a
+runs on Opus, takes about 25 minutes and costs about 8 USD. Add
+`-- -j 3` to run three cases at a time, in about eight minutes,
+`-- --case <name>` to run one case, and `-- --model sonnet` to run on another
+model: Sonnet costs about 3 USD. Keep the machine awake while it runs: a
 run on a sleeping machine times out (on macOS, `caffeinate -is npm run
 eval`). Run it after a change to a skill text or
 to the hook's decisions, or say in the pull request that you did not.

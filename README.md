@@ -58,7 +58,7 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
-| `/banzai:gpt-review [work]`       | A second review by an OpenAI model. Sends your files to OpenAI.   |
+| `/banzai:gpt-review [work]`       | A second review by an OpenAI GPT model.                           |
 | `/banzai:epic <mode>`             | Work too large for one plan; see [Large work](#large-work).       |
 
 Always type the full name. A bare `/review` or `/plan` is a different
@@ -389,6 +389,16 @@ started above a project gets that project at its first file write there, or
 at its first shell command run inside it, and no call is compared before
 that. A second project that the same session reaches is not held.
 
+A Git worktree inside the project, such as one under `.claude/worktrees/`,
+is part of the project for a session that did not start in it: to the hook
+its documents are source files too, and `/banzai:feature` cannot write a
+plan there. So it is when Claude enters a worktree during a session, and in
+a worktree session of the desktop app, where Claude Code names the main
+checkout as the project. For planned work, start the session in the worktree
+with `claude --worktree <name>`, and commit the files `setup` wrote before
+that: a worktree without `documentation/work/` counts as the main project.
+`/banzai:fix` and `/banzai:auto` are not held back in either case.
+
 To the hook, a source file is every file of the project except the files
 under `documentation/` and the `CLAUDE.md` and `AGENTS.md` at its root. So
 `package.json`, `.gitignore` and `.claude/settings.json` are source files
@@ -412,7 +422,9 @@ too.
   except the desktop app's own task list and summary, and a `Monitor` or
   `PowerShell` call is refused. After you type `/banzai:fix` or
   `/banzai:auto`, the next such call drops the list without asking: in that
-  session every source change passes. The list and the command you typed
+  session every source change passes. When the hook cannot compare a call,
+  for example because Git fails, it says so with Git's error and asks in the
+  same way; a plan can still be approved. The list and the command you typed
   belong to the session. `/clear` starts a new one: it does not ask about
   those changes, and you type the command again.
 

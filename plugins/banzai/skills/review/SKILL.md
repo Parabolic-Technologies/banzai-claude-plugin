@@ -98,6 +98,14 @@ Brief for the reviewer:
 >    was before the work. Files that a tool generates and data files are
 >    exempt. Report either as `major`.
 >
+> A requirement or a decision that says something never happens (no code
+> reads a column, no secret reaches a log) is not shown by a search that
+> finds nothing: a library that selects every column or a value written
+> whole does it without naming it. Run the code and look at what it does
+> (the queries it sends, the lines it writes), in a scratch copy or with a
+> script outside the project. Where you cannot, say under what you did not
+> check that only a search held it.
+>
 > Report findings only. A finding needs all four: exact evidence (a command
 > with its output, or the quoted code), a location as `file:line`, the
 > impact, and the smallest fix. Reproduce a finding wherever it can be

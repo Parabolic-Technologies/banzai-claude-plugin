@@ -114,6 +114,18 @@ day the notice and the dialog also say that source files changed during a
 call, where they said the call changed them: the hook compares two
 snapshots, so a file the developer saved in an editor meanwhile is on the
 list too.
+Since 2026-12-21 a call that could not be compared is on the list with the
+reason, Git's first error line where Git failed, and the texts say that
+source files "may have changed". Such an entry no longer holds back the
+approval command: the next shell command or MCP call asks about it. Seen
+that day: a desktop app that could not read the shell's environment put an
+old x86_64 Node.js first on the `PATH`, and Git did not start from it. The
+hook reported changed source after a command that only read, with no word of
+Git, and a scheduled run with nobody to answer stopped. While Git failed, no
+plan could be approved: each accepted call left the next entry. The hook runs
+Git with `LC_ALL=C`, so the error it quotes is in English.
+Rejected: letting a call pass when Git fails, which opens the gate unseen;
+accepting one failure for the whole session, for the same reason.
 Cost: about 80 ms per call on a small repository, and an estimated 130 to
 160 ms on one with 7,000 tracked files. Where the call is not compared it is
 about 30 ms less on a small repository and about 50 ms less with 7,000
@@ -371,6 +383,14 @@ and reading the log (0.18 to 0.23 USD a run). The case holds the behaviour
 and does not show that the paragraph changes it.
 Not checked: a breach that shows only with a listener or a script, as in
 that project; Opus, Haiku, an interactive session.
+Corrected on 2026-12-21: until then the paragraph was only in the `audit`
+skill, and `/banzai:review` of a finished change gives its reviewer a list
+of its own. So neither text of that comparison had the paragraph in the
+brief, and the review it was written for did not get it. It is in both lists
+now and a test holds them equal there. The case has a grader for the brief,
+and one run on Claude Code 2.1.351 with Sonnet passed every grader (0.24
+USD). `review-check-evasion`, a review that has to end in `pass`, passed
+once too (0.21 USD).
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -792,10 +812,25 @@ configuration lines. One run with both passed, on a last message that
 asked for the rule in the same way; the pattern was tried on the last
 messages kept from earlier runs.
 The cases need a signed-in host and are not part of CI.
-Not checked: more than one run of a case on Opus or Haiku, a review of a
-work that has no defect, and the command `epic`; in a real run, a script that writes
+Not checked: more than one run of a case on Haiku, and the command `epic`; in a real run, a script that writes
 source under the widened grader and a failure of the order grader, both
 tried on kept traces only.
+Since 2026-12-21 `npm run eval` runs on Opus, where it ran on Sonnet: the
+people who use the plugin work mostly on Opus and Fable, twelve of the
+twenty-two cases had never run on Opus, and some corrections of texts and
+graders answered a habit seen only on Sonnet, such as writing the documents
+through the shell. Seen that day on Claude Code 2.1.351 with Opus 5.5: all
+twenty-two cases in one run, three at a time, passed every grader, 490
+seconds and 8.20 USD. The two `auto` cases wrote the documents with a file
+tool and no source before the plan audit, and
+`feature-amendment-asks-nothing`, whose graders accept a record left as it
+was, amended it.
+What it costs: about 2.6 times the price of Sonnet, on the ten cases that had
+run on both. A stronger model may get past an unclear text that a weaker one
+misreads, so a run on Sonnet (`-- --model sonnet`) still has a use after a
+large change of a text.
+Not checked: more than one run of most cases on Opus; Fable; all twenty-two
+cases on Sonnet in one run.
 Rejected: a harness of our own around `claude -p`; cases outside the
 plugin's directory, where the host's command does not look; running them in
 CI, which needs an API key in a public repository.

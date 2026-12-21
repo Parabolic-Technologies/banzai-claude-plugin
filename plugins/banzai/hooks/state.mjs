@@ -13,7 +13,10 @@ import path from 'node:path';
 export const WORK_DIR = 'documentation/work';
 export const DECISIONS_DIR = 'documentation/decisions';
 export const RECORDS_DIR = '.banzai/approvals';
-export const NOT_COMPARED = '(a tool call could not be compared)';
+// Stands in a list of changed files for a call the hook could not compare.
+const NOT_COMPARED = '(a tool call could not be compared: ';
+export const notCompared = (why) => `${NOT_COMPARED}${why})`;
+export const isNotCompared = (name) => name.startsWith(NOT_COMPARED);
 export const SLUG = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 const FREE_FILES = new Set(['CLAUDE.md', 'AGENTS.md']);
@@ -235,7 +238,7 @@ const sessionPath = (sessionId, suffix) => path.join(dataDir(), `${sessionName(s
 //   entry      'fix', 'feature' or 'auto', from the entry command the developer typed
 //   work       the work this session is attached to
 //   cleared    the work the developer named or approved in this session
-//   unapproved source files that tool calls changed without approval
+//   unapproved source files that tool calls changed without approval, and calls not compared
 //   arrived    a call above the project brought the session into it; others may run
 export function readSession(sessionId) {
   const stored = readState(sessionPath(sessionId, '.json'), `${sessionName(sessionId)}.json`) || {};
@@ -347,11 +350,18 @@ function stamp(file, algo, cheap, depth = 0) {
 const GIT_OPTIONS = ['-c', 'core.fsmonitor=', '-c', 'core.checkStat=default', '-c', 'core.trustctime=true', '-c', 'core.ignoreStat=false'];
 
 // In a partial clone Git would otherwise fetch missing objects from the remote.
+// The hook's texts are English, so the error it quotes is too.
 function git(top, args) {
   return execFileSync('git', [...GIT_OPTIONS, ...args], {
     cwd: top, encoding: 'utf8', maxBuffer: 1 << 28, timeout: 20000,
-    stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' }
+    stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1', LC_ALL: 'C' }
   });
+}
+
+// The line of a failed Git call that says why: its first error, or its first.
+function gitError(error) {
+  const lines = String(error.stderr || error.message).split('\n').filter((line) => line.trim());
+  return `Git failed: ${(lines.find((line) => /\b(fatal|error)\b/.test(line)) || lines[0] || 'no message').slice(0, 160)}`;
 }
 
 const isOid = (value) => /^[0-9a-f]{40,64}$/.test(value || '');
@@ -365,7 +375,7 @@ function sourceRel(root, top, name) {
 // The source files Git calls changed or untracked, and those it was told not
 // to look at. Each value is "content|x|index|commit": what the work tree, the
 // index and the commit hold. Null when the project is not in a Git
-// repository; `failed` when Git could not answer.
+// repository; `failed` says why when Git could not answer.
 export function snapshot(root, like, depth = 0) {
   let top = root;
   while (!fs.existsSync(path.join(top, '.git'))) {
@@ -396,8 +406,8 @@ export function snapshot(root, like, depth = 0) {
       if (rel && !(rel in files)) files[rel] = `${stamp(path.join(root, rel), algo, cheap && isUntracked, depth)}|${held}`;
     }
     return { top, head, algo, cheap, files };
-  } catch {
-    return { failed: true };
+  } catch (error) {
+    return { failed: gitError(error) };
   }
 }
 
@@ -431,7 +441,8 @@ function movedWithHead(root, before, after) {
 export function changedSource(root, before) {
   const after = snapshot(root, before && !before.failed ? before : null);
   if (!before && !after) return [];
-  if (!before || !after || before.failed || after.failed) return [NOT_COMPARED];
+  if (!before || !after) return [notCompared('the project entered or left a Git repository')];
+  if (before.failed || after.failed) return [notCompared(before.failed || after.failed)];
   const changed = new Set();
   for (const [rel, value] of Object.entries(after.files)) if (differs(before.files[rel], value)) changed.add(rel);
   for (const [rel, value] of Object.entries(before.files)) {
@@ -443,7 +454,7 @@ export function changedSource(root, before) {
   // moved in between.
   if (before.head !== after.head) {
     const moved = movedWithHead(root, before, after);
-    if (!moved) return [NOT_COMPARED];
+    if (!moved) return [notCompared('Git could not list what the commits changed')];
     for (const rel of moved) changed.add(rel);
   }
   return [...changed].sort();

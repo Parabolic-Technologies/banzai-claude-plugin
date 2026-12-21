@@ -76,7 +76,7 @@ test('a session whose changes pass anyway is not compared, until it stops being 
   put(root, 'documentation/work/demo/plan.md', '# Plan\n' + SUMMARY);
   post(root, 'Write', { file_path: path.join(root, 'documentation/work/demo/plan.md') }, 'w1');
   assert.match(post(root, 'Bash', {}, running.id).additionalContext, /could not be compared/);
-  assert.match(shell(root, 'ls').reason, /\(a tool call could not be compared\)/);
+  assert.match(shell(root, 'ls').reason, /\(a tool call could not be compared: the hook has no record of its start\)/);
 
   // The same holds when /banzai:feature is typed while a call runs, even
   // though that call changed nothing.
@@ -271,6 +271,14 @@ test('every skill is typed by the developer only, and the skill text stays withi
     assert.ok(top(readme).includes(`Claude Code ${oldest} or later`), readme);
   }
   assert.ok(top('.github/workflows/ci.yml').includes(`@anthropic-ai/claude-code@${oldest}\n`));
+});
+
+test('both audits of a change hold the rule on a claim that something never happens', () => {
+  // `review` gives its reviewer a list of its own; `auto` and `gpt-review` use the audit skill's.
+  const text = (name) => fs.readFileSync(new URL(`../plugins/banzai/skills/${name}/SKILL.md`, import.meta.url), 'utf8').replace(/^> ?/gm, '');
+  const rule = /^A requirement or a decision that says something never happens [\s\S]*?(?=\n\n)/m.exec(text('audit'));
+  const flat = (value) => value.replace(/\s+/g, ' ');
+  assert.ok(rule && flat(text('review')).includes(flat(rule[0])));
 });
 
 test('outside a Git repository shell changes are not seen', () => {

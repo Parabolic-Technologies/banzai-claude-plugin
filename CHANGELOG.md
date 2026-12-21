@@ -5,6 +5,25 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.7.1 - 2026-12-21
+
+### Changed
+
+- The README says how the hook treats a Git worktree inside the project,
+  and to start planned work there with `claude --worktree <name>`.
+
+### Fixed
+
+- When the hook cannot compare a shell command or an MCP call, its notice
+  and its dialog say that source files may have changed and give the reason,
+  such as Git's own error. Before, they said that source files had changed.
+- A plan can be approved while Git fails in the project. Before, the
+  approval command was refused each time, whatever you accepted.
+- `/banzai:review` of a finished change gives its reviewer the rule of
+  1.6.0 on a claim that something never happens: a search that finds
+  nothing does not prove it. Until now only the audits of `/banzai:auto`
+  and `/banzai:gpt-review` had it.
+
 ## 1.7.0 - 2026-12-17
 
 ### Added

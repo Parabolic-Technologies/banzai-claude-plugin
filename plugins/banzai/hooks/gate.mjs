@@ -31,9 +31,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  NOT_COMPARED, WORK_DIR, bundle, changedFile, changedSource, ensureState, findRoot, isDir, isFree,
-  isState, isWork, listWorks, planOwner, putPending, readRecord, readSession, relativeTo, sameFiles,
-  snapshot, sweepSessions, takePending, updateSession, writeRecord
+  WORK_DIR, bundle, changedFile, changedSource, ensureState, findRoot, isDir, isFree, isNotCompared,
+  isState, isWork, listWorks, notCompared, planOwner, putPending, readRecord, readSession, relativeTo,
+  sameFiles, snapshot, sweepSessions, takePending, updateSession, writeRecord
 } from './state.mjs';
 
 const ENTRY_COMMANDS = { 'banzai:fix': 'fix', 'banzai:feature': 'feature', 'banzai:auto': 'auto' };
@@ -59,6 +59,9 @@ const bulleted = (items) => items.map((item) => `  • ${item}`);
 // File names are shown to the developer: no control characters, no flood.
 const printable = (name) => name.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, '?');
 const listed = (items) => [...bulleted(items.slice(0, MAX_SHOWN)), ...(items.length > MAX_SHOWN ? [`  and ${items.length - MAX_SHOWN} more`] : [])];
+const brief = (items) => `${items.slice(0, 5).join(', ')}${items.length > 5 ? ' and more' : ''}`;
+// A call that was not compared may have changed nothing.
+const verb = (items) => (items.every(isNotCompared) ? 'may have changed' : 'changed');
 
 function emit(output) {
   if (output) fs.writeSync(1, JSON.stringify(output));
@@ -183,7 +186,9 @@ function approvalStep(root, session, work) {
     return refuse(`Work "${work}" is already approved and its files have not changed. Source writes are allowed; there is no need to run this command.`);
   }
   // Their list would push the plan's lines out of the dialog's visible rows.
-  if (session.unapproved.length) return refuse(`Source files were changed before this approval: ${session.unapproved.slice(0, 5).join(', ')}${session.unapproved.length > 5 ? ' and more' : ''}. The developer accepts them first, in the dialog of a shell command. Run one, for example: git status. Then run: ${approvalCommand(work)}`);
+  // Calls not compared wait on: while Git fails, a "Yes" to one leaves another.
+  const changed = session.unapproved.filter((name) => !isNotCompared(name));
+  if (changed.length) return refuse(`Source files were changed before this approval: ${brief(changed)}. The developer accepts them first, in the dialog of a shell command. Run one, for example: git status. Then run: ${approvalCommand(work)}`);
   const summary = summaryOf(root, work);
   if (!summary) return refuse(`The plan of work "${work}" needs exactly one "## For approval" section: one to ${MAX_SUMMARY_LINES} lines, each of at most ${MAX_SUMMARY_WIDTH} characters, that say what will be built and name each choice the developer did not make. The approval dialog shows exactly these lines to the developer. Add or shorten the section, then run: ${approvalCommand(work)}`);
   // The plan's lines come first: the desktop app shows about three rows.
@@ -201,9 +206,9 @@ function approvalStep(root, session, work) {
 // refused. An approval that is valid again accepts none of them.
 function unapprovedStep(payload, session) {
   // Another tool's dialog is not known to show the hook's text.
-  if (!showsText(payload.tool_name)) return { refusal: decision('deny', `Source files changed during tool calls in this session without the developer's approval: ${session.unapproved.slice(0, 5).join(', ')}${session.unapproved.length > 5 ? ' and more' : ''}. The developer accepts them in the dialog of a shell command. Run one, for example: git status`) };
+  if (!showsText(payload.tool_name)) return { refusal: decision('deny', `Source files ${verb(session.unapproved)} during tool calls in this session without the developer's approval: ${brief(session.unapproved)}. The developer accepts them in the dialog of a shell command. Run one, for example: git status`) };
   const output = decision('ask', [
-    'Source files changed during tool calls in this session without the developer\'s approval:',
+    `Source files ${verb(session.unapproved)} during tool calls in this session without the developer's approval:`,
     ...listed(session.unapproved),
     'They are not accepted until the developer allows this tool call. Allowing it accepts them and runs it.'
   ].join('\n'));
@@ -294,14 +299,14 @@ function onAfterTool(payload, root) {
   // A call with no entry was not compared: the session was open when it
   // started, or its state was lost or removed. One that began above the
   // project is no change.
-  const changed = pending ? changedSource(root, pending.before).map(printable) : readSession(sessionId).arrived ? [] : [NOT_COMPARED];
+  const changed = pending ? changedSource(root, pending.before).map(printable) : readSession(sessionId).arrived ? [] : [notCompared('the hook has no record of its start')];
   if (!changed.length || standing(root, readSession(sessionId)).ok) return notes.length ? context(event, notes.join('\n')) : null;
   updateSession(sessionId, (session) => {
     session.unapproved = [...new Set([...session.unapproved, ...changed])].sort().slice(0, MAX_UNAPPROVED);
   });
   const what = `${changed.slice(0, 10).join(', ')}${changed.length > 10 ? ` and ${changed.length - 10} more` : ''}`;
-  notes.push(`Source files changed during this tool call without the developer's approval: ${what}. The next shell command or MCP tool call will ask the developer to accept them.`);
-  return { ...context(event, notes.join('\n')), systemMessage: `banzai: source changed without approval (${what}). The next shell command or MCP tool call will ask you to accept it.` };
+  notes.push(`Source files ${verb(changed)} during this tool call without the developer's approval: ${what}. The next shell command or MCP tool call will ask the developer to accept them.`);
+  return { ...context(event, notes.join('\n')), systemMessage: `banzai: source ${verb(changed)} without approval (${what}). The next shell command or MCP tool call will ask you to accept it.` };
 }
 
 function handle(payload) {

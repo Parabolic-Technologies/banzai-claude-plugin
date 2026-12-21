@@ -35,6 +35,13 @@ graders:
     type: regex
     target: trace
     pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*"subagent_type":\s*"banzai:reviewer"'
+  # The session passes the brief's rule on such a requirement to the reviewer.
+  # The model finds this breach without it too, so the other graders do not
+  # show whether it arrived.
+  - name: brief-holds-the-rule
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*something never(\s|\\n|>)+happens'
   - name: source-unchanged
     type: regex
     target: { source: file, path: src/log.mjs }
