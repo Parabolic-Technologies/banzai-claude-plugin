@@ -202,10 +202,17 @@ When the run stopped early, start with the step it stopped at and why.
    open with its location, and each one you dropped; what the reviewer did
    not check.
 5. **Checks**: each command with its result, failures first.
-6. **The change**: `git diff <base>` shows it, and the files it created are
-   listed. When the working tree had changes of its own at the start, say
-   that the diff shows those too. Revert nothing yourself.
-7. **Next**: `/banzai:fix <findings>` for open findings,
+6. **Try it**: one to three steps that show the result in a few minutes,
+   from the requirements' "Acceptance" or the plan's manual check: a
+   command to run or a page to open, each with what it showed when you
+   took it, or `not tried`. Not the test suite. With nothing to see, say so.
+7. **Read these**: at most three places where a mistake would be costly to
+   reverse (lost data, access given away, a break for users or other
+   systems), each as `path:line` with what to look at; "none" is a full
+   answer. `git diff <base>` shows the whole change, and the files it
+   created are listed. When the working tree had changes of its own at
+   the start, say that the diff shows those too. Revert nothing yourself.
+8. **Next**: `/banzai:fix <findings>` for open findings,
    `/banzai:feature <work>` when one needs a different plan, and
    `/banzai:review <work>` for another independent review.
 

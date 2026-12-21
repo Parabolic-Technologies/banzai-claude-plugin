@@ -702,6 +702,27 @@ every session and its text forbids fixes; questions at a later point of the
 run; a hook rule that holds source back until the plan audit has run,
 because it is new state and a new decision of the hook for a mistake the
 text can prevent.
+Since 2026-12-21, by the owner's word, the last message of `auto` and of
+`feature` says what to try by hand, in one to three steps with what each
+showed, and names at most three places where a mistake would be costly to
+reverse, each with its file and line; "none" is a full answer. In `auto`
+the two items take the place of the one that only named `git diff <base>`,
+which the second still gives.
+Reason: nobody reads a generated change of thousands of lines, and the
+last message pointed the developer at exactly that. What stays with a
+person is to try the result and to read the few lines where a mistake
+cannot be taken back.
+Rejected: a section for the two in `report.md`, which would change the
+document layout in every project for something only the developer reads.
+Seen that day on Claude Code 2.1.351 with Opus, one run each: `auto-shout`
+gave three commands with what each printed and said that nothing in the
+change is costly to undo; a one-off case, a command that removes one
+name's count from a stored file, gave two steps and one place, the
+function that deletes, with what to check there, and the lines it named
+hold that function. `auto-shout` has a grader for each item since.
+Not checked: `feature`, whose last message no eval run reaches; a change
+with more than three such places; a change with a page to open; a session;
+whether a developer takes the steps.
 
 ## 2026-11-21: The commands' behaviour is checked with the host's `claude plugin eval`
 
@@ -1748,3 +1769,29 @@ command that says so; a call to OpenAI's API from the plugin, which needs
 a key and a dependency; a copy of the audit lists in the skill, which
 would drift from the audit's; a section of `review.md` for these findings,
 since later reviews read that file's verdicts.
+Since 2026-12-21, by the owner's word, after a plan the command names
+`/banzai:feature <work> <what to correct>`, and `/banzai:plan` only when
+a correction closes a finding that the session rated `blocker` or changes
+a requirement. Before, it named `/banzai:plan` for every plan.
+Reason: `/banzai:plan` writes `requirements.md` where the work has none,
+has the plugin's reviewer audit the corrected plan and builds nothing, so
+`/banzai:feature <work>` still has to follow. That is worth its time
+after a correction of that weight, which is the rule `/banzai:plan` has
+for its own second audit, and not after a check to add. Seen that day in
+a session on real work: a plan of 191 lines that `/banzai:feature` wrote,
+declined in the approval dialog and read by Codex in 78 seconds; five
+findings, all confirmed, four of them a check to add.
+What it costs: the session rates the findings, and in that run the
+session that wrote the plan rated `major` what Codex rated `blocker`. A
+developer who prepared a work with `/banzai:plan` and does not build it
+yet types `/banzai:plan` unprompted.
+Rejected: choosing by which command wrote the plan, read from whether
+the work has a `review.md`. The files do not say it: `/banzai:review`
+leaves the same `plan audit` section as `/banzai:plan`, `/banzai:feature`
+may write `requirements.md` too, and a `/banzai:plan` that stopped before
+its audit leaves no `review.md`.
+Seen with the route alone, in one eval run on Opus that is not kept as a
+case: `/banzai:feature <work>` with one correction, on a plan with no
+`requirements.md` and no `review.md`, corrected the plan, asked for the
+approval and stopped.
+Not checked: `/banzai:gpt-review` with the new sentences in a session.

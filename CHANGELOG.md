@@ -5,6 +5,19 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.7.2 - 2026-12-21
+
+### Changed
+
+- The last message of `/banzai:auto` and of `/banzai:feature` says what to
+  try by hand, in one to three steps with what each showed, and names up to
+  three places worth reading: those where a mistake would be costly to
+  reverse, each with its file and line.
+- After a plan, `/banzai:gpt-review` names `/banzai:feature <work> <what
+  to correct>` as the next command, and `/banzai:plan` only when a
+  correction closes a blocker or changes a requirement. Before, it named
+  `/banzai:plan` for every plan.
+
 ## 1.7.1 - 2026-12-21
 
 ### Changed

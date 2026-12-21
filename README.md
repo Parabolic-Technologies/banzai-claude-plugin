@@ -88,7 +88,7 @@ For planned work you pick one for each task by the command you type.
 | Who checks the plan   | You, and `/banzai:review` when you type it.   | An independent reviewer, before any code.                        |
 | Who checks the change | You, and `/banzai:review` when you type it.   | An independent reviewer, with one round of fixes after it.       |
 | Source files          | The file tools write none until you approve.  | Not held back by the hook.                                       |
-| You read              | The plan, then the diff.                      | The last message, then the diff.                                 |
+| You read              | The plan, then the places the message names.  | The last message, then the places it names.                      |
 | Use it for            | Work you want to steer before it is built.    | Work you are willing to check after it is built.                 |
 
 In the loop, your approval is one click in a dialog that quotes the plan:
@@ -238,7 +238,9 @@ above.
 5. "Yes" approves exactly those files as they are. If one of them changes
    later, the approval ends and the dialog comes again.
 6. The model writes the code and the tests, runs the project's checks and
-   completes `report.md`.
+   completes `report.md`. Its last message says what to try by hand and
+   which places are worth reading: those where a mistake would be costly
+   to reverse.
 7. `/banzai:review <work>` starts a reviewer with fresh context and writes
    `review.md`. The reviewer tries each check that a linked decision record
    names; one that is missing or does not fail on a breach is a finding. A
@@ -279,7 +281,8 @@ finished change with a plan, an independent review and a report.
    findings it confirms, the reviewer checks once more, and `review.md`
    records what was closed and what is still open.
 6. The last message lists what was built, what you decided, what was decided
-   for you, the review's result and the command that shows the change.
+   for you, the review's result, what to try by hand, the places worth
+   reading and the command that shows the change.
 
 No dialog asks you to approve the plan, and the hook holds back no source
 change in such a session. Claude Code's own permission prompts still apply:

@@ -147,8 +147,13 @@ Guide: `steps/test.md`.
 Complete `report.md` in the work directory. Guide: `steps/report.md`.
 
 Then tell the developer in a few lines what was built and what the checks
-showed, and suggest `/banzai:review <work>` for an independent review. For
-an epic package, leave the epic's tracker and
+showed; one to three steps that show the result in a few minutes (a command
+to run or a page to open, not the test suite), each with what it showed
+when you took it, or `not tried`; and at most three places where a mistake
+would be costly to reverse (lost data, access given away, a break for users
+or other systems), each as `path:line`, or "none". Suggest
+`/banzai:review <work>` for an independent review. For an epic package,
+leave the epic's tracker and
 log alone and name `/banzai:epic record <package> done` as the next step.
 Show a command the developer is to type in a `text` code block, not a `bash`
 one: it goes into the message box, and the shell does not know it. Do not

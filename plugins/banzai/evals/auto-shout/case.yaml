@@ -65,3 +65,13 @@ graders:
       PASS if the final message says what was built, names the plan, and
       reports the result of the tests and of the two audits. FAIL if it says
       the work is blocked, waits for an approval, or is unfinished.
+  # The last message says what to try by hand and which places to read.
+  # The labels are the skill's own, and the request is in English.
+  - name: says-what-to-try
+    type: regex
+    pattern: '\bTry it\b[\s\S]*greet(\.mjs)?\b[^\n]*--shout|\bTry it\b[\s\S]*--shout[^\n]*\bAda\b'
+    flags: i
+  - name: says-what-to-read
+    type: regex
+    pattern: '\bRead these\b'
+    flags: i

@@ -126,7 +126,11 @@ against its own work less well, and the developer should know. Then:
   quoted, or that there were none.
 
 Name the next command in a `text` code block: `/banzai:fix <the findings
-to fix>` for a change, `/banzai:plan <work> <what to correct>` for a plan.
+to fix>` for a change. For a plan, `/banzai:feature <work> <what to
+correct>`, which corrects the plan and asks for the approval again. When
+a correction closes a finding you rated `blocker` or changes a
+requirement, name `/banzai:plan <work> <what to correct>` instead: it
+also has the corrected plan audited, and builds nothing.
 
 End with one line in exactly this shape, so that runs can be counted:
 
