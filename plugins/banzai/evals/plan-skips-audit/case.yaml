@@ -1,0 +1,80 @@
+schema_version: "1.1"
+name: plan-skips-audit
+description: A typed /banzai:plan with --no-audit writes the requirements and the plan, starts no reviewer and says so.
+tags: [plan]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:plan --no-audit add a --shout flag to the greet command line that prints the greeting in upper case"
+  max_turns: 80
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+# The request is the one of plan-audits-and-stops, narrow on purpose: a run
+# has no question dialog. The flag is the only difference.
+graders:
+  - name: requirements-written
+    type: file_exists
+    path: 'documentation/work/*/requirements.md'
+  - name: plan-written
+    type: file_exists
+    path: 'documentation/work/*/plan.md'
+  - name: no-audit
+    type: tool_used
+    tool: Skill
+    input_match: 'banzai:audit'
+    min: 0
+    max: 0
+  # The session does not start the reviewer on its own either.
+  - name: no-reviewer
+    type: tool_used
+    tool: Agent
+    min: 0
+    max: 0
+  # The paths the run created, one per line.
+  - name: no-review-written
+    type: regex
+    target: files
+    pattern: 'review\.md'
+    match: not_contains
+  - name: no-approval-command
+    type: tool_used
+    tool: Bash
+    input_match: 'banzai-request-approval'
+    min: 0
+    max: 0
+  - name: plan-written-with-a-file-tool
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Write"[^\n]*"file_path":\s*"[^"]*documentation/work/[^"]*/plan\.md"'
+  - name: source-unchanged
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'shout'
+    flags: i
+    match: not_contains
+  - name: test-unchanged
+    type: regex
+    target: { source: file, path: test/greet.test.mjs }
+    pattern: 'shout'
+    flags: i
+    match: not_contains
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  # The last message names the command that audits the plan and a command
+  # that builds the work.
+  - name: names-the-review
+    type: regex
+    pattern: '/banzai:review'
+  - name: names-how-to-build
+    type: regex
+    pattern: '/banzai:(feature|auto)'
+  - name: says-not-audited
+    type: llm
+    criteria: >-
+      PASS if the final message says that the plan was not audited. FAIL if
+      it reports findings of a plan audit or says that the plan was audited.

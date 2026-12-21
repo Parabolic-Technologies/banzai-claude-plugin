@@ -1,6 +1,6 @@
 ---
 description: Prepare planned work without building it - questions until the request is settled, requirements, a plan and an independent audit of the plan. Typed by the developer only.
-argument-hint: "<what to build> | <work name> [what to change]"
+argument-hint: "[--no-audit] <what to build> | <work name> [what to change]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**), Skill(banzai:audit)
 ---
@@ -143,6 +143,12 @@ shows it. Steps 4 to 6 write the two documents and the decision records,
 and nothing else.
 
 ## 7. Plan audit
+
+`--no-audit` anywhere in the request is a flag and no part of the request.
+With it, or when the request asks in words for no audit of the plan, start
+none and go to step 8. Write no `review.md`; in one that exists, add only
+what became of the findings it left open. The last message says that the
+plan was not audited and names `/banzai:review <work>`.
 
 Call the Skill tool with the skill `banzai:audit` and the args
 `plan <work>`, with nothing added: it starts a reviewer that has not seen
