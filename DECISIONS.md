@@ -33,6 +33,34 @@ human chose the command. A "Yes" on a write dialog cannot unlock the session,
 because that dialog hides the hook's text.
 Since 2026-11-20 `/banzai:auto` is a third entry command; see its entry.
 Rejected: reading the prompt text; one "Yes" on a write unlocking the session.
+Since 2026-12-22 the text that every session gets at its start says what a
+pasted command is: when a message is only a pasted `/banzai:` command, the
+host did not run it and loaded no skill, so the session does not do its
+work or read its skill, says so, and shows the command to type with a short
+request.
+Reason: the desktop app can hand a command that was pasted whole to the
+session as a block of pasted text. Then no expansion event is raised and no
+skill is loaded. In a month of real sessions this happened four times. Two
+sessions on Fable said so and asked for the command, and the developer
+typed it. Two on Opus went on by themselves: one did the command's work
+with no skill, the other read the skill's files from the plugin's folder,
+lost them at the next context compaction, since the host keeps only the
+skills it started, and ended without what the skill's last step asks for.
+Rejected: starting the skill through the Skill tool, which the host allows
+when a message names the command, because the hook does not count that as
+typed, so `/banzai:fix` and `/banzai:auto` would ask at each source change;
+a rule that a command handed over for another session is short, because
+`/banzai:plan` hands over the developer's whole request for an epic, and
+commands of thousands of characters have run.
+Seen that day with the eval case `pasted-command-asks`, Claude Code 2.1.354,
+Opus: with the earlier text the session tried to edit the source in each
+run whose calls were read, and the hook refused it; with the new text it
+made no call in three runs of three and gave the command to type.
+Seen once the same day in a session of the desktop app, whose own
+instructions tell a model to act on a message that is only pasted text: a
+`/banzai:feature` command of about 970 characters arrived as pasted text,
+and the session, on Opus, made no call and gave a short command to type.
+Not checked: a pasted `/banzai:fix` or `/banzai:auto`; Sonnet, Haiku.
 
 ## 2026-11-17: Planned work outranks the session approval
 

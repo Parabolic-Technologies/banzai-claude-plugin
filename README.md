@@ -49,6 +49,9 @@ A `/banzai:feature` session, shortened:
 
 You type every command yourself. The model can start one only when your
 message names it with its slash, and the hook does not count that as typed.
+A command that you paste whole can reach the session as pasted text, which
+Claude Code does not run: the session then says so and shows the command to
+type.
 
 | Command                           | Use it for                                                        |
 | --------------------------------- | ----------------------------------------------------------------- |

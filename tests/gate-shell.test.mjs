@@ -321,6 +321,7 @@ test('session start tells the model where the session stands', () => {
   assert.match(fresh, /\/banzai:review <work>/);
   assert.match(fresh, /\/banzai:plan only prepares a plan: do not run it in either\./);
   assert.match(fresh, /started with \/banzai:auto needs no approval/);
+  assert.match(fresh, /only a pasted \/banzai: command, the host did not run it and loaded no skill/);
   assert.match(fresh, /Newest work: beta \([^;]*\); alpha \(/, 'the newest plan comes first');
   assert.match(fresh, /: banzai-request-approval <work>/);
   assert.match(fresh, /alpha \(approved\)/);

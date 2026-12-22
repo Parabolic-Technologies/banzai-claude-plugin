@@ -5,10 +5,13 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
-## Unreleased
+## 1.7.4 - 2026-12-22
 
 ### Changed
 
+- A session that gets a whole `/banzai:` command as pasted text, which
+  Claude Code does not run, says so and shows the command to type. Before,
+  a session could do the command's work without its skill.
 - The README is exact in three places: the approval dialog names the
   costliest choices and says where the rest are listed when they do not
   all fit; a change that a command makes after its call returned, in the
