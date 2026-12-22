@@ -272,6 +272,9 @@ test('symlinks do not move a target out of its rule', () => {
   fs.symlinkSync('loop-b', path.join(root, 'documentation/loop-a'));
   fs.symlinkSync('loop-a', path.join(root, 'documentation/loop-b'));
   assert.equal(write(root, 'documentation/loop-a/a.js').decision, 'ask', 'an unresolvable path fails closed');
+  // A link to a file that does not exist yet leads to that file's rule.
+  fs.symlinkSync(path.join(root, 'src/new.js'), path.join(root, 'documentation/new.md'));
+  assert.equal(write(root, 'documentation/new.md').decision, 'deny');
 });
 
 test('files changed while the dialog was open are not approved', () => {

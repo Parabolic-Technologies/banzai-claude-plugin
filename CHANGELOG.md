@@ -12,9 +12,12 @@ update asks something of you, its section opens with "Action needed".
 - The README is exact in three places: the approval dialog names the
   costliest choices and says where the rest are listed when they do not
   all fit; a change that a command makes after its call returned, in the
-  background, is not found; and `.claude/worktrees/` belongs in the
-  project's `.gitignore`, or a change made there can show up as a source
-  change of the main checkout.
+  background, is not found; and what a session of the main checkout sees
+  of a change in a worktree below it depends on whether Git ignores
+  `.claude/worktrees/`.
+- `/banzai:gpt-review` and both READMEs say that Codex's read-only sandbox
+  applies to the model's shell commands only: in a project you have
+  trusted in Codex, the commands of MCP servers run outside it.
 
 ## 1.7.3 - 2026-12-21
 

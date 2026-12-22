@@ -55,9 +55,8 @@ Pass paths and commands only: no summary of the change, no opinion of it,
 nothing from an earlier review.
 
 Make one shell call from the project's root, with the longest timeout the
-shell tool allows. A project of two files takes under a minute and a real
-work takes minutes; when the call may pass the timeout, run it in the
-background and wait for it to end.
+shell tool allows. A real work takes minutes: when the call may pass the
+timeout, run it in the background and wait for it to end.
 
 ```bash
 dir=$(mktemp -d); start=$(date +%s)
@@ -69,17 +68,18 @@ grep -m1 '^model:' "$dir/log.txt"; cat "$dir/last.md"
 ```
 
 Keep `-s read-only` and `--ephemeral`, and add no flag that widens the
-sandbox or skips an approval. When `last.md` is missing or empty, show the
-lines of `log.txt` that start with `ERROR` (its last 30 lines when there
-are none), say that Codex returned no review, and stop: do not review in
-its place and do not try another model. A model that the account does not
-offer ends the run within seconds this way.
+sandbox, trusts the project (`--trust`) or skips an approval. When `last.md`
+is missing or empty, show the lines of `log.txt` that start with `ERROR`
+(its last 30 lines when there are none), say that Codex returned no review,
+and stop: do not review in its place and do not try another model. A model
+that the account does not offer ends the run within seconds this way.
 
 Then list the commands Codex ran: `grep -A1 '^exec$' "$dir/log.txt"`. The
-sandbox stops writes, not reads. Count each command that read a file Git
-ignores (`.env`, a key, a credentials file) or a path outside the project
-other than Codex's own files under `~/.codex/`. Installed dependencies and
-build output, which the brief allows, do not count.
+sandbox stops writes, not reads, and applies to the model's shell commands
+only: in a project trusted in Codex, MCP servers' commands run outside it.
+Count each command that read a file Git ignores (`.env`, a key, a
+credentials file) or a path outside the project other than Codex's own files
+under `~/.codex/`. Installed dependencies and build output do not count.
 
 Hold what the review says Codex ran against the log: search `log.txt` for
 each check the review names as run, failed or refused. The list above

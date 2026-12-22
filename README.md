@@ -341,9 +341,11 @@ for a finished change or for a plan.
 - It needs the Codex CLI on your `PATH`, logged in. The command checks
   both and stops when one is missing. It installs nothing.
 - Codex runs under your own login and sends what it reads to OpenAI. Its
-  sandbox is read-only: it stops writes, not reads. The brief tells Codex
-  to stay in the project and to leave alone the files that Git ignores,
-  and the session lists each command in Codex's log that did otherwise.
+  sandbox is read-only: it stops writes, not reads. It applies to the
+  shell commands the model runs: in a project you have trusted in Codex,
+  the commands of MCP servers run outside it. The brief tells Codex to
+  stay in the project and to leave alone the files that Git ignores, and
+  the session lists each command in Codex's log that did otherwise.
 - The session checks every finding before you see it, says which ones
   `review.md` already has, and holds what Codex says it ran against the
   log. It writes no file and fixes nothing.
@@ -405,10 +407,15 @@ a worktree session of the desktop app, where Claude Code names the main
 checkout as the project. For planned work, start the session in the worktree
 with `claude --worktree <name>`, and commit the files `setup` wrote before
 that: a worktree without `documentation/work/` counts as the main project.
-`/banzai:fix` and `/banzai:auto` are not held back in either case. Add
-`.claude/worktrees/` to the project's `.gitignore`: without that line, a
-change made in such a worktree while a shell command or an MCP call of the
-main checkout's session runs is reported there as a source change.
+`/banzai:fix` and `/banzai:auto` are not held back in either case.
+
+Whether Git ignores `.claude/worktrees/` decides what a session whose
+project is the main checkout sees of a shell command or an MCP call that
+changes a worktree. Without the line in `.gitignore`, the change is reported
+under the worktree's directory name, also when another session made it there
+in the meantime. With the line, which Claude Code's documentation advises,
+the hook sees no such change, the session's own included. A write with a
+file tool follows the same rules either way.
 
 To the hook, a source file is every file of the project except the files
 under `documentation/` and the `CLAUDE.md` and `AGENTS.md` at its root. So

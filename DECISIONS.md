@@ -1791,7 +1791,10 @@ starts this one, and its description says what is sent. Codex's sandbox
 stops writes, not reads: the brief asks it to stay in the project and to
 leave alone the files that Git ignores, and the session lists each command
 of the log that did otherwise; in one run Codex read a file of its own
-under `~/.codex/`. A check that has to write does not run there: in a pnpm
+under `~/.codex/`. The sandbox applies to the model's shell commands: the
+help of codex-cli 0.179.0, read on 2026-12-22, says that trusting a project
+covers "MCP commands outside the sandbox"; no run with such a server was
+made. A check that has to write does not run there: in a pnpm
 project no `pnpm` command started, a linter, a formatter's check and a
 type check ran from `node_modules/.bin`, and the test runner stopped at
 its temporary files. In two of four reviews of real work the review

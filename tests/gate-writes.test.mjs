@@ -43,6 +43,8 @@ test('the project the host names wins over the working directory', () => {
   const host = { env: { CLAUDE_PROJECT_DIR: root } };
   assert.equal(write(root, 'src/a.js', moved, host).decision, 'deny');
   assert.equal(write(root, '.banzai/approvals/demo.json', moved, host).decision, 'deny');
+  // A session's first event decides. To the nested directory this file would be source.
+  assert.equal(write(root, 'documentation/x/src/a.js', { ...moved, session_id: 's2' }, host).decision, null);
 });
 
 test('documentation and notes files are free', () => {
@@ -50,7 +52,8 @@ test('documentation and notes files are free', () => {
   for (const rel of ['documentation/guide.md', 'documentation/work/demo/plan.md', 'CLAUDE.md', 'AGENTS.md']) {
     assert.equal(write(root, rel).decision, null, rel);
   }
-  for (const rel of ['src/CLAUDE.md', 'NOTES.md', 'README.md']) {
+  // Everything else is source, the project's own configuration included.
+  for (const rel of ['src/CLAUDE.md', 'NOTES.md', 'README.md', 'package.json', '.gitignore', '.claude/settings.json']) {
     assert.equal(write(root, rel).decision, 'ask', rel);
   }
 });

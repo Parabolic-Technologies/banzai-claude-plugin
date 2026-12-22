@@ -273,12 +273,20 @@ test('every skill is typed by the developer only, and the skill text stays withi
   assert.ok(top('.github/workflows/ci.yml').includes(`@anthropic-ai/claude-code@${oldest}\n`));
 });
 
-test('both audits of a change hold the rule on a claim that something never happens', () => {
+test('both audits of a change hold the same items and the rule on a claim that something never happens', () => {
   // `review` gives its reviewer a list of its own; `auto` and `gpt-review` use the audit skill's.
   const text = (name) => fs.readFileSync(new URL(`../plugins/banzai/skills/${name}/SKILL.md`, import.meta.url), 'utf8').replace(/^> ?/gm, '');
   const rule = /^A requirement or a decision that says something never happens [\s\S]*?(?=\n\n)/m.exec(text('audit'));
   const flat = (value) => value.replace(/\s+/g, ' ');
   assert.ok(rule && flat(text('review')).includes(flat(rule[0])));
+  // Each item of a list as [label, text]: "1. Requirements: ..." up to the next item or a blank line.
+  const items = (value) => [...value.matchAll(/^ *\d\. ([A-Z][a-z]+): ([\s\S]*?)(?=\n *\d\. [A-Z]|\n\n)/gm)].map((item) => [item[1], flat(item[2])]);
+  const audit = items(text('audit').split('The work is built.')[1]);
+  const brief = items(text('review'));
+  assert.deepEqual(brief.map(([label]) => label), ['Requirements', 'Plan', 'Decisions', 'Correctness', 'Security', 'Tests', 'Report', 'Fit', 'Size']);
+  assert.deepEqual(audit.map(([label]) => label), brief.map(([label]) => label));
+  // "Plan" says "as planned" or "as approved", and the audit's "Size" points at its own plan list.
+  for (const index of [0, 2, 3, 4, 5, 6, 7]) assert.equal(brief[index][1], audit[index][1], brief[index][0]);
 });
 
 test('outside a Git repository shell changes are not seen', () => {
@@ -312,6 +320,8 @@ test('session start tells the model where the session stands', () => {
   assert.match(fresh, /\/banzai:fix/);
   assert.match(fresh, /\/banzai:review <work>/);
   assert.match(fresh, /\/banzai:plan only prepares a plan: do not run it in either\./);
+  assert.match(fresh, /started with \/banzai:auto needs no approval/);
+  assert.match(fresh, /Newest work: beta \([^;]*\); alpha \(/, 'the newest plan comes first');
   assert.match(fresh, /: banzai-request-approval <work>/);
   assert.match(fresh, /alpha \(approved\)/);
   assert.match(fresh, /beta \(approval ended, documentation\/work\/beta\/plan\.md changed\)/);

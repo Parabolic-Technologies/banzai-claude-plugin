@@ -94,9 +94,10 @@ code, and a new session continues a work from them.
 - **`/banzai:gpt-review`** runs OpenAI's Codex CLI, which you install and
   log in to yourself, in its read-only sandbox. Codex sends what it reads
   to OpenAI under your login: `chatgpt.com` and `auth.openai.com` with a
-  ChatGPT login. The sandbox stops writes, not reads. No other part of
-  the plugin starts Codex, and the command writes no file in your
-  project.
+  ChatGPT login. The sandbox stops writes, not reads, and applies to the
+  shell commands the model runs: in a project you have trusted in Codex,
+  the commands of MCP servers run outside it. No other part of the plugin
+  starts Codex, and the session writes no file in your project.
 
 The plugin bundles no MCP server and no executable. Its `evals/` folder
 holds the maintainers' eval cases, and nothing in it runs in your sessions.
