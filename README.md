@@ -129,9 +129,9 @@ continues a work from them, and they need no plugin to be read.
 
 - **A spec before the code.** `requirements.md` says what must be true when
   the work is done, and `plan.md` says how it will be built. Each choice the
-  model made for you is named: before the approval click in
-  `/banzai:feature`, and in the last message of `/banzai:auto` and of
-  `/banzai:plan`.
+  model made for you is named: in the approval dialog of `/banzai:feature`,
+  which names the costliest and points at the full list when they do not all
+  fit, and in the last message of `/banzai:auto` and of `/banzai:plan`.
 - **A report after it.** `report.md` says what was built and how it was
   checked.
 - **An independent code review.** The reviewer is a subagent with fresh
@@ -234,7 +234,9 @@ above.
 4. An approval dialog appears. It quotes the plan's "For approval" section,
    which says what will be built and names each choice the model made for
    you and each sentence it corrected in an accepted decision record, and
-   it names the files your answer approves.
+   it names the files your answer approves. When the choices do not all fit,
+   it names those that would cost the most to change and says where the
+   documents list every one.
 5. "Yes" approves exactly those files as they are. If one of them changes
    later, the approval ends and the dialog comes again.
 6. The model writes the code and the tests, runs the project's checks and
@@ -403,7 +405,10 @@ a worktree session of the desktop app, where Claude Code names the main
 checkout as the project. For planned work, start the session in the worktree
 with `claude --worktree <name>`, and commit the files `setup` wrote before
 that: a worktree without `documentation/work/` counts as the main project.
-`/banzai:fix` and `/banzai:auto` are not held back in either case.
+`/banzai:fix` and `/banzai:auto` are not held back in either case. Add
+`.claude/worktrees/` to the project's `.gitignore`: without that line, a
+change made in such a worktree while a shell command or an MCP call of the
+main checkout's session runs is reported there as a source change.
 
 To the hook, a source file is every file of the project except the files
 under `documentation/` and the `CLAUDE.md` and `AGENTS.md` at its root. So
@@ -550,7 +555,9 @@ claude plugin uninstall banzai@parabolic-plugins --scope project --keep-data
 - The gate stops mistakes, not attacks. It is not a sandbox, and it is not
   protected against a model that works to get around it.
 - It does not see changes to files that Git ignores, changes in a project
-  outside Git, or changes a background process makes after its command ended.
+  outside Git, or changes made after a call returned: by a process the
+  command left running, or by a command that runs on in the background,
+  where Claude Code can also move a long one by itself.
 - It does not find a change made by a shell command or an MCP call that you
   cancel with `Esc` while it runs: Claude Code reports nothing to a hook
   after a cancelled call. Look at `git status` after you cancel one.

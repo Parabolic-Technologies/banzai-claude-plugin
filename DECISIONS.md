@@ -501,7 +501,13 @@ Also observed: a marketplace added as a local directory loads the plugin
 from that directory, not from the cache. Uninstalling the plugin deletes the
 hook's data directory with the seal key, so approval records made before no
 longer count and each work needs one new click.
-Not checked: installing from GitHub itself and an update to a new version.
+Seen later: on 2026-11-18 and 2026-11-19 the plugin was installed from the
+GitHub source and updated through it, up to 1.0.5. On 2026-11-22 `claude
+plugin update` took an install from 1.0.0 to 1.1.0, with the marketplace
+added as a local clone: the hook of the new version, driven with events,
+read the approval records and the session state of the old one.
+Not checked: whether the host's automatic update replaces an installed
+plugin.
 Rejected: `enabledPlugins` alone; leaving both commands to the README.
 
 ## 2026-11-19: `setup` never creates a `CLAUDE.md` beside an `AGENTS.md`

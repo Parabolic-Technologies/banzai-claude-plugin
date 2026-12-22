@@ -1,7 +1,7 @@
 # Step: report
 
 `report.md` in the work directory says what was built and how it was
-checked. It is started with the first finished task and completed here:
+checked. It is started before the first source change and completed here:
 
 1. **Summary**: what was built, in a few sentences.
 2. **Tasks**: each task of the plan, done or what is left. Kept up to date

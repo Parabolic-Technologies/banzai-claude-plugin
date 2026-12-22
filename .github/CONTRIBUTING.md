@@ -84,7 +84,7 @@ The project keeps itself small on purpose. These limits are part of the design:
 
 - the hook and its helper: about 800 lines of plain `.mjs`, with no dependency;
 - all tests: under 30 seconds;
-- all skill text: about 1,800 lines;
+- all skill text: about 2,000 lines;
 - one [DECISIONS.md](../DECISIONS.md) for decisions that are costly to reverse or
   not obvious: the decision, the reason and what was rejected.
 

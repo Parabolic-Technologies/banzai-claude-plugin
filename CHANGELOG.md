@@ -5,6 +5,17 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## Unreleased
+
+### Changed
+
+- The README is exact in three places: the approval dialog names the
+  costliest choices and says where the rest are listed when they do not
+  all fit; a change that a command makes after its call returned, in the
+  background, is not found; and `.claude/worktrees/` belongs in the
+  project's `.gitignore`, or a change made there can show up as a source
+  change of the main checkout.
+
 ## 1.7.3 - 2026-12-21
 
 ### Added

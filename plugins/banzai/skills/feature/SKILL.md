@@ -15,7 +15,7 @@ Planned work. Its documents live in `documentation/work/<work>/`:
 | ----------------- | ----------------------- | ---------------------------------- |
 | `requirements.md` | when step 2 calls for it | what must be true when it is done |
 | `plan.md`         | always                  | how it will be built               |
-| `report.md`       | from the first finished task | what was built and how it was checked |
+| `report.md`       | from before the first source change | what was built and how it was checked |
 
 A hook guards the project's source files. Until the developer approves the
 plan, it denies every file-tool write to them and reports a change made
