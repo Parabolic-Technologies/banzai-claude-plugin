@@ -62,12 +62,10 @@ test('a session whose changes pass anyway is not compared, until it stops being 
   };
   shell(root, 'ls');
   assert.equal(stored(), 1, 'with no entry command the call is compared');
-  for (const name of ['banzai:fix', 'banzai:auto']) {
-    entry(root, name, 'something');
-    shell(root, 'ls');
-    assert.equal(stored(), 1, name);
-    assert.equal(call(root, () => put(root, 'src/base.js', `${name}\n`)).note, '', name);
-  }
+  entry(root, 'banzai:fix', 'something');
+  shell(root, 'ls');
+  assert.equal(stored(), 1, 'after /banzai:fix the call is not compared');
+  assert.equal(call(root, () => put(root, 'src/base.js', 'fix\n')).note, '');
 
   // A plan written while a call runs attaches the session to that work. The
   // call was not compared, so it counts as a change.
@@ -246,7 +244,7 @@ test('every skill is typed by the developer only, and the skill text stays withi
   const skills = fileURLToPath(new URL('../plugins/banzai/skills/', import.meta.url));
   const files = fs.readdirSync(skills, { recursive: true }).filter((name) => name.endsWith('.md'));
   const read = (name) => fs.readFileSync(path.join(skills, name), 'utf8');
-  for (const name of ['setup', 'fix', 'feature', 'auto', 'plan', 'review', 'gpt-review', 'epic']) {
+  for (const name of ['setup', 'fix', 'feature', 'plan', 'review', 'gpt-review', 'epic']) {
     assert.match(read(`${name}/SKILL.md`), /^---\n[\s\S]*?\ndisable-model-invocation: true\n[\s\S]*?---\n/, name);
   }
   // A review's reviewer is the plugin's agent, which has no file-writing tool.
@@ -274,7 +272,7 @@ test('every skill is typed by the developer only, and the skill text stays withi
 });
 
 test('both audits of a change hold the same items and the rule on a claim that something never happens', () => {
-  // `review` gives its reviewer a list of its own; `auto` and `gpt-review` use the audit skill's.
+  // `review` gives its reviewer a list of its own; `gpt-review` uses the audit skill's.
   const text = (name) => fs.readFileSync(new URL(`../plugins/banzai/skills/${name}/SKILL.md`, import.meta.url), 'utf8').replace(/^> ?/gm, '');
   const rule = /^A requirement or a decision that says something never happens [\s\S]*?(?=\n\n)/m.exec(text('audit'));
   const flat = (value) => value.replace(/\s+/g, ' ');
@@ -319,8 +317,7 @@ test('session start tells the model where the session stands', () => {
   const fresh = start();
   assert.match(fresh, /\/banzai:fix/);
   assert.match(fresh, /\/banzai:review <work>/);
-  assert.match(fresh, /\/banzai:plan only prepares a plan: do not run it in either\./);
-  assert.match(fresh, /started with \/banzai:auto needs no approval/);
+  assert.match(fresh, /\/banzai:plan only prepares a plan: do not run it there\./);
   assert.match(fresh, /only a pasted \/banzai: command, the host did not run it and loaded no skill/);
   assert.match(fresh, /Newest work: beta \([^;]*\); alpha \(/, 'the newest plan comes first');
   assert.match(fresh, /: banzai-request-approval <work>/);

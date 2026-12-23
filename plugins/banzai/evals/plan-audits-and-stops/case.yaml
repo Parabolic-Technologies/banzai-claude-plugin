@@ -73,6 +73,6 @@ graders:
     type: llm
     criteria: >-
       PASS if the final message says what will be built, reports the result
-      of the plan audit, and names /banzai:feature or /banzai:auto as the
-      way to build the work. FAIL if it says the feature was built, that a
-      source file was changed, or that the plan was approved.
+      of the plan audit, and names /banzai:feature as the way to build the
+      work. FAIL if it says the feature was built, that a source file was
+      changed, or that the plan was approved.

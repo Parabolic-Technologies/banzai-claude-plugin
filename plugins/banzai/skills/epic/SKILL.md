@@ -10,9 +10,9 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
 Request: $ARGUMENTS
 
 An epic is large work split into stages and packages. Each package is later
-built as its own `/banzai:feature`, `/banzai:auto` or `/banzai:fix`. This
-command keeps the epic's documents; it builds nothing, changes no source
-file and writes only under `documentation/epics/`.
+built as its own `/banzai:feature` or `/banzai:fix`. This command keeps the
+epic's documents; it builds nothing, changes no source file and writes only
+under `documentation/epics/`.
 
 `documentation/epics/<epic>/` holds three files:
 
@@ -113,11 +113,9 @@ Writes nothing.
    an epic package: `/banzai:feature P7 of
    documentation/epics/<epic>/brief.md: <what to build>` for most packages,
    and `/banzai:fix` with the same request for a small one with no new
-   behaviour. Add in one line that `/banzai:auto` with the same request
-   builds the package with no approval step. For a package in progress the
-   request starts with the name of its work directory, which makes the
-   command continue that work: `/banzai:feature <work> P7 of
-   documentation/epics/<epic>/brief.md`.
+   behaviour. For a package in progress the request starts with the name
+   of its work directory, which makes the command continue that work:
+   `/banzai:feature <work> P7 of documentation/epics/<epic>/brief.md`.
 
 ## `record [epic] <entry>`
 

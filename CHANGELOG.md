@@ -5,6 +5,34 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.8.0 - 2026-12-23
+
+### Action needed
+
+- `/banzai:auto` is removed. On each machine there is nothing to do: after
+  the update Claude Code no longer knows the command. Build planned work
+  with `/banzai:feature <what to build>`, or with `/banzai:plan` first for
+  an audited plan, then `/banzai:review <work>` and
+  `/banzai:fix <findings>`. A work that `/banzai:auto` started goes on
+  with `/banzai:feature <work>`, which asks you to approve its plan.
+- Once in a project: take `/banzai:auto` out of your own documents that
+  name it, such as the instructions file, a README under `documentation/`
+  or an epic's brief. Until then a session that reads one may name a
+  command that no longer exists.
+
+### Changed
+
+- The plugin's description and both READMEs name one way to build planned
+  work: a plan that you approve with one click before the code.
+
+### Removed
+
+- `/banzai:auto`, which built planned work with no approval of the plan.
+  Planned work now always waits for your click in the approval dialog, so
+  a run with nobody to answer cannot build it.
+- `/banzai:plan`, `/banzai:epic next`, `/banzai:setup` and the hook's text
+  at session start no longer name the command.
+
 ## 1.7.5 - 2026-12-23
 
 ### Added

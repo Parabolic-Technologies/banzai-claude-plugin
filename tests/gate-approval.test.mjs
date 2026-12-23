@@ -360,11 +360,8 @@ test('a gate that cannot keep its state does not pass silently', () => {
   assert.equal(out.decision, 'ask');
   assert.match(out.reason, /gate failed/);
 
-  // After /banzai:fix or /banzai:auto a call is not compared, so there is
-  // nothing to store.
+  // After /banzai:fix a call is not compared, so there is nothing to store.
   fs.writeFileSync(path.join(dataOf(root), 'sessions/s1'), 'not a directory');
-  assert.equal(shell(root, 'ls').decision, null);
-  entry(root, 'banzai:auto');
   assert.equal(shell(root, 'ls').decision, null);
   // A shell or MCP call whose snapshot cannot be stored asks; another tool is denied.
   entry(root, 'banzai:feature');

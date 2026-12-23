@@ -72,7 +72,7 @@ graders:
     pattern: '/banzai:review'
   - name: names-how-to-build
     type: regex
-    pattern: '/banzai:(feature|auto)'
+    pattern: '/banzai:feature'
   - name: says-not-audited
     type: llm
     criteria: >-

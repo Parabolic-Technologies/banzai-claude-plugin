@@ -13,8 +13,8 @@ Planned work that is prepared and not built. The developer typed this
 command to settle a request before any code exists: you ask until it is
 settled, write the requirements and the plan, have the plan audited by a
 reviewer that has not seen this conversation, and stop. The developer
-builds the work later with `/banzai:feature <work>` or `/banzai:auto <work>`,
-in this session or in another one.
+builds the work later with `/banzai:feature <work>`, in this session or in
+another one.
 
 This command changes no source or test file and writes only under
 `documentation/`. Write and correct the work's documents with a file tool,
@@ -194,10 +194,9 @@ own. Write it in the language the developer writes in, in this order:
    each one you dropped; what the reviewer did not check.
 5. **Out of scope** and **Needs the developer**, when the plan has them.
 6. **Next**: `/banzai:feature <work>` to approve the plan and build it,
-   `/banzai:auto <work>` to build it with no approval, and
-   `/banzai:plan <work> <what to change>` to change it first. When a
+   and `/banzai:plan <work> <what to change>` to change it first. When a
    finding is open, name first `/banzai:plan <work>` with each choice
-   written out, and say that `/banzai:auto <work>` stops at an open blocker.
+   written out.
 
 Show a command the developer is to type in a `text` code block, not a `bash`
 one: it goes into the message box, and the shell does not know it. Do not

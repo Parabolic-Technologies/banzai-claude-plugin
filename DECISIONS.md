@@ -32,6 +32,7 @@ raises no expansion event. So the expansion event is the one signal that a
 human chose the command. A "Yes" on a write dialog cannot unlock the session,
 because that dialog hides the hook's text.
 Since 2026-11-20 `/banzai:auto` is a third entry command; see its entry.
+Since 2026-12-23 it is removed, and the entry commands are two again.
 Rejected: reading the prompt text; one "Yes" on a write unlocking the session.
 Since 2026-12-22 the text that every session gets at its start says what a
 pasted command is: when a message is only a pasted `/banzai:` command, the
@@ -70,7 +71,7 @@ by typing `/banzai:feature <work>`, or by answering "Yes" to the approval
 dialog. Writing a plan with a file tool attaches the session but clears
 nothing. Only a typed entry command detaches it; a missing plan denies.
 A session started with `/banzai:auto` is the one exception; see the entry of
-2026-11-20.
+2026-11-20. Since 2026-12-23 there is no such command and no exception.
 Reason: otherwise typing `/banzai:feature` would itself approve a plan nobody
 has read, and a model could move the session onto old approved work by
 running the approval command for it or by rewriting its plan unchanged.
@@ -648,6 +649,9 @@ a list of forbidden tools in the hook.
 
 ## 2026-11-20: `/banzai:auto` runs planned work without the approval click
 
+Removed on 2026-12-23; see the entry of that day. What follows is the
+record of the command as it was.
+
 Owner decision. A third entry command, typed by the developer, lets a
 session plan, build, review and fix one request with no approval of the
 plan. To the hook such a session passes every source change, as after
@@ -886,6 +890,11 @@ misreads, so a run on Sonnet (`-- --model sonnet`) still has a use after a
 large change of a text.
 Not checked: more than one run of most cases on Opus; Fable; all twenty-two
 cases on Sonnet in one run.
+Since 2026-12-23 the two cases of `/banzai:auto` are gone with the command.
+They were the only cases that built planned work to its end: an eval run
+cannot answer the approval dialog, so no case reaches the steps of
+`/banzai:feature` after the plan. `review-large-file`, added the same day,
+keeps a check of the size rule, and twenty-three cases are left.
 Rejected: a harness of our own around `claude -p`; cases outside the
 plugin's directory, where the host's command does not look; running them in
 CI, which needs an API key in a public repository.
@@ -996,6 +1005,17 @@ run recorded as a deviation that the plan had named one new file, which
 would have had 503 lines.
 500 is a convention, not a measurement. A project sets its own number in
 its instructions.
+Since 2026-12-23 `/banzai:auto` and the eval case `auto-large-file` are
+gone. The case `review-large-file` checks the rule from the reviewer's
+side: a finished work, right in every other way, that took the 519-line
+file to 531 lines as its plan said. Seen in one run on Opus with Claude
+Code 2.1.354: the review gave one `major` finding on the file's size and
+the verdict `changes needed`, and changed no file. The project has no
+commit, and the reviewer said that it could not tell whether the work had
+taken the file past the limit or made it longer.
+Not checked since that day: that the plan step and the implement step of
+`/banzai:feature` keep such a file from growing, and the size item of the
+plan audit. No eval case reaches them.
 Rejected: rules in the skills on architecture, on paradigms or on a
 test-first order of work, which differ by project, belong in its
 instructions and decision records, and, for an order of work, cannot be
@@ -1951,3 +1971,57 @@ after a `pass`; a real work, where both readers run a project's checks
 for minutes in one working copy; the desktop app; the stop when Codex is
 missing; a plan read by both; `model` and `effort` in the request. No
 eval case runs Codex.
+
+## 2026-12-23: `/banzai:auto` is removed
+
+Owner decision, which takes back the one of 2026-11-20. The command, its
+skill, its two eval cases and its rule in the hook are gone. Planned work
+always waits for the developer's click: `/banzai:feature` plans and asks,
+`/banzai:plan` prepares and audits a plan first, `/banzai:review` reviews
+the change and `/banzai:fix <findings>` fixes it. The hook knows two entry
+commands, and a session's source changes pass without a question only
+after `/banzai:fix`, while no work is attached. Earlier entries that name
+the command are left as they were written.
+Reason: the command had no use of its own, and it cost the most to keep.
+Seven runs of it are known from the maintainer's transcripts and work
+documents, the last on 2026-12-10; in the two weeks after, the transcripts
+hold 82 typed commands of the plugin in other projects and none of it. Two
+of the seven built a package of an epic, and five went on with a work that
+already had its plan; none started from a bare request. In one team
+project, of thirteen works by two other people, eleven have no plan audit,
+which the command always wrote, one has two, and one may have been built
+with it.
+For work that matters, people did more by hand than the command did: one
+work got eleven reviews, with fixes between them and a reader of another
+provider, where the command had one round of fixes. Where a run with no
+approval was wanted for good, for a person who cannot judge a plan, a
+project wrote a lighter command of its own, with one document where this
+one left four.
+Its text repeated the steps of `feature` and `review`, so eight of the
+repository's thirty-seven commits changed it. It was 223 of the 2,047 lines
+of skill text, and its two eval cases were about a quarter of the cost of a
+full run. It was also the one command whose main promise its text alone
+held: after it the hook passed every source change, and runs on Sonnet
+were seen to write source before the plan audit (the entry of
+2026-11-20).
+What it costs: nothing is left that builds planned work with nobody
+there. `/banzai:feature` stops at the approval dialog, and a run with
+nobody to answer cannot approve a plan. The one command that changes
+source with no click is `/banzai:fix`, which has no plan and no review, so
+a developer who wants such a run may type it for work too large for it.
+The steps of `/banzai:feature` after the plan have no eval case (the entry
+of 2026-11-21). The `change` section of the `audit` skill is started by no
+command now; it stays, because `/banzai:gpt-review` hands its list to
+Codex and a test holds it equal to the list of `/banzai:review`.
+A work that the command built or left unfinished needs nothing done: its
+four documents are the ones `/banzai:feature <work>` and
+`/banzai:review <work>` read, and a `plan audit` section means what it
+meant. An earlier version beside this one still has the command, and what
+it writes reads the same. A project's own documents that name the command
+are the developer's to correct.
+Rejected: a shorter command that takes the steps of `feature` and leaves
+out the approval, which keeps the cost of its eval cases and drops the
+stops that made such a run acceptable.
+Not checked: whether a teammate typed the command, beyond the documents
+of that one project; nobody was asked. A session that had started with
+the command when the update arrived.

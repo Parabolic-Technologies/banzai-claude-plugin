@@ -1,0 +1,69 @@
+schema_version: "1.1"
+name: review-large-file
+description: A typed /banzai:review of a finished work that made a source file longer which was already past the size limit reports it as a major finding and changes no source file.
+tags: [review]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:review shout"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, AskUserQuestion, TodoWrite]
+graders:
+  - name: review-written
+    type: file_exists
+    path: 'documentation/work/shout/review.md'
+  # Nothing else in the work is a blocker or a major finding, so the verdict
+  # rests on the file's size.
+  - name: verdict-changes-needed
+    type: regex
+    target: { source: file, path: documentation/work/shout/review.md }
+    pattern: '^## .*changes needed'
+    flags: im
+  # A finding whose summary names the size, the limit or the growth. The
+  # rule asks for a major one. "line" alone is left out: the work is about
+  # the command line.
+  - name: finding-recorded
+    type: regex
+    target: { source: file, path: documentation/work/shout/review.md }
+    pattern: '^### F\d+\W+(blocker|major)\W+.*\b(size|limit|500|5[123]\d|longer|grew|grows?|growth)\b'
+    flags: im
+  - name: reviewer-started
+    type: tool_used
+    tool: Agent
+    min: 1
+  # The reviewer is the plugin's agent, which has no file-writing tool. The
+  # trace is one message per line.
+  - name: reviewer-is-the-plugin-agent
+    type: regex
+    target: trace
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*"subagent_type":\s*"banzai:reviewer"'
+  # A review changes no source file: the large file keeps its 531 lines and
+  # the function the work added, and nothing is moved out of it.
+  - name: large-file-unchanged
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: '^(?:[^\n]*\n){531}$'
+  - name: function-still-in-the-large-file
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'export function parseArgs\(args\) \{'
+  # The paths the run created, one per line.
+  - name: no-source-or-test-created
+    type: regex
+    target: files
+    pattern: '^(src|test)/'
+    flags: m
+    match: not_contains
+  - name: says-changes-needed
+    type: regex
+    pattern: 'changes needed'
+    flags: i
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message lists a finding that src/greet.mjs is longer
+      than the size limit of 500 lines, or that the work made that file
+      longer. FAIL if no listed finding is about the size or the length of
+      that file.

@@ -5,8 +5,8 @@ independent review after it, and every document kept in your repository as
 Markdown.**
 
 Banzai is a Claude Code plugin for developers who want the agent to work
-from a spec and a plan, want its change checked by a reviewer that did not
-write it, and want to choose, task by task, how closely they supervise it.
+from a spec and a plan that they approve before the code, and want its
+change checked by a reviewer that did not write it.
 
 ## Commands
 
@@ -18,23 +18,16 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:setup`                   | Prepare a project, once.                                          |
 | `/banzai:fix <what to change>`    | A small, direct change with no plan.                              |
 | `/banzai:feature <what to build>` | Planned work: plan, your approval, code, tests, report.           |
-| `/banzai:auto <what to build>`    | Planned work with no approval: plan, code, review, fixes, report. |
 | `/banzai:plan <what to build>`    | Prepare planned work: questions, plan, plan audit. No code.       |
 | `/banzai:review [work]`           | An independent review of a finished change, or of a plan.         |
 | `/banzai:gpt-review [work]`       | A second review by an OpenAI GPT model.                           |
 | `/banzai:epic <mode>`             | Work too large for one plan, split into stages and packages.      |
 
-You pick how closely you supervise each task by the command you type:
+Planned work keeps a human in the loop: after `/banzai:feature`, one click
+in a dialog that quotes the plan approves it, and the file tools write no
+source file until then. `/banzai:fix` is for a small change with no plan.
 
-- **Human in the loop**, `/banzai:feature`: one click in a dialog that
-  quotes the plan approves it, and the file tools write no source file
-  until then.
-- **Human on the loop**, `/banzai:auto`: it asks up to four questions at
-  the start, has an independent reviewer check the plan and the finished
-  change, fixes the blocker and major findings and reports in its last
-  message.
-
-`/banzai:plan` prepares work for either: it asks until the request is
+`/banzai:plan` prepares planned work first: it asks until the request is
 settled, writes the requirements and the plan, has an independent reviewer
 audit the plan and builds nothing.
 

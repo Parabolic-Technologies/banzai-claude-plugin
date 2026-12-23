@@ -64,7 +64,6 @@ denies source changes.
 
 In a Git repository the hook compares the project's source before and after
 every shell command and reports a change it would not have allowed to the
-developer. After `/banzai:auto` it does not compare, because every change
-passes there. Either way, change source files with the file tools. Use the
-shell for what it is needed for: running checks, formatters, generators and
-package managers.
+developer. Change source files with the file tools. Use the shell for what
+it is needed for: running checks, formatters, generators and package
+managers.

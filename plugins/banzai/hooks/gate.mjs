@@ -10,13 +10,12 @@
 //   2. the target is outside the project           -> no decision
 //   3. the target is the gate's own state          -> deny
 //   4. the target is documentation or a notes file -> no decision
-//   5. the session started with /banzai:auto       -> no decision
-//   6. the session is attached to a work           -> pass only with a valid
+//   5. the session is attached to a work           -> pass only with a valid
 //      approval record that the developer named or approved in this session
-//   7. the session started with /banzai:fix        -> no decision
-//   8. the session started with /banzai:feature    -> deny until a plan is
+//   6. the session started with /banzai:fix        -> no decision
+//   7. the session started with /banzai:feature    -> deny until a plan is
 //      written with a file tool
-//   9. otherwise                                   -> ask, for this one change
+//   8. otherwise                                   -> ask, for this one change
 //
 // The shell and MCP tools can change files too, and the host does not say
 // which. Except in a session whose changes all pass, the hook compares source
@@ -36,7 +35,7 @@ import {
   sameFiles, snapshot, sweepSessions, takePending, updateSession, writeRecord
 } from './state.mjs';
 
-const ENTRY_COMMANDS = { 'banzai:fix': 'fix', 'banzai:feature': 'feature', 'banzai:auto': 'auto' };
+const ENTRY_COMMANDS = { 'banzai:fix': 'fix', 'banzai:feature': 'feature' };
 const FILE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 // The dialogs of the shell and of an MCP tool show the hook's text in full.
 const showsText = (tool) => tool === 'Bash' || String(tool).startsWith('mcp__');
@@ -104,8 +103,8 @@ function summaryOf(root, work) {
 }
 
 // A session whose source changes pass whatever the project holds: after
-// /banzai:auto, and after /banzai:fix while no work is attached.
-const isOpen = (session) => session.entry === 'auto' || (!session.work && session.entry === 'fix');
+// /banzai:fix while no work is attached.
+const isOpen = (session) => !session.work && session.entry === 'fix';
 
 // Whether a source change passes now. With `reason`, why it does not.
 function standing(root, session) {
@@ -132,8 +131,8 @@ function onSessionStart(payload, root, session) {
   const here = session.work ? `attached to work "${session.work}"` : session.entry ? `started with /banzai:${session.entry}` : 'no entry command typed yet';
   return context('SessionStart', [
     'This project uses the banzai plugin: source changes need the developer\'s go-ahead.',
-    '- The developer starts work by typing /banzai:fix <request> for a small direct change, /banzai:feature <request or work name> for planned work, or /banzai:auto <request or work name> for planned work that runs with no approval dialog. Only a command the developer typed counts; one you start through the Skill tool does not. Without one, each source change asks the developer.',
-    `- Planned work has a plan at documentation/work/<work>/plan.md. After writing or changing it, show the developer the approval dialog by running exactly this shell command, alone: ${approvalCommand('<work>')} Work the developer started with /banzai:auto needs no approval, and /banzai:plan only prepares a plan: do not run it in either.`,
+    '- The developer starts work by typing /banzai:fix <request> for a small direct change or /banzai:feature <request or work name> for planned work. Only a command the developer typed counts; one you start through the Skill tool does not. Without one, each source change asks the developer.',
+    `- Planned work has a plan at documentation/work/<work>/plan.md. After writing or changing it, show the developer the approval dialog by running exactly this shell command, alone: ${approvalCommand('<work>')} /banzai:plan only prepares a plan: do not run it there.`,
     '- Source changes made through the shell or other tools are compared before and after, and unapproved ones are shown to the developer in the dialog of the next shell command or MCP tool call.',
     '- The developer can also type /banzai:plan <request or work name> to prepare planned work without building it, /banzai:review <work> for an independent review and /banzai:epic for large work split into packages. Always name a command in full; a bare /review or /plan is a different command. When a message is only a pasted /banzai: command, the host did not run it and loaded no skill: do not do its work or read its skill yourself. Say so, and show the developer the command to type with a short request; what they pasted stays in this session.',
     `Newest work: ${works.length ? works.join('; ') : 'none yet'}.`,
@@ -172,7 +171,7 @@ function onFileWrite(payload, root, session) {
   if (session.entry === 'feature') {
     return decision('deny', `Planned work starts with a plan. Write documentation/work/<work>/plan.md with a file tool first, then run exactly this shell command, alone: ${approvalCommand('<work>')}`);
   }
-  return decision('ask', `This session has no typed /banzai:fix, /banzai:feature or /banzai:auto command. Allowing it permits this one change to ${rel}.`);
+  return decision('ask', `This session has no typed /banzai:fix or /banzai:feature command. Allowing it permits this one change to ${rel}.`);
 }
 
 // What the approval command gets: a refusal, or the question and what the
@@ -182,7 +181,7 @@ function approvalStep(root, session, work) {
   if (!isWork(root, work)) return refuse(`"${work}" is not a work directory under documentation/work/. Its name may hold ASCII letters, digits, ".", "_" and "-", and it must be a real directory, not a link. Use the directory's name: ${approvalCommand('<work>')}`);
   const files = bundle(root, work);
   if (!files) return refuse(`Work "${work}" has no plan. Write documentation/work/${work}/plan.md first, then run: ${approvalCommand(work)}`);
-  if (session.entry !== 'auto' && session.work === work && standing(root, session).ok) {
+  if (session.work === work && standing(root, session).ok) {
     return refuse(`Work "${work}" is already approved and its files have not changed. Source writes are allowed; there is no need to run this command.`);
   }
   // Their list would push the plan's lines out of the dialog's visible rows.

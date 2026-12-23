@@ -134,10 +134,10 @@ do not add findings of your own without the same evidence.
 
 Write `review.md` in the work directory. A repeated review adds a new dated
 section at the top and keeps the earlier ones. A `plan audit` section, which
-`/banzai:plan`, `/banzai:auto` and the review of a plan write, is not an
-earlier review: keep it below the new section, and take none of its findings
-as an earlier finding, except one it left open, which you number as a
-finding of this review.
+`/banzai:plan` and the review of a plan write, is not an earlier review:
+keep it below the new section, and take none of its findings as an earlier
+finding, except one it left open, which you number as a finding of this
+review.
 
 ```markdown
 # Review: <Title>
