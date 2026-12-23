@@ -1,8 +1,8 @@
 ---
-description: Independent review of a finished change against its requirements, plan and decisions, or of a plan before it is built. Typed by the developer only.
-argument-hint: "[work directory | paths | git range]"
+description: Independent review of a finished change against its requirements, plan and decisions, or of a plan before it is built. With --with-gpt an OpenAI model reviews it too, through the Codex CLI, which sends the project's files to OpenAI. Typed by the developer only.
+argument-hint: "[work directory | paths | git range] [--with-gpt]"
 disable-model-invocation: true
-allowed-tools: Skill(banzai:audit)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**), Skill(banzai:audit)
 ---
 
 # review
@@ -21,6 +21,8 @@ the developer can act on, or with a clear pass.
   this file says, in place of the steps below.
 - Paths or a Git range: review that change. There is then no work directory
   and the review is reported in chat only.
+- `--with-gpt` is no part of the scope: "With `--with-gpt`" below says
+  what it adds. Without it in the developer's request, never run Codex.
 
 A review stays inside the working copy. It calls no external or deployed
 system (a cloud account, a chat or issue service, a remote database, a
@@ -187,6 +189,50 @@ When claims were not checked, name each one with its system and ask the
 developer whether to check them live. Call no such system before the
 answer. After a yes, check them read-only and add the result to
 `review.md`.
+
+## With `--with-gpt`
+
+The flag adds a second reader from another provider: the Codex CLI runs an
+OpenAI model over the same change or plan, at the same time as the
+plugin's reviewer. Typing the flag is the developer's consent to send the
+project's files to OpenAI.
+
+Read `${CLAUDE_PLUGIN_ROOT}/skills/gpt-review/SKILL.md` first: "its step"
+below is a step of that file.
+
+- Before step 1 here, do its step 1. When Codex is missing or not logged
+  in, stop as it says and start no reviewer: the command without the flag
+  reviews with the plugin's reviewer alone.
+- Start both readers in one message, so that they work at the same time:
+  the reviewer of step 2 here, or the audit of "A plan", and Codex by its
+  step 3, with the brief that step composes. `model <name>` and
+  `effort <level>` in the request go to Codex as its step 2 says. Neither
+  reader gets a word of the other. Wait for both before you check
+  anything.
+- Check the reviewer's findings by step 3 here and Codex's by its step 4.
+  Two findings that name one defect are one finding.
+- Record and report as steps 4 and 5 here say, or as "A plan" does. A
+  confirmed finding of Codex is a finding of this review, numbered with
+  the others. One that names the defect of an earlier finding is that
+  finding: it gets no number of its own and shows the earlier one still
+  open, and one the developer rejected stays rejected. After an earlier
+  `pass`, a new `minor` of Codex gets the one line that step 4 gives the
+  reviewer's. Say of each finding who found it, in a change review as the
+  line `- Found by: <the reviewer | Codex | both>`, and name Codex and
+  its model under "Reviewed". A finding that the reviewer gave keeps the
+  reviewer's severity. For one that Codex alone gave, the verdict takes
+  your rating. Where Codex rated a finding differently from the record,
+  give its rating too. One marked `before the change` keeps the mark in
+  its summary and counts like any other.
+- From its step 5 the last message takes four things: the opening line on
+  whether this session built the work, what Codex did not check, the
+  commands that read an ignored file or a path outside the project, and
+  the tally line, where `new` counts the confirmed findings that only
+  Codex gave. The rest of that step does not apply.
+
+When Codex returns no review, go on with the reviewer's findings, try no
+other model, and say in `review.md` and in the last message that the
+second reader gave nothing.
 
 ## A plan
 

@@ -167,8 +167,9 @@ and the steps for a team.
   back.
 - A project in Git. The hook finds changes made through the shell by asking
   Git, so outside Git it sees only changes made with the file tools.
-- For `/banzai:gpt-review` only: OpenAI's Codex CLI on your `PATH`, logged
-  in with `codex login`. No other command uses it.
+- For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
+  Codex CLI on your `PATH`, logged in with `codex login`. No other command
+  uses it.
 
 Banzai was built and checked in the terminal client on macOS, and its tests
 also run on Linux. In the desktop app the approval dialog and one full
@@ -358,6 +359,16 @@ for a finished change or for a plan.
 
 Type it after `/banzai:review` and before the fixes, and where you can in
 a session that did not build the work.
+
+To have both readers at once, type `/banzai:review <work> --with-gpt`. The
+plugin's reviewer and Codex then work at the same time, and neither sees
+what the other found. The session checks the findings of both, and
+`review.md` records them as one review, each finding with who found it.
+The verdict counts a finding of either reader. The flag is your consent to
+send the project's files to OpenAI, as typing `/banzai:gpt-review` is, and
+it needs Codex in the same way: when Codex is missing or not logged in,
+the command stops before either reader starts. Without the flag a review
+starts no Codex.
 
 ### Large work
 
@@ -579,8 +590,8 @@ claude plugin uninstall banzai@parabolic-plugins --scope project --keep-data
   one.
 - Plan approvals, checks and reviews are no guarantee that a change is
   correct. Read the diff before you commit.
-- `/banzai:gpt-review` sends the files that Codex reads to OpenAI. No
-  other part of the plugin starts Codex.
+- `/banzai:gpt-review` and `/banzai:review --with-gpt` send the files that
+  Codex reads to OpenAI. No other part of the plugin starts Codex.
 
 [DECISIONS.md](DECISIONS.md) gives the reason for each design choice and
 what was rejected.

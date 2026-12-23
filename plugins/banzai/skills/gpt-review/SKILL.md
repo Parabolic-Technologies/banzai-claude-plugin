@@ -15,7 +15,9 @@ finding before the developer sees it.
 
 It changes no file in the project and writes nothing there. Typing the
 command is the developer's consent to send the project's files to OpenAI:
-never start it for another reason or from another command.
+never start it for another reason. One other command runs Codex, by the
+steps of this file: `/banzai:review` that the developer typed with
+`--with-gpt`.
 
 ## 1. Codex
 

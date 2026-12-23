@@ -67,8 +67,8 @@ code, and a new session continues a work from them.
   and nothing is held back.
 - A project in Git. The hook finds changes made through the shell by asking
   Git.
-- For `/banzai:gpt-review` only: OpenAI's Codex CLI on your `PATH`, logged
-  in with `codex login`.
+- For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
+  Codex CLI on your `PATH`, logged in with `codex login`.
 
 ## What the plugin runs and writes
 
@@ -91,13 +91,15 @@ code, and a new session continues a work from them.
   tools are `Read`, `Grep`, `Glob` and `Bash`, with no file-writing tool,
   and it calls no external or deployed system unless you allow a live
   check.
-- **`/banzai:gpt-review`** runs OpenAI's Codex CLI, which you install and
-  log in to yourself, in its read-only sandbox. Codex sends what it reads
-  to OpenAI under your login: `chatgpt.com` and `auth.openai.com` with a
-  ChatGPT login. The sandbox stops writes, not reads, and applies to the
-  shell commands the model runs: in a project you have trusted in Codex,
-  the commands of MCP servers run outside it. No other part of the plugin
-  starts Codex, and the session writes no file in your project.
+- **`/banzai:gpt-review`** and **`/banzai:review --with-gpt`** run OpenAI's
+  Codex CLI, which you install and log in to yourself, in its read-only
+  sandbox. Codex sends what it reads to OpenAI under your login:
+  `chatgpt.com` and `auth.openai.com` with a ChatGPT login. The sandbox
+  stops writes, not reads, and applies to the shell commands the model
+  runs: in a project you have trusted in Codex, the commands of MCP
+  servers run outside it. No other part of the plugin starts Codex.
+  `/banzai:gpt-review` writes no file in your project; with `--with-gpt`
+  the review records the findings of both readers in `review.md`.
 
 The plugin bundles no MCP server and no executable. Its `evals/` folder
 holds the maintainers' eval cases, and nothing in it runs in your sessions.

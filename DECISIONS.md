@@ -1876,3 +1876,78 @@ case: `/banzai:feature <work>` with one correction, on a plan with no
 `requirements.md` and no `review.md`, corrected the plan, asked for the
 approval and stopped.
 Not checked: `/banzai:gpt-review` with the new sentences in a session.
+
+## 2026-12-23: `/banzai:review --with-gpt` has both readers work at once
+
+Owner decision. `/banzai:review` typed with `--with-gpt` starts the
+plugin's reviewer and Codex in one message, on the same change or plan.
+Neither gets a word of the other. The session waits for both, checks the
+reviewer's findings as a review does and Codex's as `/banzai:gpt-review`
+does, and makes one finding of two that name one defect. `review.md`
+records one review: a confirmed finding of Codex is numbered with the
+others, each finding says who found it, and the verdict counts them all.
+A finding that the reviewer gave keeps the reviewer's severity; one that
+Codex alone gave takes the session's rating, with Codex's beside it where
+the two differ. A defect that was there before the change keeps that mark
+and counts like any other. On a repeated review a finding of Codex that
+names the defect of an earlier finding is that finding, with no number of
+its own, and one the developer rejected stays rejected. When Codex is
+missing or not logged in, the command stops before either reader starts;
+when Codex returns no review, the reviewer's review goes on and says so.
+Reason: the two readers find different defects (the entry of 2026-12-17),
+and typed one after the other they cost two waits and two reports to
+hold together by hand. Codex's minute or two passes inside the
+reviewer's time. A finding that `/banzai:gpt-review` reports lives in the
+chat alone; here it gets a number in `review.md`, so `/banzai:fix` takes
+it by that number and a repeated review checks that it is closed.
+This takes back two rejections of 2026-12-17. An option of
+`/banzai:review` that sends files: the flag names GPT, the command's
+description and hint say what it sends, and without the flag in the
+developer's request the command runs no Codex. A place in `review.md` for
+Codex's findings: they are findings of the review now, and the line that
+says who found each one lets a later reader tell them apart.
+What it costs: a verdict now rests in part on the rating that the session
+gives to another model's finding, and a session that built the work rates
+lower than Codex does (the same entry); the record keeps both ratings and
+the last message says whether the session built the work. `review` takes
+Codex's steps from the text of `gpt-review`, so the two cannot drift, and
+a change to that file changes both commands. The limit of the skill text
+went from 2,000 to 2,050 lines, with the text at 2,047.
+A `review.md` that an earlier version wrote needs nothing done, and an
+earlier version reads the new line of a finding as text.
+Rejected: a review that fixes its findings between the two readers, since
+a review changes no source file (the entry of 2026-11-18), the session
+would choose what to fix in its own work, and the fixes after the second
+reader would have no reader at all; a third agent that judges the
+findings of both, which runs on the session's model as the plugin's
+reviewer does, tends to confirm the findings it is handed, and leaves the
+session to check its answer all the same; leaving a defect from before
+the change out of the verdict, which a review without the flag,
+`/banzai:auto` and an earlier version would each count again; a flag
+whose name does not say where the files go (`--double`, `--parallel`,
+`--more`, `--deeper`).
+Seen that day in a headless session on Opus, Claude Code 2.1.354 and
+codex-cli 0.179.0, on a scratch project whose finished work has a planted
+defect: the session checked Codex before it started anything, started
+both readers in one message, said when the reviewer reported that it held
+its checks until Codex ended, and then checked the findings itself, one
+of them in a scratch copy. Codex took 35 seconds on `gpt-6.3-astra`. Both
+readers gave the same four findings, two `blocker` and two `major`, and
+`review.md` records four, each with "Found by: both". The reviewer's
+brief had no word of Codex, Codex's log shows five commands, all inside
+the project, and the session wrote no file but `review.md`.
+Seen in a second run on that project, with the first review's four
+findings open and one of them rejected in the request: the reviewer's
+brief listed the four with their statuses and the developer's words, and
+Codex's brief had none of it. Codex gave the same four again in 28
+seconds. `review.md` got a new section with one new finding, a `minor`
+that the reviewer alone gave, and under "Earlier findings" three still
+open under their numbers and the fourth rejected in the developer's
+words, with a line that Codex named it again with no new evidence. In
+this run the session read the work's documents before it checked Codex.
+Not checked: a finding that only Codex gives, or that the two rate
+differently; a defect from before the change; a new `minor` of Codex
+after a `pass`; a real work, where both readers run a project's checks
+for minutes in one working copy; the desktop app; the stop when Codex is
+missing; a plan read by both; `model` and `effort` in the request. No
+eval case runs Codex.

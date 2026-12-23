@@ -255,7 +255,7 @@ test('every skill is typed by the developer only, and the skill text stays withi
   // The hook answers this exact command with the approval dialog.
   assert.match(read('feature/SKILL.md'), /```bash\n: banzai-request-approval <work>\n```/);
   const lines = files.reduce((sum, name) => sum + read(name).split('\n').length - 1, 0);
-  assert.ok(lines <= 2000, `${lines} lines of skill text`);
+  assert.ok(lines <= 2050, `${lines} lines of skill text`);
   // `setup` writes the install id into a project, so it must match the manifests.
   const manifest = (rel) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8'));
   const id = `${manifest('../plugins/banzai/.claude-plugin/plugin.json').name}@${manifest('../.claude-plugin/marketplace.json').name}`;

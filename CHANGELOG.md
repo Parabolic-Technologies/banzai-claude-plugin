@@ -5,6 +5,18 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
+## 1.7.5 - 2026-12-23
+
+### Added
+
+- `/banzai:review <work> --with-gpt` has two readers work at the same
+  time: the plugin's reviewer and an OpenAI model that the Codex CLI
+  runs, as in `/banzai:gpt-review`. The session checks the findings of
+  both, and `review.md` records them as one review, each finding with who
+  found it. The flag sends the project's files to OpenAI under your Codex
+  login and needs the Codex CLI, logged in. Without the flag a review
+  starts no Codex.
+
 ## 1.7.4 - 2026-12-22
 
 ### Changed
