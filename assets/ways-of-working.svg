@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1676" width="1200" height="1676" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1728" width="1200" height="1728" role="img" aria-labelledby="t d">
 <title id="t">How to work with Banzai</title>
-<desc id="d">Four routes by task. A small, clear change: /banzai:fix, the change, the checks, you read the diff. A clear request worth a plan: /banzai:feature, the plan, you approve it, then code, tests and a report. A vague request: /banzai:plan with questions, requirements and a plan, an independent audit, then /banzai:feature to approve and build it. Work too large for one plan: /banzai:epic splits it into stages and packages, you correct the split, and each part takes its own route. Planned work moves from request to plan, approval, build and review. A No at the approval leads back to the plan. /banzai:review fixes nothing: you pick what to fix. The repository keeps requirements.md, plan.md, decisions, report.md and review.md. Three habits: argue with the plan, start a new session freely, read the diff yourself.</desc>
+<desc id="d">In a new project, type /banzai:setup once. Four routes by task. A small, clear change: /banzai:fix, the change, the checks, you read the diff. A clear request worth a plan: /banzai:feature, the plan, you approve it, then code, tests and a report. A vague request: /banzai:plan with questions, requirements and a plan, an independent audit, then /banzai:feature to approve and build it. Work too large for one plan: /banzai:epic splits it into stages and packages, you correct the split, and each part takes its own route. Planned work moves from request to plan, approval, build and review. A No at the approval leads back to the plan. /banzai:review fixes nothing: you pick what to fix with /banzai:fix. The repository keeps requirements.md, plan.md, decisions, report.md with your approval, and review.md, under documentation/. Three habits: argue with the plan, commit the work’s files and start a new session freely, read the diff yourself.</desc>
 <style>.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}</style>
 <defs><marker id="g" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2"><path d="M0 0L4 2L0 4Z" fill="#aab4c0"/></marker><marker id="y" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2"><path d="M0 0L4 2L0 4Z" fill="#ffd700"/></marker></defs>
-<rect width="1200" height="1676" fill="#0d1117"/>
+<rect width="1200" height="1728" fill="#0d1117"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <text x="64" y="116" font-size="64" font-weight="700" fill="#f0f6fc">How to work with Banzai</text>
 <text x="64" y="172" font-size="24" fill="#9ba6b2">Agree on the plan first. Have the change checked after. Keep the record in Git.</text>
@@ -13,76 +13,77 @@
 <text x="368" y="235" font-size="17" font-weight="700" text-anchor="middle" fill="#f0f6fc">The model works</text>
 <rect x="481" y="209" width="246" height="42" rx="10" fill="#4b2391" stroke="#c3a1ff" stroke-width="2"/>
 <text x="604" y="235" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">A fresh reviewer checks</text>
+<text x="1135" y="235" font-size="17" text-anchor="end" fill="#9ba6b2">First, once in a project: <tspan class="m" font-size="15" font-weight="700" fill="#ffd700">/banzai:setup</tspan></text>
 <text x="64" y="340" font-size="36" font-weight="700" fill="#f0f6fc">Pick a route by the task</text>
 <text x="64" y="416" font-size="21" font-weight="700" fill="#f0f6fc">Small and clear</text>
 <text x="64" y="442" font-size="17" fill="#9ba6b2">A bug fix, a refactor, a cleanup</text>
-<path d="M500 422H542" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M712 422H754" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M924 422H966" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<rect x="337" y="377" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="418" y="405" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:fix</text>
-<text x="418" y="427" font-size="17" text-anchor="middle" fill="#0d1117">say what</text>
-<text x="418" y="449" font-size="17" text-anchor="middle" fill="#0d1117">to change</text>
-<rect x="549" y="377" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="630" y="405" font-size="17" text-anchor="middle" fill="#f0f6fc">Makes the</text>
-<text x="630" y="427" font-size="17" text-anchor="middle" fill="#f0f6fc">smallest correct</text>
-<text x="630" y="449" font-size="17" text-anchor="middle" fill="#f0f6fc">change</text>
-<rect x="761" y="377" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="842" y="416" font-size="17" text-anchor="middle" fill="#f0f6fc">Runs the</text>
-<text x="842" y="438" font-size="17" text-anchor="middle" fill="#f0f6fc">project’s checks</text>
-<rect x="973" y="377" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="1054" y="427" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Read the diff</text>
+<path d="M512 422H538" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M720 422H746" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M928 422H954" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<rect x="337" y="377" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="424" y="405" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:fix</text>
+<text x="424" y="427" font-size="17" text-anchor="middle" fill="#0d1117">say what</text>
+<text x="424" y="449" font-size="17" text-anchor="middle" fill="#0d1117">to change</text>
+<rect x="545" y="377" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="632" y="405" font-size="17" text-anchor="middle" fill="#f0f6fc">Makes the</text>
+<text x="632" y="427" font-size="17" text-anchor="middle" fill="#f0f6fc">smallest correct</text>
+<text x="632" y="449" font-size="17" text-anchor="middle" fill="#f0f6fc">change</text>
+<rect x="753" y="377" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="840" y="416" font-size="17" text-anchor="middle" fill="#f0f6fc">Runs the</text>
+<text x="840" y="438" font-size="17" text-anchor="middle" fill="#f0f6fc">project’s checks</text>
+<rect x="961" y="377" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="1048" y="427" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Read the diff</text>
 <text x="64" y="536" font-size="21" font-weight="700" fill="#f0f6fc">Clear, but worth a plan</text>
 <text x="64" y="562" font-size="17" fill="#9ba6b2">You can describe the result</text>
-<path d="M500 542H542" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M712 542H754" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M924 542H966" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<rect x="337" y="497" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="418" y="536" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:feature</text>
-<text x="418" y="558" font-size="17" text-anchor="middle" fill="#0d1117">say what to build</text>
-<rect x="549" y="497" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="630" y="547" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes the plan</text>
-<rect x="761" y="497" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="842" y="547" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Approve the plan</text>
-<rect x="973" y="497" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="1054" y="536" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes code, tests</text>
-<text x="1054" y="558" font-size="17" text-anchor="middle" fill="#f0f6fc">and a report</text>
+<path d="M512 542H538" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M720 542H746" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M928 542H954" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<rect x="337" y="497" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="424" y="536" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:feature</text>
+<text x="424" y="558" font-size="17" text-anchor="middle" fill="#0d1117">say what to build</text>
+<rect x="545" y="497" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="632" y="547" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes the plan</text>
+<rect x="753" y="497" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="840" y="547" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Approve the plan</text>
+<rect x="961" y="497" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="1048" y="536" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes code, tests</text>
+<text x="1048" y="558" font-size="17" text-anchor="middle" fill="#f0f6fc">and a report</text>
 <text x="64" y="656" font-size="21" font-weight="700" fill="#f0f6fc">Still vague</text>
 <text x="64" y="682" font-size="17" fill="#9ba6b2">You cannot say it exactly yet</text>
-<path d="M500 662H542" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M712 662H754" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M924 662H966" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<rect x="337" y="617" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="418" y="656" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:plan</text>
-<text x="418" y="678" font-size="17" text-anchor="middle" fill="#0d1117">answer questions</text>
-<rect x="549" y="617" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="630" y="645" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes</text>
-<text x="630" y="667" font-size="17" text-anchor="middle" fill="#f0f6fc">requirements</text>
-<text x="630" y="689" font-size="17" text-anchor="middle" fill="#f0f6fc">and a plan</text>
-<rect x="761" y="617" width="162" height="90" rx="10" fill="#4b2391" stroke="#c3a1ff" stroke-width="2"/>
-<text x="842" y="656" font-size="17" text-anchor="middle" fill="#ffffff">Audits the plan</text>
-<text x="842" y="678" font-size="17" text-anchor="middle" fill="#ffffff">before any code</text>
-<rect x="973" y="617" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="1054" y="656" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:feature</text>
-<text x="1054" y="678" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">approve the plan</text>
+<path d="M512 662H538" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M720 662H746" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M928 662H954" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<rect x="337" y="617" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="424" y="656" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:plan</text>
+<text x="424" y="678" font-size="17" text-anchor="middle" fill="#0d1117">answer questions</text>
+<rect x="545" y="617" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="632" y="645" font-size="17" text-anchor="middle" fill="#f0f6fc">Writes</text>
+<text x="632" y="667" font-size="17" text-anchor="middle" fill="#f0f6fc">requirements</text>
+<text x="632" y="689" font-size="17" text-anchor="middle" fill="#f0f6fc">and a plan</text>
+<rect x="753" y="617" width="174" height="90" rx="10" fill="#4b2391" stroke="#c3a1ff" stroke-width="2"/>
+<text x="840" y="656" font-size="17" text-anchor="middle" fill="#ffffff">Audits the plan</text>
+<text x="840" y="678" font-size="17" text-anchor="middle" fill="#ffffff">before any code</text>
+<rect x="961" y="617" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="1048" y="656" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:feature</text>
+<text x="1048" y="678" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">approve the plan</text>
 <text x="64" y="776" font-size="21" font-weight="700" fill="#f0f6fc">Too large for one plan</text>
 <text x="64" y="802" font-size="17" fill="#9ba6b2">It splits into separate parts</text>
-<path d="M500 782H542" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M712 782H754" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<path d="M924 782H966" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
-<rect x="337" y="737" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="418" y="776" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:epic</text>
-<text x="418" y="798" font-size="17" text-anchor="middle" fill="#0d1117">give the goal</text>
-<rect x="549" y="737" width="162" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
-<text x="630" y="765" font-size="17" text-anchor="middle" fill="#f0f6fc">Splits it into</text>
-<text x="630" y="787" font-size="17" text-anchor="middle" fill="#f0f6fc">stages and</text>
-<text x="630" y="809" font-size="17" text-anchor="middle" fill="#f0f6fc">packages</text>
-<rect x="761" y="737" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="842" y="787" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Correct the split</text>
-<rect x="973" y="737" width="162" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
-<text x="1054" y="765" font-size="17" text-anchor="middle" fill="#0d1117">Take each part</text>
-<text x="1054" y="787" font-size="17" text-anchor="middle" fill="#0d1117">down its</text>
-<text x="1054" y="809" font-size="17" text-anchor="middle" fill="#0d1117">own route</text>
+<path d="M512 782H538" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M720 782H746" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<path d="M928 782H954" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
+<rect x="337" y="737" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="424" y="776" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#0d1117">/banzai:epic</text>
+<text x="424" y="798" font-size="17" text-anchor="middle" fill="#0d1117">give the goal</text>
+<rect x="545" y="737" width="174" height="90" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
+<text x="632" y="765" font-size="17" text-anchor="middle" fill="#f0f6fc">Splits it into</text>
+<text x="632" y="787" font-size="17" text-anchor="middle" fill="#f0f6fc">stages and</text>
+<text x="632" y="809" font-size="17" text-anchor="middle" fill="#f0f6fc">packages</text>
+<rect x="753" y="737" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="840" y="787" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">Correct the split</text>
+<rect x="961" y="737" width="174" height="90" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
+<text x="1048" y="765" font-size="17" text-anchor="middle" fill="#0d1117">Take each part</text>
+<text x="1048" y="787" font-size="17" text-anchor="middle" fill="#0d1117">down its</text>
+<text x="1048" y="809" font-size="17" text-anchor="middle" fill="#0d1117">own route</text>
 <text x="64" y="930" font-size="36" font-weight="700" fill="#f0f6fc">How planned work moves</text>
 <text x="64" y="966" font-size="20" fill="#9ba6b2">The code waits for your approval of the plan. After the build, you call in a reviewer with fresh context.</text>
 <path d="M240 1062H282" fill="none" stroke="#aab4c0" stroke-width="2" marker-end="url(#g)"/>
@@ -101,7 +102,7 @@
 <text x="376" y="1093" font-size="17" text-anchor="middle" fill="#f0f6fc">for you is named</text>
 <rect x="513" y="989" width="174" height="134" rx="10" fill="#ffd700" stroke="#ffd700" stroke-width="2"/>
 <text x="600" y="1041" font-size="22" font-weight="700" text-anchor="middle" fill="#0d1117">Approve</text>
-<text x="600" y="1065" font-size="17" text-anchor="middle" fill="#0d1117">One click on the</text>
+<text x="600" y="1065" font-size="17" text-anchor="middle" fill="#0d1117">Your yes to the</text>
 <text x="600" y="1087" font-size="17" text-anchor="middle" fill="#0d1117">plan you have read</text>
 <rect x="737" y="1001" width="174" height="122" rx="10" fill="#1c2430" stroke="#6b7788" stroke-width="2"/>
 <text x="824" y="1047" font-size="22" font-weight="700" text-anchor="middle" fill="#f0f6fc">Build</text>
@@ -112,10 +113,11 @@
 <text x="1048" y="1071" font-size="15" font-weight="700" text-anchor="middle" class="m" fill="#ffffff">/banzai:review</text>
 <text x="1048" y="1093" font-size="17" text-anchor="middle" fill="#ffffff">Fixes nothing</text>
 <text x="488" y="1196" font-size="17" font-weight="600" text-anchor="middle" fill="#ffd700">No? Change the plan</text>
-<text x="936" y="1196" font-size="17" font-weight="600" text-anchor="middle" fill="#ffd700">You pick what to fix</text>
-<rect x="40" y="1224" width="1120" height="120" rx="14" fill="#161b22"/>
+<text x="936" y="1196" font-size="17" font-weight="600" text-anchor="middle" fill="#ffd700">You pick what to fix with <tspan class="m" font-size="15" font-weight="700">/banzai:fix</tspan></text>
+<rect x="40" y="1224" width="1120" height="146" rx="14" fill="#161b22"/>
 <text x="64" y="1266" font-size="20" font-weight="700" fill="#f0f6fc">What stays in</text>
 <text x="64" y="1292" font-size="20" font-weight="700" fill="#f0f6fc">your repository</text>
+<text x="64" y="1318" font-size="17" fill="#9ba6b2">under <tspan class="m" font-size="15">documentation/</tspan></text>
 <text x="288" y="1264" font-size="16" font-weight="600" class="m" fill="#afd7ff">requirements.md</text>
 <text x="288" y="1289" font-size="16" font-weight="600" class="m" fill="#afd7ff">plan.md</text>
 <text x="288" y="1314" font-size="17" fill="#d5dce4">What and how</text>
@@ -123,22 +125,24 @@
 <text x="512" y="1289" font-size="17" fill="#d5dce4">Choices that are</text>
 <text x="512" y="1314" font-size="17" fill="#d5dce4">costly to reverse</text>
 <text x="736" y="1264" font-size="16" font-weight="600" class="m" fill="#afd7ff">report.md</text>
-<text x="736" y="1289" font-size="17" fill="#d5dce4">What was built and</text>
-<text x="736" y="1314" font-size="17" fill="#d5dce4">how it was checked</text>
+<text x="736" y="1289" font-size="17" fill="#d5dce4">Your approval,</text>
+<text x="736" y="1314" font-size="17" fill="#d5dce4">what was built and</text>
+<text x="736" y="1339" font-size="17" fill="#d5dce4">how it was checked</text>
 <text x="960" y="1264" font-size="16" font-weight="600" class="m" fill="#afd7ff">review.md</text>
 <text x="960" y="1289" font-size="17" fill="#d5dce4">What the</text>
 <text x="960" y="1314" font-size="17" fill="#d5dce4">reviewer found</text>
-<text x="64" y="1430" font-size="36" font-weight="700" fill="#f0f6fc">Three habits that make it work</text>
-<text x="64" y="1480" font-size="23" font-weight="700" fill="#ffd700">Argue with the plan</text>
-<text x="64" y="1514" font-size="18" fill="#d5dce4">It is a file. Edit it or say what</text>
-<text x="64" y="1540" font-size="18" fill="#d5dce4">to change, then approve your version.</text>
-<text x="432" y="1480" font-size="23" font-weight="700" fill="#ffd700">Start a new session freely</text>
-<text x="432" y="1514" font-size="18" fill="#d5dce4">The work continues from its files,</text>
-<text x="432" y="1540" font-size="18" fill="#d5dce4">and your approval holds while</text>
-<text x="432" y="1566" font-size="18" fill="#d5dce4">those files stay the same.</text>
-<text x="800" y="1480" font-size="23" font-weight="700" fill="#ffd700">Read the diff yourself</text>
-<text x="800" y="1514" font-size="18" fill="#d5dce4">A plan and a review are no guarantee.</text>
-<text x="800" y="1540" font-size="18" fill="#d5dce4">You decide what gets committed.</text>
-<text x="64" y="1624" font-size="17" fill="#9ba6b2">Every command, option and limit is in the README: github.com/Parabolic-Technologies/banzai-claude-plugin</text>
+<text x="64" y="1456" font-size="36" font-weight="700" fill="#f0f6fc">Three habits that make it work</text>
+<text x="64" y="1506" font-size="23" font-weight="700" fill="#ffd700">Argue with the plan</text>
+<text x="64" y="1540" font-size="18" fill="#d5dce4">It is a file. Edit it or say what</text>
+<text x="64" y="1566" font-size="18" fill="#d5dce4">to change, then approve your version.</text>
+<text x="432" y="1506" font-size="23" font-weight="700" fill="#ffd700">Start a new session freely</text>
+<text x="432" y="1540" font-size="18" fill="#d5dce4">Commit the work’s files. The work</text>
+<text x="432" y="1566" font-size="18" fill="#d5dce4">continues from them, and your</text>
+<text x="432" y="1592" font-size="18" fill="#d5dce4">approval holds while they stay</text>
+<text x="432" y="1618" font-size="18" fill="#d5dce4">the same.</text>
+<text x="800" y="1506" font-size="23" font-weight="700" fill="#ffd700">Read the diff yourself</text>
+<text x="800" y="1540" font-size="18" fill="#d5dce4">A plan and a review are no guarantee.</text>
+<text x="800" y="1566" font-size="18" fill="#d5dce4">You decide what gets committed.</text>
+<text x="64" y="1676" font-size="17" fill="#9ba6b2">Every command, option and limit is in the README: github.com/Parabolic-Technologies/banzai-claude-plugin</text>
 </g>
 </svg>
