@@ -1,7 +1,7 @@
 {
   "name": "banzai",
-  "version": "1.8.0",
-  "description": "Spec-driven development for Claude Code with a human in the loop: slash commands that keep requirements, plans, reports and an independent code review as Markdown in your project. Approve the plan with one click before the code. A guardrail hook holds Claude's file edits to source code until the plan is approved.",
+  "version": "2.0.0",
+  "description": "Spec-driven development for Claude Code with a human in the loop: slash commands that keep requirements, plans, reports and an independent code review as Markdown in your project. Approve the plan with one click before the code.",
   "author": {
     "name": "Alexander Torosh",
     "email": "alexander@parabolic.io"
@@ -22,10 +22,8 @@
     "workflow",
     "planning",
     "code-review",
-    "guardrails",
     "ai-coding",
     "agentic-coding",
-    "hooks",
     "skills"
   ]
 }

@@ -17,18 +17,15 @@ builds the work later with `/banzai:feature <work>`, in this session or in
 another one.
 
 This command changes no source or test file and writes only under
-`documentation/`. Write and correct the work's documents with a file tool,
-never through the shell: the hook holds this session to the plan only when
-a file tool wrote it. Never run the approval command here, not even when a
-hook message names it: the developer approves the plan later, in the dialog
-that `/banzai:feature <work>` raises.
+`documentation/`. Do not ask for the approval of the plan here: the developer
+approves it later, when `/banzai:feature <work>` asks.
 
 The work's documents live in `documentation/work/<work>/`:
 `requirements.md`, `plan.md` and `review.md`. Steps 4, 5 and 6 have guides
 in `${CLAUDE_PLUGIN_ROOT}/skills/feature/steps/`. Read a guide when you
 reach its step. The guides are written for `/banzai:feature`: where one
-tells you to ask the developer, to wait for an answer or to run the
-approval command, do what this file says in its place.
+tells you to ask the developer, to wait for an answer or to ask for the
+approval, do what this file says in its place.
 
 ## 1. Start or continue
 
@@ -37,7 +34,8 @@ developer to type `/banzai:setup` first.
 
 If the request's first word names a directory in `documentation/work/`, by
 its name or its path, continue that work: read its documents, `review.md`
-included. A work that has a `report.md` is being built: stop and name
+included. A work whose `report.md` holds more than the section
+"Approval" is being built: stop and name
 `/banzai:feature <work> <what to change>`. The rest of the request says
 what to change; when it names nothing, take up the findings that
 `review.md` leaves open, and with none open say that nothing is to change
@@ -47,10 +45,9 @@ request, and change the documents as the guides of their steps say.
 
 Otherwise start new work. Name it `<YYMMDD>-<subject>`: today's date and two
 to five lowercase words joined by hyphens, such as `261118-export-as-csv`.
-Use ASCII letters and digits only, whatever language the request is in: the
-hook does not recognise a work under another name. Read the code, the tests
-and the project's `CLAUDE.md` or `AGENTS.md` that the request touches before
-you ask anything.
+Use ASCII letters and digits only, whatever language the request is in. Read
+the code, the tests and the project's `CLAUDE.md` or `AGENTS.md` that the
+request touches before you ask anything.
 
 ## 2. One plan or an epic
 
@@ -137,10 +134,10 @@ Proposed, stop and say that it waits for the developer.
 
 ## 6. Plan
 
-Write `plan.md` with a file tool. Guide: `plan.md`. Write its "For approval"
-section as the guide says: the approval dialog of `/banzai:feature <work>`
-shows it. Steps 4 to 6 write the two documents and the decision records,
-and nothing else.
+Write `plan.md`. Guide: `plan.md`. Write its "For approval" section as the
+guide says: `/banzai:feature <work>` shows it when it asks for the approval.
+Steps 4 to 6 write the two documents and the decision records, and nothing
+else.
 
 ## 7. Plan audit
 

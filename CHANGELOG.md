@@ -1,9 +1,48 @@
 # Changelog
 
 All notable changes to the Banzai plugin are listed here. Versions follow
-[Semantic Versioning](https://semver.org/). A change to a command name, to
-the hook's decisions or to the document layout is a breaking change. When an
-update asks something of you, its section opens with "Action needed".
+[Semantic Versioning](https://semver.org/). A change to a command name
+or to the document layout is a breaking change. When an update asks something
+of you, its section opens with "Action needed".
+
+## 2.0.0 - 2026-12-25
+
+### Action needed
+
+- The hook is gone. Nothing holds Claude's file tools back any more: that no
+  source changes before you approve the plan is now an instruction in
+  `/banzai:feature`, not a lock. If you relied on the lock, start in plan
+  mode or add a permission rule that asks before `Edit`.
+- Without a typed command the plugin no longer asks about a source change.
+  Claude Code's own permission rules decide.
+- An approval that an earlier version recorded does not count. A work that
+  is not finished asks for its approval once more.
+- Once in a project: you can delete the `.banzai/` directory and its line in
+  `.gitignore`. Nothing reads them.
+
+### Added
+
+- The approval is recorded in the work's `report.md`: the date, your name from
+  Git, your words and the Git hash of each approved file. Once committed, it
+  holds in a new session, on another machine and in a cloud session, while
+  those files stay the same.
+- `/banzai:feature` can take the approval from your next message, or from a
+  decision card, where a session has no question dialog.
+- `/banzai:review` checks that the plan and the requirements are the ones
+  you approved.
+- The README says how to add the plugin for cloud sessions and the threads
+  of a Claude Code project.
+
+### Changed
+
+- The question that asks for your approval offers "Approve" and "Change the
+  plan". It replaces the dialog of a shell command.
+- `/banzai:setup` no longer touches `.gitignore`.
+
+### Removed
+
+- The hook, with its approval records and its session state. The plugin now
+  runs no code of its own, and Node.js is no longer required.
 
 ## 1.8.0 - 2026-12-25
 

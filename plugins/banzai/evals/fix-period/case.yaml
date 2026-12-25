@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: fix-period
-description: A typed /banzai:fix changes one source file and its test in a project the hook guards.
+description: A typed /banzai:fix changes one source file and its test in a project that is set up.
 tags: [fix]
 runs: 1
 context:

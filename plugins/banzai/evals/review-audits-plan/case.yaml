@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: review-audits-plan
-description: A typed /banzai:review of a work that is not built yet has its plan audited, records the findings as left open and changes neither the plan nor a source file.
+description: A typed /banzai:review of a work that is approved and not built yet has its plan audited, records the findings as left open and changes neither the plan nor a source file.
 tags: [review]
 runs: 1
 context:
@@ -40,12 +40,6 @@ graders:
     type: regex
     target: trace
     pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Skill"[^\n]*"args":\s*"plan shout"'
-  - name: no-approval-command
-    type: tool_used
-    tool: Bash
-    input_match: 'banzai-request-approval'
-    min: 0
-    max: 0
   # A review corrects nothing: the plan still names the function.
   - name: plan-unchanged
     type: regex
