@@ -2110,6 +2110,13 @@ A user who wants a lock has the host's plan mode and its permission rules, and
 the pull request stays the second gate.
 Two eval cases replace the two of the hook: a recorded approval of unchanged
 files is built, and one of a plan that changed since is asked for again.
+Seen the same evening on Claude Code 2.1.354 with Opus 5.6: all twenty-three
+cases passed every grader in one run each, 18 minutes and 7.70 USD, and only
+the two cases that are meant to build changed source. Git does not work in
+the sandbox of an eval run, so the model computed the hashes with `shasum`;
+`git hash-object` itself was not reached. After that run a `report.md` with
+the approval alone got its meaning, the approval its name, and a session its
+line about the approval it relies on.
 Rejected: a separate mode of the hook for projects, which would keep the
 distrust and add a second behaviour to test; the hook as an option, for the
 same reason; approval records of their own under `.banzai/`, which Git does
