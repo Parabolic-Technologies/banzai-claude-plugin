@@ -1,11 +1,10 @@
 #!/bin/bash
 # The project every eval case starts in. The host runs this script in the
 # run's empty workspace: a small command line tool with one test, and
-# documentation/work/, which makes it a project the hook guards.
+# documentation/work/, which the commands ask for.
 set -e
 mkdir -p src test documentation/work
 : > documentation/work/.gitkeep
-echo '.banzai/' > .gitignore
 cat > CLAUDE.md <<'EOF'
 # greet
 

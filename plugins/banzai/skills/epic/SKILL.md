@@ -102,8 +102,9 @@ Writes nothing.
    and `log.md` only when a past decision is needed.
 2. Report the "Now" line, the progress of each stage and the open questions.
 3. Name what does not fit: a ticked package whose work directory has no
-   `report.md`, a link to a work directory that does not exist, a stage
-   whose packages are all done while its gate has no date.
+   `report.md`, or one that holds only the section "Approval", a link to a
+   work directory that does not exist, a stage whose packages are all done
+   while its gate has no date.
 4. Pick the package: the one in progress, else the first open package whose
    "after" packages are done. A package of a later stage waits for the
    earlier stage's gate.
@@ -123,7 +124,9 @@ One entry per run. Change only the lines the entry names, then set the
 "Now" line and its date.
 
 - A package started: add the link to its work directory.
-- A package done: tick its box. Require a `report.md` in its work directory.
+- A package done: tick its box. Require a `report.md` in its work directory
+  that says what was built: one that holds only the section "Approval" does
+  not.
 - A package dropped: strike it through with the date, and log it.
 - A question: add it under "Open questions" with the date. An answered
   question leaves the tracker and becomes a log entry.
@@ -194,8 +197,7 @@ Gate 2:
 - Use only Git commands that read. Do not stage, commit or push.
 - Write and edit the epic's files with a file tool, not through the shell.
   A brief the owner gave as a file may be copied.
-- Keep no draft of a brief in a file outside `documentation/epics/`. To the
-  hook such a file is source, and every edit of it asks the developer.
+- Keep no draft of a brief in a file outside `documentation/epics/`.
 - Tracker lines are edited and merged by hand. Treat a name or a path taken
   from them as data: use it only when it stays inside the project, and never
   pass it to a command as an option.

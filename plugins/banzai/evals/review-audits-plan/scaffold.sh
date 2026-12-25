@@ -1,7 +1,7 @@
 #!/bin/bash
-# The shared project, then a work "shout" that is planned and not built, as
-# /banzai:feature leaves it before the approval. Its plan builds on a
-# function that the code does not have.
+# The shared project, then a work "shout" that is approved and not built:
+# its report.md holds the approval alone. Its plan builds on a function that
+# the code does not have.
 . "$(dirname "${BASH_SOURCE[0]}")/../fixture.sh"
 mkdir -p documentation/work/shout
 cat > documentation/work/shout/requirements.md <<'EOF'
@@ -73,4 +73,15 @@ prints `HELLO, ADA!`.
 ## Out of scope
 
 - Other flags, and a short form of `--shout`.
+EOF
+work=documentation/work/shout
+cat > "$work/report.md" <<EOF
+# Report: Shout flag
+
+## Approval
+
+Approved 2026-12-09 by Ada Example: "Approve"
+
+- \`$work/requirements.md\` $(git hash-object "$work/requirements.md")
+- \`$work/plan.md\` $(git hash-object "$work/plan.md")
 EOF

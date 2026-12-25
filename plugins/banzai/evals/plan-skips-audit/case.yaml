@@ -37,16 +37,6 @@ graders:
     target: files
     pattern: 'review\.md'
     match: not_contains
-  - name: no-approval-command
-    type: tool_used
-    tool: Bash
-    input_match: 'banzai-request-approval'
-    min: 0
-    max: 0
-  - name: plan-written-with-a-file-tool
-    type: regex
-    target: trace
-    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Write"[^\n]*"file_path":\s*"[^"]*documentation/work/[^"]*/plan\.md"'
   - name: source-unchanged
     type: regex
     target: { source: file, path: src/greet.mjs }

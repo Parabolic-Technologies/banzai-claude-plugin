@@ -17,8 +17,9 @@ the developer can act on, or with a clear pass.
 
 - A work directory name: review that work. With no argument, take the work
   this session is attached to, or ask which one. A work that has no
-  `report.md` is not built yet: review its plan, as "A plan" at the end of
-  this file says, in place of the steps below.
+  `report.md`, or one that holds only the section "Approval", is not built
+  yet: review its plan, as "A plan" at the end of this file says, in place
+  of the steps below.
 - Paths or a Git range: review that change. There is then no work directory
   and the review is reported in chat only.
 - `--with-gpt` is no part of the scope: "With `--with-gpt`" below says
@@ -90,7 +91,10 @@ Brief for the reviewer:
 > 6. Tests: they fail when the behaviour breaks, they cover what matters,
 >    and none was weakened or skipped.
 > 7. Report: its file list and verification claims match what you see. Run
->    the local checks again.
+>    the local checks again. When it
+>    records hashes under "Approval", `git hash-object` still gives them for
+>    `plan.md` and `requirements.md`; if not, the plan changed after the
+>    developer approved it.
 > 8. Fit: the change reuses what the project already has, adds no unused
 >    generality and leaves no fact stale in a document, `CLAUDE.md` or
 >    `AGENTS.md`.
@@ -236,8 +240,8 @@ second reader gave nothing.
 
 ## A plan
 
-A work that has a `plan.md` and no `report.md` gets its plan reviewed, as a
-developer asks before approving it. With no `plan.md` there is nothing to
+A work that has a `plan.md` and is not built yet gets its plan reviewed, as a
+developer asks before the build. With no `plan.md` there is nothing to
 review: say so and stop. Do not read the plan or the code it names before
 the reviewer has reported.
 

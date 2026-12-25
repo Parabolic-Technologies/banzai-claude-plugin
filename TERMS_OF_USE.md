@@ -18,7 +18,7 @@ Apache License, and requires no separate acceptance to exercise its rights.
 If this document conflicts with the license, the license controls.
 
 Unless a file identifies another license, Apache-2.0 covers Banzai's source
-code, plugin, skills, hooks, tests, documentation, and templates. Third-party
+code, plugin, skills, tests, documentation, and templates. Third-party
 materials retain their own licenses; see
 [third-party information](THIRD_PARTY_NOTICES.md).
 
@@ -44,10 +44,8 @@ third-party rights and model-provider terms.
 
 Banzai is a plugin for Claude Code, a separately installed AI coding client.
 Its skills are instructions that
-Claude Code follows, and its hook is a script that Claude Code runs on your
-machine with your own Node.js. The hook reads project files, runs Git to
-compare them, and writes approval records in your project and state in the
-plugin's data directory. It makes no network request of its own.
+Claude Code follows. The plugin runs no code of its own and makes no network
+request of its own.
 
 Claude Code itself can read project material, modify files, execute commands,
 and send context to its provider according to its configuration and

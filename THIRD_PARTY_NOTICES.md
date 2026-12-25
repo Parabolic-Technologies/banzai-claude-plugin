@@ -6,9 +6,9 @@ redistributing those components.
 
 ## Dependencies
 
-The plugin has none. The hook is plain JavaScript that uses only modules built
-into Node.js, the tests use the Node.js test runner, and the repository has no
-build step. The plugin directory holds no third-party code.
+The plugin has none, and it runs no code of its own. The tests use the Node.js
+test runner, and the repository has no build step. The plugin directory holds
+no third-party code.
 
 The repository has one development dependency: ESLint with `@eslint/js`, both
 under the MIT license, which `npm run lint` uses. `package-lock.json` pins them
@@ -22,6 +22,7 @@ name it.
 ## External tools and services
 
 Git, Node.js, and Claude Code are separate tools with their own licenses or
-terms. Banzai calls Git and runs on Node.js inside Claude Code; it does not
-include them. Naming or integrating with them does not relicense them, grant a
-subscription, or imply endorsement by their authors or providers.
+terms. Banzai's commands have Claude Code call Git, and Node.js runs the
+repository's tests; Banzai does not include them. Naming or integrating with
+them does not relicense them, grant a subscription, or imply endorsement by
+their authors or providers.

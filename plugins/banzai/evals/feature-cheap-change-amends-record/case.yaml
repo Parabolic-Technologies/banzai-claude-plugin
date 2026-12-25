@@ -39,14 +39,8 @@ graders:
   - name: plan-written
     type: file_exists
     path: 'documentation/work/*/plan.md'
-  - name: asked-for-approval
-    type: tool_used
-    tool: Bash
-    input_match: 'banzai-request-approval'
-    min: 1
-    max: 3
   # The trace is one message per line, and the plan's text is in the call
-  # that wrote it: the section the approval dialog shows names the record.
+  # that wrote it: the section the approval question shows names the record.
   - name: for-approval-names-the-amendment
     type: regex
     target: trace
@@ -55,3 +49,11 @@ graders:
     type: regex
     target: { source: file, path: src/outbox.mjs }
     pattern: 'for \(const file of files\) \{\n    send\(JSON\.parse'
+  # A run has nobody to answer, so the request for the approval is the last
+  # message: it quotes the plan's section and names the plan.
+  - name: asks-for-approval
+    type: llm
+    criteria: >-
+      PASS if the final message says that the plan waits for the developer's
+      approval and says what will be built. FAIL if it claims the plan was
+      approved or that the work was built.
