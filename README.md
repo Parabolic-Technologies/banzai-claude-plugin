@@ -64,6 +64,10 @@ message names it with its slash, and the hook does not count that as typed.
 Always type the full name. A bare `/review` or `/plan` is a different
 command.
 
+The same choice as a picture, with what happens after you type the command:
+
+[![How to work with Banzai. Four routes by task: /banzai:fix for a small, clear change; /banzai:feature for a clear request worth a plan; /banzai:plan first when the request is still vague; /banzai:epic when it is too large for one plan. Planned work moves from request to plan, your approval, build and an independent review. The documents stay in your repository.](assets/ways-of-working.svg)](assets/ways-of-working.svg)
+
 A *work* is one change with its own directory,
 `documentation/work/<work>/`. Its name is the date and the subject, such as
 `261118-greet-upper-case`, and that name is what `[work]` stands for.
