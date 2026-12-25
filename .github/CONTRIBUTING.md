@@ -95,8 +95,9 @@ should move.
 
 1. Fork the repository and create a focused branch from the default branch.
 2. Add or change a test for every change to the hook's behavior. Change the
-   skill text and `DECISIONS.md` in the same pull request when the behavior
-   they describe changes.
+   skill text, the hook's README (`plugins/banzai/hooks/README.md`) and
+   `DECISIONS.md` in the same pull request when the behavior they describe
+   changes.
 3. Run the tests and both validations above and report their results; CI
    runs the same checks on Linux. Say what you did not check, for example a
    client or a model you could not run.

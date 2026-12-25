@@ -109,6 +109,8 @@ guarantee that a change is correct. Read the diff before you commit.
 The full documentation, the install steps and the reason for each design
 choice are in the
 [repository](https://github.com/Parabolic-Technologies/banzai-claude-plugin#readme).
+Where the hook acts, what it holds back and how an approval is recorded is
+in [the hook's README](hooks/README.md).
 
 Owned by Parabolic Technologies, Inc. ("Parabolic"). Licensed under the
 [Apache License, Version 2.0](LICENSE); see [NOTICE](NOTICE).

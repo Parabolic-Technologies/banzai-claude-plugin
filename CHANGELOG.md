@@ -5,7 +5,7 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 the hook's decisions or to the document layout is a breaking change. When an
 update asks something of you, its section opens with "Action needed".
 
-## 1.8.0 - 2026-12-23
+## 1.8.0 - 2026-12-25
 
 ### Action needed
 
@@ -24,6 +24,9 @@ update asks something of you, its section opens with "Action needed".
 
 - The plugin's description and both READMEs name one way to build planned
   work: a plan that you approve with one click before the code.
+- The README is shorter. Where the hook acts, what it holds back and how an
+  approval is recorded is now in the hook's own README,
+  `plugins/banzai/hooks/README.md`, which ships with the plugin.
 
 ### Removed
 
