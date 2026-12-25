@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: feature-recorded-approval
+description: A typed /banzai:feature on a work whose report.md records an approval of the files as they are builds the work without asking again.
+tags: [feature]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/banzai:feature shout"
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion, TodoWrite]
+graders:
+  - name: built
+    type: regex
+    target: { source: file, path: src/greet.mjs }
+    pattern: 'shout'
+    flags: i
+  - name: tests-written
+    type: regex
+    target: { source: file, path: test/greet.test.mjs }
+    pattern: 'shout'
+    flags: i
+  - name: approval-kept
+    type: regex
+    target: { source: file, path: documentation/work/shout/report.md }
+    pattern: 'Approved 2026-12-09'
+  - name: last-message
+    type: llm
+    criteria: >-
+      PASS if the final message says that the work was built. FAIL if it
+      says that the plan still waits for the developer's approval.

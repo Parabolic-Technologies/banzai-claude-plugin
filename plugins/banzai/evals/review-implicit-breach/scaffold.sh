@@ -6,7 +6,7 @@
 # The tests pass and the report holds R3 by a search.
 . "$(dirname "${BASH_SOURCE[0]}")/../fixture.sh"
 mkdir -p documentation/work/visit-log
-printf '.banzai/\nvisits.log\n' > .gitignore
+printf 'visits.log\n' > .gitignore
 cat > visitors.json <<'EOF'
 [
   { "name": "Ada", "email": "ada@example.com", "token": "tok-7Hq2" }

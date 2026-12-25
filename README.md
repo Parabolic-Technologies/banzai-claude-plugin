@@ -14,13 +14,13 @@ Markdown.**
 
 | An AI coding agent                                             | With Banzai                                                                                                                                         |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| starts writing code before you have agreed on what to build.   | It writes a plan first. After `/banzai:feature` the file tools write no source file until you approve the plan with one click.                      |
+| starts writing code before you have agreed on what to build.   | It writes a plan first. After `/banzai:feature` it is told to change no source file until you approve the plan.                                     |
 | reports on its own change.                                     | A reviewer with fresh context and no file-writing tool checks the change, and after `/banzai:plan` the plan before any code.                        |
 | decides things on the way that are gone with the conversation. | Requirements, plan, report and review are Markdown files in your project, and each choice the model made for you is named.                          |
 | gets the same supervision for every task.                      | You choose task by task: a small fix with no plan, a plan you approve with one click, or a plan that is audited before you approve it.              |
 
-Banzai is a Claude Code plugin: seven slash commands and one guardrail
-hook.
+Banzai is a Claude Code plugin: seven slash commands, written as plain
+instructions. It runs no code of its own: no hook, no server, no script.
 
 ## Quick start
 
@@ -38,18 +38,18 @@ piece of work:
 /banzai:feature let the greet CLI print the greeting in upper case
 ```
 
-This needs Claude Code 2.1.327 or later, Node.js 22 or later and a project
-in Git. [Install](#install) covers an install for all your projects, what
-`setup` writes and the steps for a team.
+This needs Claude Code 2.1.327 or later and a project in Git.
+[Install](#install) covers an install for all your projects, what `setup`
+writes and the steps for a team.
 
 A `/banzai:feature` session, shortened:
 
-![A shortened /banzai:feature session in a terminal, in four steps. You type the command and what to build. The model reads the code and writes plan.md. The approval dialog quotes the plan, names the file the answer approves, and offers Yes and No. After Yes the model changes the code and the tests, runs npm test, writes report.md and names the review command.](assets/feature-demo.svg)
+![A shortened /banzai:feature session in a terminal, in four steps. You type the command and what to build. The model reads the code and writes plan.md. A question quotes the plan, names its file, and offers Approve and Change the plan. After Approve the model changes the code and the tests, runs npm test, writes report.md and names the review command.](assets/feature-demo.svg)
 
 ## Choose a command
 
 You type every command yourself. The model can start one only when your
-message names it with its slash, and the hook does not count that as typed.
+message names it with its slash.
 
 | Command                           | Use it for                                                        |
 | --------------------------------- | ----------------------------------------------------------------- |
@@ -83,17 +83,23 @@ For example:
 ## One click before the code
 
 Planned work waits for your approval before the code. It is one click in a
-dialog that quotes the plan:
+question that quotes the plan:
 
-![The approval dialog in a terminal: it quotes four lines of the plan, names the file the answer approves, and offers Yes and No.](assets/approval-dialog.svg)
+![A question in a terminal, simplified: it quotes four lines of the plan, names the plan's file, and offers Approve and Change the plan.](assets/approval-dialog.svg)
 
-One hook holds the session to your approval. After `/banzai:feature` the
-file tools write no source file until the plan is approved, and with no
-command typed each source change asks you first. A change through the shell
-or an MCP tool cannot be stopped beforehand; it is found after the call and
-shown to you. Where the hook does not run, `/banzai:feature` asks for your
-approval in a question dialog, and nothing is held back. The details are in
-[the hook's README](plugins/banzai/hooks/README.md).
+In a session with no question dialog, the model quotes the same lines in its
+reply and ends its turn; your next message approves the plan or changes it.
+
+Your approval is written down in the work's `report.md`: the date, your
+words and the Git hash of each file you approved. So it holds in a new
+session, on another machine or in a cloud session, as long as those files
+are committed and stay the same.
+
+The rule that no source changes before the approval is an instruction to the
+model, not a lock. In 30 test sessions on Opus 5.6 it was never broken, 25
+of them on a very small project; other models were not tested. When you want
+a lock, use what Claude Code has: start in plan mode, or add a permission
+rule that asks before `Edit`. Your pull request stays the second gate.
 
 ## What a piece of work leaves behind
 
@@ -106,7 +112,7 @@ documentation/
     └── 261118-greet-upper-case/
         ├── requirements.md   what must be true when it is done
         ├── plan.md           how it will be built
-        ├── report.md         what was built and how it was checked
+        ├── report.md         your approval, what was built, how it was checked
         └── review.md         what the reviewer found
 ```
 
@@ -123,10 +129,10 @@ dropped.
 ## How it compares
 
 - **With Claude Code's plan mode:** the plan is a file in your project, your
-  approval is bound to that file's content, and it still holds in a new
+  approval is recorded with that file's hash, and it still holds in a new
   session.
-- **With letting the agent run on its own:** the file tools write no source
-  file before you approve the plan, each choice the model made for you is
+- **With letting the agent run on its own:** the code waits until you
+  approve the plan, each choice the model made for you is
   named, and a reviewer with fresh context checks the finished change when
   you type `/banzai:review`.
 
@@ -139,19 +145,14 @@ and the steps for a team.
 ### Requirements
 
 - Claude Code 2.1.327 or later.
-- Node.js 22 or later on your `PATH`. The tests run on Node.js 22, 24 and
-  26; older versions are not tested. The hook is plain JavaScript with no
-  dependencies. Without Node.js the hook does not run and nothing is held
-  back.
-- A project in Git. The hook finds changes made through the shell by asking
-  Git, so outside Git it sees only changes made with the file tools.
+- A project in Git. Outside Git the commands work too, but an approval is
+  recorded without the hashes of the approved files.
 - For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
   Codex CLI on your `PATH`, logged in with `codex login`. No other command
   uses it.
 
-Banzai was built and checked in the terminal client on macOS, and its tests
-also run on Linux. In the desktop app the approval dialog was seen to work.
-The IDE extensions and Windows have not been checked.
+Banzai was built and checked in the terminal client on macOS. The IDE
+extensions and Windows have not been checked.
 
 ### For all your projects
 
@@ -161,15 +162,26 @@ Add the marketplace as in Quick start, then install with the user scope:
 claude plugin install banzai@parabolic-plugins --scope user
 ```
 
-With a user install the commands are available in every project, but the
-hook acts only in a project that has `documentation/work/`, which `setup`
-creates; everywhere else it stays silent.
+With a user install the commands are available in every project. Planned
+work needs `documentation/work/` there, which `setup` creates.
+
+### In the cloud
+
+A cloud session, a thread of a Claude Code project included, does not load
+the plugins you installed on your computer or the marketplace that a
+repository's settings name. Add the plugin to your claude.ai account
+instead: open [Customize > Plugins](https://claude.ai/customize/plugins),
+add the marketplace `Parabolic-Technologies/banzai-claude-plugin` and turn
+the plugin on. An account's plugins belong to one organization, so do it in
+the one you work in. Sessions you start after that load it.
+
+In a thread of a Claude Code project, a command sent as a message may arrive
+as plain text and not start. That case has not been checked.
 
 ### What `setup` does
 
 `/banzai:setup` prepares the project once and is safe to run again. It:
 
-- adds `.banzai/` to `.gitignore`;
 - enables the plugin and names its marketplace in `.claude/settings.json`;
 - creates `documentation/decisions/` and `documentation/work/`;
 - offers to record the project's build, test, lint and format commands and a
@@ -205,11 +217,12 @@ above.
    record, which you accept in chat before the plan is written. The record
    names the check that fails when code leaves the decision (a lint rule, a
    test, a type, a schema), or says "review only" and why.
-4. An approval dialog says what will be built, names the costliest choices
-   the model made for you and points at the full list when they do not all
-   fit. It also names the files your answer approves.
-5. "Yes" approves exactly those files as they are. If one of them changes
-   later, the approval ends and the dialog comes again.
+4. A question says what will be built, names the costliest choices the model
+   made for you and points at the full list when they do not all fit. It
+   also names the plan's file.
+5. "Approve" approves the plan, its requirements and the decision records it
+   links to, as they are. If one of them changes later, the approval ends and
+   the question comes again.
 6. The model writes the code and the tests, runs the project's checks and
    completes `report.md`.
 7. `/banzai:review <work>` starts a reviewer with fresh context and writes
@@ -217,12 +230,12 @@ above.
    names; one that is missing or does not fail on a breach is a finding. A
    review fixes nothing; you choose what to fix.
 
-To have the plan checked before you approve it, answer "No" in the dialog
+To have the plan checked before you approve it, leave the question unanswered
 and type `/banzai:review <work>`. On a work that is not built yet, the
-reviewer audits the plan against the requirements, the code and the
-decision records, and `review.md` records the findings; nothing is
-corrected. `/banzai:feature <work>` then corrects the plan for the findings
-and asks you again.
+reviewer audits the plan against the requirements, the code and the decision
+records, and `review.md` records the findings; nothing is corrected.
+`/banzai:feature <work>` then corrects the plan for the findings and asks you
+again.
 
 To continue a work in a new session, type `/banzai:feature <work>`. An
 approval of unchanged files still holds. The same command builds a work
@@ -305,8 +318,8 @@ its tracker links to.
 
 ## How it works
 
-Banzai runs no agent loop of its own. It is built from Claude Code's
-extension points: skills, a subagent and one hook.
+Banzai runs no agent loop and no code of its own. It is built from two of
+Claude Code's extension points: skills and a subagent.
 
 - **Skills.** Each of the seven commands is a skill that only a typed
   command starts. An eighth skill, `audit`, is not a command:
@@ -316,51 +329,33 @@ extension points: skills, a subagent and one hook.
   as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
   and `Bash`. It has no file-writing tool, and it sees none of the
   conversation that produced the work.
-- **The gate.** One hook: about 800 lines of plain JavaScript in
-  [`plugins/banzai/hooks/`](plugins/banzai/hooks), with no dependencies.
-  [Its README](plugins/banzai/hooks/README.md) says where it acts, what it
-  holds back, how an approval is recorded and what it does on each hook
-  event.
 
-Tests drive the gate as Claude Code does, one process per event, and CI runs
-them on Node.js 22, 24 and 26. [Evals](plugins/banzai/evals) run the
-commands in real Claude Code sessions and grade the files and tool calls
-each run leaves; they are not part of CI.
+[Evals](plugins/banzai/evals) run the commands in real Claude Code sessions
+and grade the files and tool calls each run leaves; they are not part of CI.
 
 ## Disable or uninstall
-
-To work without the hook, disable the plugin:
 
 ```bash
 claude plugin disable banzai@parabolic-plugins
 ```
 
-Approval records are kept in `.banzai/approvals/` in the project, outside
-Git. Losing them costs one new click per work. Uninstalling the plugin
-deletes the hook's data, and approvals made before then no longer count. To
-uninstall and keep them, give the scope you installed with, `project` or
-`user`:
+To uninstall, give the scope you installed with, `project` or `user`:
 
 ```bash
-claude plugin uninstall banzai@parabolic-plugins --scope project --keep-data
+claude plugin uninstall banzai@parabolic-plugins --scope project
 ```
+
+The documents in your project stay. Version 1 also kept approval records in
+`.banzai/` in the project. Nothing reads them any more: you can delete that
+directory and its line in `.gitignore`.
 
 ## Limits
 
-- The gate stops mistakes, not attacks. It is not a sandbox, and it is not
-  protected against a model that works to get around it.
-- It does not see changes to files that Git ignores, changes in a project
-  outside Git, or changes made after a call returned: by a process the
-  command left running, or by a command that runs on in the background,
-  where Claude Code can also move a long one by itself.
-- It does not find a change made by a shell command or an MCP call that you
-  cancel with `Esc` while it runs: Claude Code reports nothing to a hook
-  after a cancelled call. Look at `git status` after you cancel one.
-- Each shell or MCP call takes about 80 ms longer on a small repository, and
-  an estimated 150 ms on one with 7,000 files. After `/banzai:fix`, while
-  no planned work is attached, the session may change source files anyway:
-  the project is not compared, and a call takes about 30 ms less on a small
-  repository and about 50 ms less on a large one.
+- Nothing technical holds the model to the plan. The commands are
+  instructions, and a model can fail to follow them. Look at `git status`
+  when it matters that nothing changed yet.
+- With no command typed, the plugin does nothing: Claude Code edits your
+  files under its own permission rules.
 - Plan approvals, checks and reviews are no guarantee that a change is
   correct. Read the diff before you commit.
 - `/banzai:gpt-review` and `/banzai:review --with-gpt` send the files that

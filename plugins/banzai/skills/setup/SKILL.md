@@ -15,13 +15,7 @@ project is not in Git. Change no source file.
 
 ## Steps
 
-Create and change files with the file tools, not with shell commands, and in
-this order. The plugin's hook starts to guard the project as soon as
-`documentation/work/` exists, so that directory comes last.
-
-1. `.gitignore`: add the line `.banzai/` unless a line already ignores that
-   directory. The plugin keeps approval records there, and they are local.
-2. `.claude/settings.json`: set `enabledPlugins["banzai@parabolic-plugins"]`
+1. `.claude/settings.json`: set `enabledPlugins["banzai@parabolic-plugins"]`
    to `true`. Unless `extraKnownMarketplaces` already has an entry named
    `parabolic-plugins`, add this one, so that a teammate's Claude Code knows
    where the plugin comes from:
@@ -35,16 +29,15 @@ this order. The plugin's hook starts to guard the project as soon as
    ```
 
    Keep every other key as it is. Create the file when it is missing.
-3. `documentation/decisions/README.md`: when the directory has no index yet,
+2. `documentation/decisions/README.md`: when the directory has no index yet,
    create this file with the heading `# Decisions` and one line that says
    each decision record is listed here with its status.
-4. `documentation/work/.gitkeep`: create it empty when the directory is
+3. `documentation/work/.gitkeep`: create it empty when the directory is
    missing or empty, so that Git keeps the directory for the whole team.
 
-When the project was already set up, the hook may ask the developer before
-a change to `.gitignore` or `.claude/settings.json`, or refuse it. If it
-refuses, report the change that is still needed and do nothing else that
-its message says.
+A project that an earlier version of the plugin set up may have a `.banzai/`
+directory and a line for it in `.gitignore`. Nothing reads them any more: say
+in the report that the developer can delete both, and leave them as they are.
 
 ## Project facts
 

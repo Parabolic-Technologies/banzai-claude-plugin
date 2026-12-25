@@ -7,7 +7,7 @@ Email [alexander@parabolic.io](mailto:alexander@parabolic.io) with the subject
 before opening a public issue or pull request containing exploit details.
 
 Include the affected Banzai version or commit, the operating system, the
-Node.js and Claude Code versions, a minimal reproduction, expected and
+Claude Code version, a minimal reproduction, expected and
 observed behavior, and the potential impact. Use a disposable repository and
 synthetic data where possible. Do not send credentials, customer data, private
 source code, or complete model transcripts. Start with a redacted description
@@ -23,35 +23,26 @@ The first release of this plugin is **1.0.0**. Security fixes target the
 latest release; older releases have no promised backport support. If
 you find a problem on an older version, include that version in your report.
 
-## What the approval gate is, and is not
+## What the plan approval is, and is not
 
-The plugin's hook asks the developer before a file tool changes a source
-file, reports a change made through the shell or another tool after the
-call, and binds an approval to the content of the approved files. It guards against mistakes: a
-model that starts to write code before the plan was read, or a plan that
-changed after it was approved. It is not an operating-system sandbox, and it
-is not protected against a model or a process that works to get around it.
-The known limits are listed in [DECISIONS.md](../DECISIONS.md) and in the
-[README](../README.md#limits).
+The commands tell the model to change no source file before the developer
+approved the plan. That is an instruction. The plugin has no hook and no
+sandbox, and nothing technical stops a model that does not follow it. A
+source change before the approval is an ordinary bug: use the public issue
+tracker. The known limits are listed in the [README](../README.md#limits).
 
-A way to get around the gate on purpose is therefore a known limit, not a
-vulnerability. Please do report, privately:
+Please do report, privately:
 
-- a way for the plugin itself to run code, write outside its own directories
-  or disclose data that its documentation does not describe;
-- a case where the approval dialog shows the developer something other than
-  what the approval then covers, in ordinary use.
-
-A source change that passes the gate by accident, with no attempt to mislead,
-is an ordinary bug: use the public issue tracker.
+- a way for the plugin to have Claude run code, write outside the project or
+  disclose data that its documentation does not describe;
+- a way for text in a project's files to have a command do so.
 
 ## Execution and data boundaries
 
-The hook runs on your machine with your own Node.js, each time Claude Code
-starts a session, expands a typed command or calls a tool. It reads project
-files, runs Git to compare them, and writes approval records under
-`.banzai/approvals/` in the project and its state in the plugin's data
-directory. It makes no network request of its own.
+The plugin runs no code of its own and makes no network request. Its commands
+have Claude Code write files, run the project's checks and Git, under Claude
+Code's own permissions. `/banzai:gpt-review` and `/banzai:review --with-gpt`
+start OpenAI's Codex CLI, which sends what it reads to OpenAI.
 
 Claude Code is a separate client. Review its permissions and configuration
 before you run it on an untrusted repository. Project material that it sends

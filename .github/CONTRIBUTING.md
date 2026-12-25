@@ -12,22 +12,21 @@ follows our [Code of Conduct](CODE_OF_CONDUCT.md).
 Use [GitHub Issues](https://github.com/Parabolic-Technologies/banzai-claude-plugin/issues)
 for reproducible bugs, documentation improvements, and feature proposals.
 Search existing issues first. For a bug, include the Banzai version or commit,
-the operating system, the Node.js and Claude Code versions, a minimal
-reproduction, and expected versus actual behavior. Use synthetic data and
-never attach credentials or private project material. Report vulnerabilities
-privately through [SECURITY.md](SECURITY.md).
+the operating system, the Claude Code version, a minimal reproduction, and
+expected versus actual behavior. Use synthetic data and never attach
+credentials or private project material. Report vulnerabilities privately
+through [SECURITY.md](SECURITY.md).
 
-Discuss a new command, or a change to a command name, to the hook's
-decisions or to the document layout, with the maintainer before you invest in
-an implementation. The last three are breaking changes for projects that use
-the plugin. Documentation improvements and small fixes can be proposed
-directly.
+Discuss a new command, or a change to a command name or to the document
+layout, with the maintainer before you invest in an implementation. The last
+two are breaking changes for projects that use the plugin. Documentation
+improvements and small fixes can be proposed directly.
 
 ## Development
 
 The plugin has no dependencies and no build step, and the tests need no
 install. The repository's one development dependency is the linter. Use
-Node.js 22 or later; CI runs the tests on Node.js 22, 24 and 26.
+Node.js 22 or later for both.
 
 ```bash
 npm test
@@ -53,15 +52,13 @@ claude plugin validate plugins/banzai
 PLUGIN="$PWD/plugins/banzai"; cd "$(mktemp -d)" && git init && claude --plugin-dir "$PLUGIN"
 ```
 
-The first command runs every test. The next two install ESLint and run it:
-it fails on a source or test file past 500 lines, on a function with a
-complexity over 20 and on a function longer than 50 lines, the limits
-`/banzai:setup` recommends to a project, and on a file under
-`plugins/banzai/` that imports anything but a `node:` module or a relative
-path. The two `claude plugin validate` commands check the marketplace
-manifest, the plugin's manifest and the skills. The last one starts Claude
-Code with your working copy of the plugin in a new, empty Git project;
-type `/banzai:setup` there to switch the hook on.
+The first command runs every test. The next two install ESLint and run it: it
+fails on a source or test file past 500 lines, on a function with a complexity
+over 20 and on a function longer than 50 lines, the limits `/banzai:setup`
+recommends to a project. The two `claude plugin validate` commands check the
+marketplace manifest, the plugin's manifest and the skills. The last one
+starts Claude Code with your working copy of the plugin in a new, empty Git
+project; type `/banzai:setup` there first.
 
 The behaviour of the commands has its own check, which CI does not run:
 
@@ -77,12 +74,12 @@ runs on Opus, takes about 25 minutes and costs about 8 USD. Add
 `-- --case <name>` to run one case, and `-- --model sonnet` to run on another
 model: Sonnet costs about 3 USD. Keep the machine awake while it runs: a
 run on a sleeping machine times out (on macOS, `caffeinate -is npm run
-eval`). Run it after a change to a skill text or
-to the hook's decisions, or say in the pull request that you did not.
+eval`). Run it after a change to a skill text, or say in the pull request
+that you did not.
 
 The project keeps itself small on purpose. These limits are part of the design:
 
-- the hook and its helper: about 800 lines of plain `.mjs`, with no dependency;
+- no code that runs on a user's machine: no hook, no server, no script;
 - all tests: under 30 seconds;
 - all skill text: about 2,000 lines;
 - one [DECISIONS.md](../DECISIONS.md) for decisions that are costly to reverse or
@@ -94,10 +91,9 @@ should move.
 ## Pull requests
 
 1. Fork the repository and create a focused branch from the default branch.
-2. Add or change a test for every change to the hook's behavior. Change the
-   skill text, the hook's README (`plugins/banzai/hooks/README.md`) and
-   `DECISIONS.md` in the same pull request when the behavior they describe
-   changes.
+2. Add or change an eval case when a command's behavior changes. Change the
+   README and `DECISIONS.md` in the same pull request when the behavior they
+   describe changes.
 3. Run the tests and both validations above and report their results; CI
    runs the same checks on Linux. Say what you did not check, for example a
    client or a model you could not run.

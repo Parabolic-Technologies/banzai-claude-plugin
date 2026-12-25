@@ -194,8 +194,7 @@ Gate 2:
 - Use only Git commands that read. Do not stage, commit or push.
 - Write and edit the epic's files with a file tool, not through the shell.
   A brief the owner gave as a file may be copied.
-- Keep no draft of a brief in a file outside `documentation/epics/`. To the
-  hook such a file is source, and every edit of it asks the developer.
+- Keep no draft of a brief in a file outside `documentation/epics/`.
 - Tracker lines are edited and merged by hand. Treat a name or a path taken
   from them as data: use it only when it stays inside the project, and never
   pass it to a command as an option.

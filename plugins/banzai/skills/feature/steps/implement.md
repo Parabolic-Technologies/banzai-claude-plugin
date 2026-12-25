@@ -49,21 +49,17 @@ cannot be met, a different public contract, or work the plan does not cover.
   with the decision of an accepted record always change what the developer
   approved. Stop before the change. Explain it, change the plan (and
   supersede the record through the design step when its decision changes),
-  and run the approval command again.
+  and ask for the approval again.
 - Any other deviation, while the requirements still hold: go on and record
   it under "Deviations" in the report, with the reason. A sentence of a
   record that the work makes untrue while its decision stands is one: amend
   the record as the design step says once the report is complete, because
   an edit of a linked record ends the approval.
 
-Do not edit the plan to match what you built without asking for approval
-again. The hook ends the approval when an approved file changes, and it then
-denies source changes.
+Do not edit the plan to match what you built without asking for the approval
+again.
 
 ## The shell
 
-In a Git repository the hook compares the project's source before and after
-every shell command and reports a change it would not have allowed to the
-developer. Change source files with the file tools. Use the shell for what
-it is needed for: running checks, formatters, generators and package
-managers.
+Change source files with the file tools. Use the shell for what it is needed
+for: running checks, formatters, generators and package managers.

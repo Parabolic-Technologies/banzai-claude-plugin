@@ -90,7 +90,10 @@ Brief for the reviewer:
 > 6. Tests: they fail when the behaviour breaks, they cover what matters,
 >    and none was weakened or skipped.
 > 7. Report: its file list and verification claims match what you see. Run
->    the local checks again.
+>    the local checks again. When it
+>    records hashes under "Approval", `git hash-object` still gives them for
+>    `plan.md` and `requirements.md`; if not, the plan changed after the
+>    developer approved it.
 > 8. Fit: the change reuses what the project already has, adds no unused
 >    generality and leaves no fact stale in a document, `CLAUDE.md` or
 >    `AGENTS.md`.

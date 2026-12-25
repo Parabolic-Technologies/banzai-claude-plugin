@@ -1,7 +1,20 @@
 # Step: report
 
 `report.md` in the work directory says what was built and how it was
-checked. It is started before the first source change and completed here:
+checked. It is started before the first source change, with the approval, and
+completed here. It opens with this section:
+
+```markdown
+## Approval
+
+Approved <YYYY-MM-DD>: "<the developer's words, or the option they chose>"
+
+- `<path of the approved file>` <the output of `git hash-object <file>`>
+```
+
+Name `plan.md`, `requirements.md` when there is one and each decision record
+the plan links to. Outside Git, leave the hashes out. After a new approval,
+replace the section's content. The other sections follow:
 
 1. **Summary**: what was built, in a few sentences.
 2. **Tasks**: each task of the plan, done or what is left. Kept up to date

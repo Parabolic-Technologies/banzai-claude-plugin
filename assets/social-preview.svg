@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
 <title id="t">Banzai, a Claude Code plugin</title>
-<desc id="d">Spec-driven development with a human in the loop. Two terminal panels. Left, /banzai:feature: the approval dialog quotes the plan and offers Yes and No. Right, /banzai:review: the verdict, two findings with their severity and location, that the reviewer had fresh context, and that a review fixes nothing.</desc>
+<desc id="d">Spec-driven development with a human in the loop. Two terminal panels. Left, /banzai:feature: a question quotes the plan and offers Approve and Change the plan. Right, /banzai:review: the verdict, two findings with their severity and location, that the reviewer had fresh context, and that a review fixes nothing.</desc>
 <defs>
 <linearGradient id="accent" x1="0" x2="1" y1="0" y2="0">
 <stop offset="0" stop-color="#1b3fa8"/><stop offset="0.55" stop-color="#6a1ee6"/><stop offset="1" stop-color="#d400ff"/>
@@ -28,20 +28,15 @@
 <text x="1177" y="301" fill="#9198a1">Independent review · <tspan fill="#afd7ff">/banzai:review</tspan></text>
 </g>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" xml:space="preserve">
-<text x="108" y="352" fill="#949494">│</text>
-<text x="132" y="352" fill="#ffd700">Adds an option to the greet CLI that</text>
-<text x="108" y="382" fill="#949494">│</text>
-<text x="132" y="382" fill="#ffd700">prints the greeting in upper case.</text>
-<text x="108" y="412" fill="#949494">│</text>
-<text x="132" y="412" fill="#ffd700">Approval requested for work</text>
-<text x="108" y="442" fill="#949494">│</text>
-<text x="132" y="442" fill="#ffd700">"261118-greet-upper-case".</text>
-<text x="108" y="488" fill="#d0d0d0">Do you want to proceed?</text>
+<text x="108" y="352" fill="#d0d0d0" font-weight="700">Approve this plan?</text>
+<text x="108" y="392" fill="#d0d0d0">Adds an option to the greet CLI that</text>
+<text x="108" y="422" fill="#d0d0d0">prints the greeting in upper case.</text>
+<text x="108" y="458" fill="#949494">261118-greet-upper-case/plan.md</text>
 <text x="108" y="518" fill="#afd7ff">❯</text>
 <text x="132" y="518" fill="#949494">1.</text>
-<text x="168" y="518" fill="#afd7ff">Yes</text>
+<text x="168" y="518" fill="#afd7ff">Approve</text>
 <text x="132" y="548" fill="#949494">2.</text>
-<text x="168" y="548" fill="#d0d0d0">No</text>
+<text x="168" y="548" fill="#d0d0d0">Change the plan</text>
 <text x="680" y="352" fill="#d0d0d0"><tspan fill="#f0f6fc" font-weight="700">Verdict:</tspan> <tspan fill="#d29922">changes needed</tspan></text>
 <text x="680" y="386" fill="#d0d0d0"><tspan fill="#f0f6fc" font-weight="700">F1 major</tspan> · no test covers --upper</text>
 <text x="716" y="420" fill="#949494">test/greet.test.mjs:9</text>

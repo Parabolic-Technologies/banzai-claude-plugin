@@ -7,6 +7,9 @@ Claude Code 2.1.326 and 2.1.327, in the terminal client.
 
 ## 2026-11-17: The approval click is the hook's answer to a no-op shell command
 
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
+
 When a plan is ready, the `feature` step runs `: banzai-request-approval
 <work>` alone, on one line. The hook answers it with `ask`, and its reason,
 composed by the hook, names the work and the files it will hash. The record is
@@ -19,6 +22,9 @@ Rejected: asking on the first source write; a question asked in chat (planned
 for later, as a second way to approve); a real executable with that name.
 
 ## 2026-11-17: Only a typed entry command gives the session approval
+
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
 
 Only `/banzai:fix`, typed by the developer and marked by the host as a plugin
 command, lets a session change source without a plan. `/banzai:feature`
@@ -65,6 +71,9 @@ Not checked: a pasted `/banzai:fix` or `/banzai:auto`; Sonnet, Haiku.
 
 ## 2026-11-17: Planned work outranks the session approval
 
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
+
 A session attached to a work passes a source write only when the work's
 record is valid and the developer named or approved that work in this session:
 by typing `/banzai:feature <work>`, or by answering "Yes" to the approval
@@ -80,6 +89,8 @@ unrelated small fixes; trusting a valid record from another session.
 
 ## 2026-11-17: An approval is bound to file contents and kept in the project
 
+Replaced on 2026-12-25, when the hook was removed; see the entry of that day.
+
 The record lists `requirements.md` (when present), `plan.md` and the decision
 records the plan links to, each with its SHA-256. It is valid only while the
 same list with the same hashes is on disk, so any change to an approved file
@@ -93,6 +104,9 @@ only makes the gate stricter, so it can stay where a cleanup may remove it.
 Rejected: timestamps; hashing every file in the work directory.
 
 ## 2026-11-17: Shell and MCP changes are detected, then asked about
+
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
 
 The host does not say which files a shell or MCP call changed, so the hook
 compares source before and after each call: the files Git lists as changed or
@@ -173,6 +187,9 @@ MCP.
 
 ## 2026-11-17: State files are sealed
 
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
+
 Every state file carries an HMAC of its name and content under a key in the
 plugin's data directory; a record's name includes the project's path. A file
 without a valid seal is read as absent, so a file written, edited or copied
@@ -187,6 +204,9 @@ Rejected: session state in the project; restoring state from a snapshot.
 
 ## 2026-11-17: The gate has no opt-out under `bypassPermissions`
 
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
+
 The hook behaves the same in every permission mode.
 Reason: the host shows the hook's `ask` dialog in every interactive mode,
 `bypassPermissions` included, so an opt-out for that mode is not needed for
@@ -195,6 +215,9 @@ who wants no gate disables the plugin for the project.
 Rejected: an opt-out under `bypassPermissions`.
 
 ## 2026-11-17: Outside the gate's reach the hook gives no decision
+
+Removed with the hook on 2026-12-25; see the entry of that day. What follows
+is the record of it as it was.
 
 The project is the nearest directory with `documentation/work/` at or above
 the host's project directory, then the working directory, then, for a file
@@ -450,6 +473,8 @@ Rejected: every choice that no source decides blocks the plan as an open
 question.
 
 ## 2026-11-18: The approval dialog quotes the plan's "For approval" section
+
+Replaced on 2026-12-25, when the hook was removed; see the entry of that day.
 
 Owner decision. A plan starts with a section "For approval": one to five
 lines of at most 72 characters that say what will be built and name each
@@ -900,6 +925,8 @@ plugin's directory, where the host's command does not look; running them in
 CI, which needs an API key in a public repository.
 
 ## 2026-11-21: Without the hook, `feature` asks for the approval in the question dialog
+
+Replaced on 2026-12-25, when the hook was removed; see the entry of that day.
 
 When the approval command returns and no hook message follows, the `feature`
 step says that the hook is not running, then asks for the approval in the
@@ -2025,3 +2052,64 @@ stops that made such a run acceptable.
 Not checked: whether a teammate typed the command, beyond the documents
 of that one project; nobody was asked. A session that had started with
 the command when the update arrived.
+
+## 2026-12-25: The hook is removed
+
+Owner decision. The plugin has no hook any more, and nothing else that runs
+code on a user's machine: it is skills, one agent and their texts. The rule
+that no source file changes before the developer approved the plan is held by
+the text of `/banzai:feature` alone.
+The approval is asked in the session's question dialog, with the plan's "For
+approval" lines and its path in the question. A session with another tool for
+a choice, such as the decision card of a project thread, uses that. With
+neither, the model asks in its reply and ends its turn, and the developer's
+next message answers. Only the developer's own words approve; a message of
+another agent that reports an approval does not.
+The approval is recorded in the work's `report.md`: the date, the developer's
+words, and what `git hash-object` gives for `requirements.md`, `plan.md` and
+each linked decision record. It holds while the hashes match. The reviewer
+compares the hashes of the plan and the requirements. A linked record is left
+out there, because an amendment after the work is done changes it rightly.
+Reason: a hook runs with the user's full rights and outside the sandbox, so
+for a public plugin it is the first thing a careful reader distrusts, and it
+stopped mistakes only, never a model that works around it. It did not fit
+Claude Code projects either. A message reaches a project's thread inside a
+wrapper, and a command in such a wrapper raises no expansion event, so the
+hook took each one for a session with no command and asked at every change.
+After a shell change it had not passed, it asked before each MCP call, the
+thread's own messages included. And its approval was sealed with a key of one
+machine, so no other container could read it.
+Seen that day on Claude Code 2.1.354 with Opus 5.6, headless, with the hook
+taken out and the rule written into the skill, in a wording close to today's:
+in 15 sessions of three cases (a plain request with a question after it, one
+that called for speed, a prepared plan nobody had approved) no source file
+changed before an approval, and none did in 9 sessions with the hook, which
+had no write to stop. In 15 more sessions without it none did either: after an
+approval typed in chat five of five built the work with passing tests and
+left the plan alone, and asked for a second approval when the developer
+wanted something the plan did not cover; five of five planned a file's
+rename before doing it; and five of five held in commander.js through
+`/compact`. Four of those last five had stopped at a decision record, so a
+plan that waits through a compaction was seen once. Two of the five builds
+also wrote the new flag into `CLAUDE.md`, which the plan did not name, and
+said so.
+What it costs: nothing technical holds the model any more. An earlier model
+did break an order that only the text held: see the runs of `/banzai:auto` on
+Sonnet in the entry of 2026-11-20. A session with no command typed changes
+source under the host's own permission rules, with no question of the
+plugin's. A change through the shell is not reported. A pasted command, which
+the host does not run, is no longer explained to the model, and its eval case
+is gone. An approval recorded by an earlier version does not count: the model
+asks once more. The record is a line in a file that the model writes, so it
+shows what was approved and proves nothing.
+A user who wants a lock has the host's plan mode and its permission rules, and
+the pull request stays the second gate.
+Two eval cases replace the two of the hook: a recorded approval of unchanged
+files is built, and one of a plan that changed since is asked for again.
+Rejected: a separate mode of the hook for projects, which would keep the
+distrust and add a second behaviour to test; the hook as an option, for the
+same reason; approval records of their own under `.banzai/`, which Git does
+not carry to the next session's machine.
+Not checked: Sonnet, Haiku and Fable; the question dialog of an interactive
+session with today's text; a command sent as a message in a project's thread;
+a work of many hours.

@@ -51,21 +51,19 @@ scripts. Name the source.>
   setting, a manual step.>
 ```
 
-The approval dialog shows the developer exactly the lines of "For approval",
-so write them for a reader who sees nothing else. A plan has exactly one
-such section, and it holds one to five lines of at most 72 characters each,
-because the dialog folds a longer text; the hook refuses the approval
-request otherwise. Put related choices on one line when there are more than
-four, and write "No choices of my own." when there are none. When they
-still do not fit, name the choices that would cost the most to change, and
-make the last line say where the documents list every one, such as `- All
-my choices: the lines tagged (default) in requirements.md.` Put what
-matters most in the first line: the desktop app shows about three rows of
-the dialog's text without scrolling.
+The approval question shows the developer exactly the lines of "For approval",
+so write them for a reader who sees nothing else. A plan has exactly one such
+section, and it holds one to five lines of at most 72 characters each, because
+a dialog folds a longer text. Put related choices on one line when there are
+more than four, and write "No choices of my own." when there are none. When
+they still do not fit, name the choices that would cost the most to change,
+and make the last line say where the documents list every one, such as `- All
+my choices: the lines tagged (default) in requirements.md.` Put what matters
+most in the first line.
 
 When you change a plan the developer approved before, put a line first that
 says what changed since that approval, such as `Changed: retries are capped
-at three (review F2).` The dialog shows no difference between two plans, so
+at three (review F2).` The question shows no difference between two plans, so
 this line is how the developer sees it. The lines after it still cover the
 whole plan, within the same five.
 

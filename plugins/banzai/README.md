@@ -11,7 +11,7 @@ change checked by a reviewer that did not write it.
 ## Commands
 
 You type every command yourself. The model can start one only when your
-message names it with its slash, and the hook does not count that as typed.
+message names it with its slash.
 
 | Command                           | Use it for                                                        |
 | --------------------------------- | ----------------------------------------------------------------- |
@@ -23,9 +23,9 @@ message names it with its slash, and the hook does not count that as typed.
 | `/banzai:gpt-review [work]`       | A second review by an OpenAI GPT model.                           |
 | `/banzai:epic <mode>`             | Work too large for one plan, split into stages and packages.      |
 
-Planned work keeps a human in the loop: after `/banzai:feature`, one click
-in a dialog that quotes the plan approves it, and the file tools write no
-source file until then. `/banzai:fix` is for a small change with no plan.
+Planned work keeps a human in the loop: after `/banzai:feature`, one click on
+a question that quotes the plan approves it, and the model is told to change
+no source file until then. `/banzai:fix` is for a small change with no plan.
 
 `/banzai:plan` prepares planned work first: it asks until the request is
 settled, writes the requirements and the plan, has an independent reviewer
@@ -56,30 +56,18 @@ code, and a new session continues a work from them.
 ## Requirements
 
 - Claude Code 2.1.327 or later.
-- Node.js 22 or later on your `PATH`. Without Node.js the hook does not run
-  and nothing is held back.
-- A project in Git. The hook finds changes made through the shell by asking
-  Git.
+- A project in Git.
 - For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
   Codex CLI on your `PATH`, logged in with `codex login`.
 
 ## What the plugin runs and writes
 
-- **One hook**, plain JavaScript with no dependencies. Claude Code starts
-  it with `node`, one process per hook event: at session start, when you
-  type a slash command, and before and after a file tool, a shell command
-  or an MCP call. It reads the event, the work's documents and the
-  project's source files, and it runs `git` to list the changed and
-  untracked files. It opens no network connection.
-- **The hook's own files**: approval records under `.banzai/approvals/` in
-  your project, and session state, with the key that seals those records,
-  in the plugin's data directory.
-- **The commands** have Claude write the work's documents, and the code
-  where the command allows it, and run your project's own checks and Git.
-  `/banzai:setup` adds `.banzai/` to `.gitignore`, enables the plugin and
-  names its marketplace in `.claude/settings.json`, creates the two
-  documentation directories and asks before it writes anything into your
-  `CLAUDE.md` or `AGENTS.md`. It installs nothing.
+- **The commands** have Claude write the work's documents, and the code where
+  the command allows it, and run your project's own checks and Git.
+  `/banzai:setup` enables the plugin and names its marketplace in
+  `.claude/settings.json`, creates the two documentation directories and asks
+  before it writes anything into your `CLAUDE.md` or `AGENTS.md`. It installs
+  nothing.
 - **The reviewer agent** reads the project and runs its local checks. Its
   tools are `Read`, `Grep`, `Glob` and `Bash`, with no file-writing tool,
   and it calls no external or deployed system unless you allow a live
@@ -94,23 +82,22 @@ code, and a new session continues a work from them.
   `/banzai:gpt-review` writes no file in your project; with `--with-gpt`
   the review records the findings of both readers in `review.md`.
 
-The plugin bundles no MCP server and no executable. Its `evals/` folder
-holds the maintainers' eval cases, and nothing in it runs in your sessions.
+The plugin bundles no hook, no MCP server and no executable. Its `evals/`
+folder holds the maintainers' eval cases, and nothing in it runs in your
+sessions.
 
 ## Limits
 
-The hook stops mistakes, not attacks, and it is not a sandbox. A change
-through the shell or an MCP tool cannot be stopped beforehand; it is found
-after the call and shown to you. Plan approvals, checks and reviews are no
-guarantee that a change is correct. Read the diff before you commit.
+The commands are instructions to the model, not a lock: nothing technical
+stops a source change before you approve the plan. Plan approvals, checks and
+reviews are no guarantee that a change is correct. Read the diff before you
+commit.
 
 ## More
 
 The full documentation, the install steps and the reason for each design
 choice are in the
 [repository](https://github.com/Parabolic-Technologies/banzai-claude-plugin#readme).
-Where the hook acts, what it holds back and how an approval is recorded is
-in [the hook's README](hooks/README.md).
 
 Owned by Parabolic Technologies, Inc. ("Parabolic"). Licensed under the
 [Apache License, Version 2.0](LICENSE); see [NOTICE](NOTICE).
