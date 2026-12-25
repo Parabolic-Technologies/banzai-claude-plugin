@@ -1,11 +1,11 @@
 # Changelog
 
 All notable changes to the Banzai plugin are listed here. Versions follow
-[Semantic Versioning](https://semver.org/). A change to a command name, to
-the hook's decisions or to the document layout is a breaking change. When an
-update asks something of you, its section opens with "Action needed".
+[Semantic Versioning](https://semver.org/). A change to a command name
+or to the document layout is a breaking change. When an update asks something
+of you, its section opens with "Action needed".
 
-## Unreleased
+## 2.0.0 - 2026-12-25
 
 ### Action needed
 
@@ -22,10 +22,10 @@ update asks something of you, its section opens with "Action needed".
 
 ### Added
 
-- The approval is recorded in the work's `report.md`: the date, your words
-  and the Git hash of each approved file. Once committed, it holds in a new
-  session, on another machine and in a cloud session, while those files stay
-  the same.
+- The approval is recorded in the work's `report.md`: the date, your name from
+  Git, your words and the Git hash of each approved file. Once committed, it
+  holds in a new session, on another machine and in a cloud session, while
+  those files stay the same.
 - `/banzai:feature` can take the approval from your next message, or from a
   decision card, where a session has no question dialog.
 - `/banzai:review` checks that the plan and the requirements are the ones

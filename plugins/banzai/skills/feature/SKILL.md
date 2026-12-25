@@ -2,7 +2,7 @@
 description: Plan a change, get the developer's approval of the plan, then implement, test and report it. Typed by the developer only.
 argument-hint: "<what to build> | <work name> [what to do next]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**), Bash(git hash-object *), Bash(git config user.name)
 ---
 
 # feature
@@ -84,7 +84,10 @@ Write `plan.md`. Guide: `steps/plan.md`.
 First see whether the plan is approved already: `report.md` has an
 "Approval" section, and `git hash-object <file>` gives the recorded hash for
 each file it names and for each file the approval has to cover. Then go on
-to step 6. Otherwise ask.
+to step 6. When the approval was recorded before this session, first say in
+one line which one you rely on: its date, the name in it and the plan's path.
+An approval without a hash for each of these files does not count. Otherwise
+ask.
 
 The question shows the developer the plan's "For approval" section and the
 plan's path, nothing else. Before you ask, check that the section says what

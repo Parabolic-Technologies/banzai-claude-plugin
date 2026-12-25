@@ -26,7 +26,7 @@ improvements and small fixes can be proposed directly.
 
 The plugin has no dependencies and no build step, and the tests need no
 install. The repository's one development dependency is the linter. Use
-Node.js 22 or later for both.
+Node.js 22 or later for both; CI runs them on Node.js 26.
 
 ```bash
 npm test

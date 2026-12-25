@@ -89,10 +89,10 @@ question that quotes the plan:
 In a session with no question dialog, the model quotes the same lines in its
 reply and ends its turn; your next message approves the plan or changes it.
 
-Your approval is written down in the work's `report.md`: the date, your
-words and the Git hash of each file you approved. So it holds in a new
-session, on another machine or in a cloud session, as long as those files
-are committed and stay the same.
+Your approval is written down in the work's `report.md`: the date, your name
+from Git, your words and the Git hash of each file you approved. So it holds
+in a new session, on another machine or in a cloud session, as long as those
+files are committed and stay the same.
 
 The rule that no source changes before the approval is an instruction to the
 model, not a lock. In 30 test sessions on Opus 5.6 it was never broken, 25
@@ -144,8 +144,7 @@ and the steps for a team.
 ### Requirements
 
 - Claude Code 2.1.327 or later.
-- A project in Git. Outside Git the commands work too, but an approval is
-  recorded without the hashes of the approved files.
+- Git, and a project in Git.
 - For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
   Codex CLI on your `PATH`, logged in with `codex login`. No other command
   uses it.

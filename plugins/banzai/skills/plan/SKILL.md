@@ -34,7 +34,8 @@ developer to type `/banzai:setup` first.
 
 If the request's first word names a directory in `documentation/work/`, by
 its name or its path, continue that work: read its documents, `review.md`
-included. A work that has a `report.md` is being built: stop and name
+included. A work whose `report.md` holds more than the section
+"Approval" is being built: stop and name
 `/banzai:feature <work> <what to change>`. The rest of the request says
 what to change; when it names nothing, take up the findings that
 `review.md` leaves open, and with none open say that nothing is to change

@@ -2065,11 +2065,15 @@ a choice, such as the decision card of a project thread, uses that. With
 neither, the model asks in its reply and ends its turn, and the developer's
 next message answers. Only the developer's own words approve; a message of
 another agent that reports an approval does not.
-The approval is recorded in the work's `report.md`: the date, the developer's
-words, and what `git hash-object` gives for `requirements.md`, `plan.md` and
-each linked decision record. It holds while the hashes match. The reviewer
-compares the hashes of the plan and the requirements. A linked record is left
-out there, because an amendment after the work is done changes it rightly.
+The approval is recorded in the work's `report.md`: the date, the name Git
+has for the developer, their words, and what `git hash-object` gives for
+`requirements.md`, `plan.md` and each linked decision record. It holds while
+the hashes match. A session that goes on from an approval of an earlier one
+names it first, because the record may be a teammate's. A `report.md` with
+nothing but the approval means approved and not built, for every command that
+reads it. The reviewer compares the hashes of the plan and the requirements.
+A linked record is left out there, because an amendment after the work is
+done changes it rightly.
 Reason: a hook runs with the user's full rights and outside the sandbox, so
 for a public plugin it is the first thing a careful reader distrusts, and it
 stopped mistakes only, never a model that works around it. It did not fit

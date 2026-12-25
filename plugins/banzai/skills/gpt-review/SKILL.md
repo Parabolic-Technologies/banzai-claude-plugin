@@ -28,8 +28,9 @@ nothing, or the second does not say "Logged in", say what is missing, name
 ## 2. Scope
 
 - A work directory (a name under `documentation/work/`, or its path) that
-  has a `report.md`: review its change. With a `plan.md` and no
-  `report.md`: review its plan. With neither: say so and stop.
+  has a `report.md` with more than the section "Approval": review its
+  change. With a `plan.md` and no such report: review its plan. With
+  neither: say so and stop.
 - Paths or a Git range: review that change. There is no work directory.
 - No argument: the work this session built or planned, or ask which one.
 - `model <name>` in the request adds `-m <name>` to the command, and

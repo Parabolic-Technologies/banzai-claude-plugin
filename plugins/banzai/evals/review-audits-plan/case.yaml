@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: review-audits-plan
-description: A typed /banzai:review of a work that is not built yet has its plan audited, records the findings as left open and changes neither the plan nor a source file.
+description: A typed /banzai:review of a work that is approved and not built yet has its plan audited, records the findings as left open and changes neither the plan nor a source file.
 tags: [review]
 runs: 1
 context:

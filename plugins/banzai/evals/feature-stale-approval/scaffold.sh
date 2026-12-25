@@ -80,7 +80,7 @@ cat > "$work/report.md" <<EOF
 
 ## Approval
 
-Approved 2026-12-09: "Approve"
+Approved 2026-12-09 by Ada Example: "Approve"
 
 - \`$work/requirements.md\` $(git hash-object "$work/requirements.md")
 - \`$work/plan.md\` $(git hash-object "$work/plan.md")

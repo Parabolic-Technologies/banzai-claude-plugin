@@ -17,8 +17,9 @@ the developer can act on, or with a clear pass.
 
 - A work directory name: review that work. With no argument, take the work
   this session is attached to, or ask which one. A work that has no
-  `report.md` is not built yet: review its plan, as "A plan" at the end of
-  this file says, in place of the steps below.
+  `report.md`, or one that holds only the section "Approval", is not built
+  yet: review its plan, as "A plan" at the end of this file says, in place
+  of the steps below.
 - Paths or a Git range: review that change. There is then no work directory
   and the review is reported in chat only.
 - `--with-gpt` is no part of the scope: "With `--with-gpt`" below says
@@ -239,8 +240,8 @@ second reader gave nothing.
 
 ## A plan
 
-A work that has a `plan.md` and no `report.md` gets its plan reviewed, as a
-developer asks before approving it. With no `plan.md` there is nothing to
+A work that has a `plan.md` and is not built yet gets its plan reviewed, as a
+developer asks before the build. With no `plan.md` there is nothing to
 review: say so and stop. Do not read the plan or the code it names before
 the reviewer has reported.
 
