@@ -4,7 +4,6 @@
 independent review after it, and every document kept in your repository as
 Markdown.**
 
-[![CI](https://github.com/Parabolic-Technologies/banzai-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Parabolic-Technologies/banzai-claude-plugin/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
 [Quick start](#quick-start) · [Choose a command](#choose-a-command) ·
