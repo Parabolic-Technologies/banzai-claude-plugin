@@ -177,13 +177,11 @@ write `new n/a` in place of the three counts.
 ### The line for the kind of review
 
 - A plan: "Audit the plan of the work `<work directory>`."
-- A change: "Review the finished change of the work `<work directory>`.
-  The size limit of the last item is the one in `CLAUDE.md` or
-  `AGENTS.md`, or 500 lines when neither names one."
+- A change: "Review the finished change of the work `<work directory>`."
 - Paths: "Review the change in `<paths>`." A Git range: "Review the change
-  that `git diff <range>` shows." Add to either the second sentence of the
-  line for a change, and: "There is no work directory. Skip the items
-  that need its documents, and name them under "Not checked"."
+  that `git diff <range>` shows." Add to either: "There is no work
+  directory. Skip the items that need its documents, and name them under
+  "Not checked"."
 
 ### Closing
 

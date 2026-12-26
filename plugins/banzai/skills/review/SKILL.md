@@ -49,17 +49,31 @@ review is no longer independent.
 
 Start one subagent of the type `banzai:reviewer`, the plugin's reviewer
 agent: it starts with a fresh context and has no file-writing tool. Give it
-the brief below. Only when that type is not offered, start a general
-subagent with the same brief. Pass it paths and commands only. Do not pass your own summary of the change, your
-opinion of it or anything you learned while building it: the reviewer must
-reach its own conclusions. Add nothing that widens the brief. Only when the
-developer allowed live checks, add one line that names the allowed systems
-and says they are read-only. Only when the session offers no subagent tool
-at all, do the audit yourself and say in the review that it was not
-independent. A defect you already see, or a change that looks small, is no
-reason to skip the reviewer.
+the brief described below. Only when that type is not offered, start a
+general subagent with the same brief. Pass it paths and commands only. Do
+not pass your own summary of the change, your opinion of it or anything you
+learned while building it: the reviewer must reach its own conclusions. Add
+nothing that widens the brief. Only when the developer allowed live checks,
+add one line that names the allowed systems and says they are read-only.
+Only when the session offers no subagent tool at all, do the audit yourself
+and say in the review that it was not independent. A defect you already see,
+or a change that looks small, is no reason to skip the reviewer.
 
-Brief for the reviewer:
+Compose the brief from three parts, in this order:
+
+1. the opening below, with the files and commands filled in;
+2. the audit list, from the section `change` of
+   `${CLAUDE_PLUGIN_ROOT}/skills/audit/SKILL.md`: copy its numbered items
+   and the paragraph after them that starts "A requirement or a decision",
+   word for word, and nothing else of that file. Put the text itself in the
+   brief, not the path of the file;
+3. the closing below.
+
+For paths or a Git range, add after the opening: "There is no work
+directory. Skip the items that need its documents, and name them under
+"Not checked"."
+
+Opening:
 
 > Review the change described by these files and commands: <list>. You may
 > read the project's files and run its local checks: the tests, linters,
@@ -73,45 +87,9 @@ Brief for the reviewer:
 > or secret files such as `.env`. When a claim can be checked only against
 > such a system, do not check it: list it under "Not checked" with the
 > system it needs.
->
-> Audit:
->
-> 1. Requirements: each one is met, and nothing was built beyond them.
-> 2. Plan: each task is done as approved, and each deviation is reported.
-> 3. Decisions: each linked record is Accepted and the code follows its
->    "Decision" section. A check that a record names exists, runs with the
->    project's checks and fails on a breach as a developer would write one
->    by mistake, tried in a scratch copy. If not, report a `major`. A way
->    round the check that has to be written on purpose is no finding; item
->    5 covers a trust boundary.
-> 4. Correctness: failure paths, limits, empty and hostile input, concurrent
->    use, and what happens when an operation is interrupted.
-> 5. Security: every trust boundary the change touches. Try the forbidden
->    thing in a scratch copy or a script outside the project.
-> 6. Tests: they fail when the behaviour breaks, they cover what matters,
->    and none was weakened or skipped.
-> 7. Report: its file list and verification claims match what you see. Run
->    the local checks again. When it
->    records hashes under "Approval", `git hash-object` still gives them for
->    `plan.md` and `requirements.md`; if not, the plan changed after the
->    developer approved it.
-> 8. Fit: the change reuses what the project already has, adds no unused
->    generality and leaves no fact stale in a document, `CLAUDE.md` or
->    `AGENTS.md`.
-> 9. Size: the change took no source or test file past the project's size
->    limit (the one in `CLAUDE.md` or `AGENTS.md`, or 500 lines when neither
->    names one), and left no file that was already past it longer than it
->    was before the work. Files that a tool generates and data files are
->    exempt. Report either as `major`.
->
-> A requirement or a decision that says something never happens (no code
-> reads a column, no secret reaches a log) is not shown by a search that
-> finds nothing: a library that selects every column or a value written
-> whole does it without naming it. Run the code and look at what it does
-> (the queries it sends, the lines it writes), in a scratch copy or with a
-> script outside the project. Where you cannot, say under what you did not
-> check that only a search held it.
->
+
+Closing:
+
 > Report findings only. A finding needs all four: exact evidence (a command
 > with its output, or the quoted code), a location as `file:line`, the
 > impact, and the smallest fix. Reproduce a finding wherever it can be
@@ -189,10 +167,10 @@ no further review. Show a command the developer is to type in a
 `text` code block, not a `bash` one: it goes into the message box, and the
 shell does not know it.
 
-When claims were not checked, name each one with its system and ask the
-developer whether to check them live. Call no such system before the
-answer. After a yes, check them read-only and add the result to
-`review.md`.
+When claims were not checked because they need a live system, name each
+one with its system and ask the developer whether to check them live. Call
+no such system before the answer. After a yes, check them read-only and add
+the result to `review.md`.
 
 ## With `--with-gpt`
 

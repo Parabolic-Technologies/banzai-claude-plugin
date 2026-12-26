@@ -78,22 +78,39 @@ test('the skill text stays within its budget', () => {
   assert.ok(lines <= 2050, `${lines} lines of skill text`);
 });
 
-test('both audits of a change hold the same items and the rule on a claim that something never happens', () => {
-  // `review` gives its reviewer a list of its own; `gpt-review` uses the audit skill's.
-  const text = (name) => skill(name).replace(/^> ?/gm, '');
-  const flat = (value) => value.replace(/\s+/g, ' ');
-  const rule = /^A requirement or a decision that says something never happens [\s\S]*?(?=\n\n)/m.exec(text('audit'));
-  assert.ok(rule, 'audit has no such rule');
-  assert.ok(flat(text('review')).includes(flat(rule[0])), 'review words the rule differently');
-  // Each item of a list as [label, text]: "1. Requirements: ..." up to the next item or a blank line.
-  const items = (value) => [...value.matchAll(/^ *\d\. ([A-Z][a-z]+): ([\s\S]*?)(?=\n *\d\. [A-Z]|\n\n)/gm)].map((item) => [item[1], flat(item[2])]);
-  const audit = items(text('audit').split('The work is built.')[1]);
-  const brief = items(text('review'));
-  const labels = ['Requirements', 'Plan', 'Decisions', 'Correctness', 'Security', 'Tests', 'Report', 'Fit', 'Size'];
-  assert.deepEqual(brief.map(([label]) => label), labels);
-  assert.deepEqual(audit.map(([label]) => label), labels);
-  // "Plan" says "as planned" or "as approved", and the audit's "Size" points at its own plan list.
-  for (const [index, [label, words]] of brief.entries()) {
-    if (label !== 'Plan' && label !== 'Size') assert.equal(words, audit[index][1], label);
+test('one skill holds the list for the audit of a change, and the briefs are made from it', () => {
+  const flat = (value) => value.replace(/^> ?/gm, '').replace(/\s+/g, ' ');
+  const section = /^## `change`\n([\s\S]*?)(?=^## )/m.exec(skill('audit'))?.[1];
+  assert.ok(section, 'audit has no section `change`');
+  const labels = [...section.matchAll(/^\d\. ([A-Z][a-z]+): /gm)].map((match) => match[1]);
+  assert.deepEqual(labels, ['Requirements', 'Plan', 'Decisions', 'Correctness', 'Security', 'Tests', 'Report', 'Fit', 'Size']);
+  // `review` names the paragraph after the list by these words.
+  const start = 'A requirement or a decision';
+  const list = /^1\. [\s\S]*?\n\n(A requirement or a decision that says something never happens [\s\S]*?)\n\n/m.exec(section);
+  assert.ok(list, 'the rule on what never happens does not follow the list');
+  assert.ok(flat(skill('review')).includes(`starts "${start}"`), 'review does not name the paragraph');
+  assert.ok(flat(skill('review')).includes('Put the text itself in the brief'), 'review may pass the path in place of the list');
+  for (const name of ['review', 'gpt-review']) {
+    const text = flat(skill(name));
+    assert.match(text, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/audit\/SKILL\.md`[^;]* word for word\b/, `${name} does not copy the list word for word`);
+    assert.ok(text.includes('There is no work directory. Skip the items that need its documents, and name them under "Not checked"'), `${name} skips no items without a work directory`);
+  }
+  // A copy, or a part of one, shares a run of twelve words with the list.
+  const words = flat(list[0]).trim().split(' ');
+  const runs = words.slice(11).map((_, at) => words.slice(at, at + 12).join(' '));
+  const files = ['skills/', 'agents/'].flatMap((dir) => fs.readdirSync(new URL(`plugins/banzai/${dir}`, ROOT), { recursive: true }).map((name) => dir + name));
+  for (const name of files) {
+    if (!name.endsWith('.md') || name === 'skills/audit/SKILL.md') continue;
+    const text = flat(read(`plugins/banzai/${name}`));
+    assert.deepEqual(runs.filter((run) => text.includes(run)), [], `${name} has a copy of the list`);
+    for (const label of labels) assert.doesNotMatch(text, new RegExp(`\\d\\. ${label}: `), `${name} has an item of its own`);
+  }
+});
+
+test('the brief of a review carries the limits and the format of a finding', () => {
+  // The general subagent that stands in for the reviewer does not read reviewer.md.
+  const brief = skill('review').split('\n').filter((line) => line.startsWith('>')).map((line) => line.slice(2)).join(' ');
+  for (const words of ["Do not change the project's files", 'Stay inside the working copy', '`.env`', 'A finding needs all four', '`blocker`', '`major`', '`minor`']) {
+    assert.ok(brief.includes(words), `the brief lacks: ${words}`);
   }
 });
