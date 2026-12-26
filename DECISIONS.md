@@ -438,11 +438,25 @@ that project; Opus, Haiku, an interactive session.
 Corrected on 2026-12-21: until then the paragraph was only in the `audit`
 skill, and `/banzai:review` of a finished change gives its reviewer a list
 of its own. So neither text of that comparison had the paragraph in the
-brief, and the review it was written for did not get it. It is in both lists
-now and a test holds them equal there. The case has a grader for the brief,
+brief, and the review it was written for did not get it. It went into both
+lists that day. The case has a grader for the brief,
 and one run on Claude Code 2.1.351 with Sonnet passed every grader (0.24
 USD). `review-check-evasion`, a review that has to end in `pass`, passed
 once too (0.21 USD).
+Since 2026-12-26 there is one list for the audit of a change, the section
+`change` of the `audit` skill. `/banzai:review` copies it into its
+reviewer's brief word for word, as `/banzai:gpt-review` does for Codex, and
+keeps only what is its own: the paths and commands, the limits, the format
+of a finding, the live systems the developer allowed, the earlier findings
+and the rule after a `pass`. For paths or a Git range the brief says that
+there is no work directory and that the items which need one are skipped. A
+test fails when the list, or a part of it, stands in another skill.
+Reason: the two copies had drifted, as the correction above says.
+Rejected: starting `banzai:audit` with `change <work>`, which ignores what
+follows the work's name and so could take no live systems, paths or Git
+range; leaving the limits and the format of a finding to the `reviewer`
+agent, because the general subagent that stands in for it does not read
+that agent's file.
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
@@ -2039,7 +2053,7 @@ a developer who wants such a run may type it for work too large for it.
 The steps of `/banzai:feature` after the plan have no eval case (the entry
 of 2026-11-21). The `change` section of the `audit` skill is started by no
 command now; it stays, because `/banzai:gpt-review` hands its list to
-Codex and a test holds it equal to the list of `/banzai:review`.
+Codex and, since 2026-12-26, `/banzai:review` hands it to its reviewer.
 A work that the command built or left unfinished needs nothing done: its
 four documents are the ones `/banzai:feature <work>` and
 `/banzai:review <work>` read, and a `plan audit` section means what it

@@ -71,7 +71,7 @@ that `report.md` names, and `git status --short`. `report.md` holds claims:
 check them, do not trust them.
 
 1. Requirements: each one is met, and nothing was built beyond them.
-2. Plan: each task is done as planned, and each deviation is reported.
+2. Plan: each task is done as approved, and each deviation is reported.
 3. Decisions: each linked record is Accepted and the code follows its
    "Decision" section. A check that a record names exists, runs with the
    project's checks and fails on a breach as a developer would write one
@@ -93,8 +93,10 @@ check them, do not trust them.
    generality and leaves no fact stale in a document, `CLAUDE.md` or
    `AGENTS.md`.
 9. Size: the change took no source or test file past the project's size
-   limit, as the plan audit defines it, and left no file that was already
-   past it longer than it was before the work. Report either as `major`.
+   limit (the one in `CLAUDE.md` or `AGENTS.md`, or 500 lines when neither
+   names one), and left no file that was already past it longer than it was
+   before the work. Files that a tool generates and data files are exempt.
+   Report either as `major`.
 
 A requirement or a decision that says something never happens (no code
 reads a column, no secret reaches a log) is not shown by a search that
