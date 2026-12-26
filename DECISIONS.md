@@ -467,9 +467,9 @@ scratch project, headless, did too, said that there was no work directory,
 found the planted defect and changed no file (3.89 USD for the cases, 0.49
 for that review). After these runs the line for paths or a Git range was
 reworded: the skipped items are named under "Not checked".
-Not checked: that wording in a run; `/banzai:gpt-review` and `--with-gpt`, whose texts lost their
-own line on the size limit; a review of paths; an interactive session;
-Sonnet, Haiku.
+Not checked: that wording in a run; `/banzai:gpt-review` and `--with-gpt`,
+whose texts lost their own line on the size limit; a review of paths; an
+interactive session; Sonnet, Haiku.
 
 ## 2026-11-18: A skill may read its own step files without a prompt
 
