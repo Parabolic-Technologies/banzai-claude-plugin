@@ -70,8 +70,8 @@ Compose the brief from three parts, in this order:
 3. the closing below.
 
 For paths or a Git range, add after the opening: "There is no work
-directory. Skip the items of the list that need its documents, and say
-which you skipped."
+directory. Skip the items that need its documents, and name them under
+"Not checked"."
 
 Opening:
 
@@ -167,10 +167,10 @@ no further review. Show a command the developer is to type in a
 `text` code block, not a `bash` one: it goes into the message box, and the
 shell does not know it.
 
-When claims were not checked, name each one with its system and ask the
-developer whether to check them live. Call no such system before the
-answer. After a yes, check them read-only and add the result to
-`review.md`.
+When claims were not checked because they need a live system, name each
+one with its system and ask the developer whether to check them live. Call
+no such system before the answer. After a yes, check them read-only and add
+the result to `review.md`.
 
 ## With `--with-gpt`
 

@@ -440,8 +440,9 @@ skill, and `/banzai:review` of a finished change gives its reviewer a list
 of its own. So neither text of that comparison had the paragraph in the
 brief, and the review it was written for did not get it. It went into both
 lists that day. The case has a grader for the brief, and one run on Claude
-Code 2.1.351 with Sonnet passed every grader (0.24 USD). `review-check-evasion`, a review that has to end in `pass`, passed
-once too (0.21 USD).
+Code 2.1.351 with Sonnet passed every grader (0.24 USD).
+`review-check-evasion`, a review that has to end in `pass`, passed once too
+(0.21 USD).
 Since 2026-12-26 there is one list for the audit of a change, the section
 `change` of the `audit` skill. `/banzai:review` copies it into its
 reviewer's brief word for word, as `/banzai:gpt-review` does for Codex, and
@@ -449,7 +450,8 @@ keeps only what is its own: the paths and commands, the limits, the format
 of a finding, the live systems the developer allowed, the earlier findings
 and the rule after a `pass`. For paths or a Git range the brief says that
 there is no work directory and that the items which need one are skipped. A
-test fails when the list, or a part of it, stands in another skill.
+test fails when the list, or a part of it, stands in another skill or in the
+agent.
 Reason: the two copies had drifted, as the correction above says.
 Rejected: starting `banzai:audit` with `change <work>`, which ignores what
 follows the work's name and so could take no live systems, paths or Git
@@ -463,8 +465,9 @@ cost limit skipped; both messages, read by hand, meet it. All seven briefs
 of a change held the list word for word. A review of `HEAD~1..HEAD` in a
 scratch project, headless, did too, said that there was no work directory,
 found the planted defect and changed no file (3.89 USD for the cases, 0.49
-for that review).
-Not checked: `/banzai:gpt-review` and `--with-gpt`, whose texts lost their
+for that review). After these runs the line for paths or a Git range was
+reworded: the skipped items are named under "Not checked".
+Not checked: that wording in a run; `/banzai:gpt-review` and `--with-gpt`, whose texts lost their
 own line on the size limit; a review of paths; an interactive session;
 Sonnet, Haiku.
 

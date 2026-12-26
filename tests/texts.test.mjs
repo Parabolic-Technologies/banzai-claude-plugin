@@ -89,16 +89,19 @@ test('one skill holds the list for the audit of a change, and the briefs are mad
   const list = /^1\. [\s\S]*?\n\n(A requirement or a decision that says something never happens [\s\S]*?)\n\n/m.exec(section);
   assert.ok(list, 'the rule on what never happens does not follow the list');
   assert.ok(flat(skill('review')).includes(`starts "${start}"`), 'review does not name the paragraph');
+  assert.ok(flat(skill('review')).includes('Put the text itself in the brief'), 'review may pass the path in place of the list');
   for (const name of ['review', 'gpt-review']) {
-    assert.ok(skill(name).includes('${CLAUDE_PLUGIN_ROOT}/skills/audit/SKILL.md'), `${name} does not read the list`);
+    const text = flat(skill(name));
+    assert.match(text, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/audit\/SKILL\.md`[^;]* word for word\b/, `${name} does not copy the list word for word`);
+    assert.ok(text.includes('There is no work directory. Skip the items that need its documents, and name them under "Not checked"'), `${name} skips no items without a work directory`);
   }
   // A copy, or a part of one, shares a run of twelve words with the list.
   const words = flat(list[0]).trim().split(' ');
   const runs = words.slice(11).map((_, at) => words.slice(at, at + 12).join(' '));
-  const skills = new URL('plugins/banzai/skills/', ROOT);
-  for (const name of fs.readdirSync(skills, { recursive: true })) {
-    if (!name.endsWith('.md') || name.startsWith('audit')) continue;
-    const text = flat(fs.readFileSync(new URL(name, skills), 'utf8'));
+  const files = ['skills/', 'agents/'].flatMap((dir) => fs.readdirSync(new URL(`plugins/banzai/${dir}`, ROOT), { recursive: true }).map((name) => dir + name));
+  for (const name of files) {
+    if (!name.endsWith('.md') || name === 'skills/audit/SKILL.md') continue;
+    const text = flat(read(`plugins/banzai/${name}`));
     assert.deepEqual(runs.filter((run) => text.includes(run)), [], `${name} has a copy of the list`);
     for (const label of labels) assert.doesNotMatch(text, new RegExp(`\\d\\. ${label}: `), `${name} has an item of its own`);
   }
