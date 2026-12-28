@@ -1,12 +1,50 @@
 # The commands in detail
 
-The [README](../README.md) says which command to choose. This page says what
-each command does, step by step, and how the approval of a plan works.
+Banzai has seven commands. The [README](../README.md#commands) says which one
+to choose; this page says what each of them does.
+
+| Command                                   | In one line                                    |
+| ----------------------------------------- | ---------------------------------------------- |
+| [`/banzai:setup`](#banzaisetup)           | Prepare a project, once.                       |
+| [`/banzai:fix`](#banzaifix)               | A small, direct change with no plan.           |
+| [`/banzai:feature`](#banzaifeature)       | Plan, your approval, code, tests, report.      |
+| [`/banzai:plan`](#banzaiplan)             | Questions, plan and plan audit. No code.       |
+| [`/banzai:review`](#banzaireview)         | An independent review of a change or a plan.   |
+| [`/banzai:gpt-review`](#banzaigpt-review) | A second review by an OpenAI GPT model.        |
+| [`/banzai:epic`](#banzaiepic)             | Work too large for one plan.                   |
 
 You type every command yourself. The model can start one only when your
-message names it with its slash.
+message names it with its slash. `<work>` is the name of a work's directory
+under `documentation/work/`, such as `261118-greet-upper-case`.
 
-## Human in the loop: `/banzai:feature`
+## `/banzai:setup`
+
+`/banzai:setup` prepares a project once and is safe to run again. It enables
+the plugin in `.claude/settings.json`, creates `documentation/decisions/` and
+`documentation/work/`, and asks before it writes the project's commands into
+your `CLAUDE.md` or `AGENTS.md` or adds deny rules for secret files.
+[What `setup` does](install.md#what-setup-does) has the full list.
+
+## `/banzai:fix`
+
+`/banzai:fix <what to change>` makes a small, direct change with no plan: a
+bug fix, a refactor, a cleanup after a review. Typing it is your go-ahead to
+change source files for that request.
+
+- The model reads the code and the tests, makes the smallest change that is
+  correct, and runs the project's checks that cover it. For a defect that
+  could come back it first writes the test that fails without the fix.
+- A finding of a review can be named by its ID; the model reads it from the
+  work's `review.md`.
+- It stops before it changes anything and suggests `/banzai:feature` when the
+  request adds behaviour that users rely on, changes a data model, a public
+  API or a security boundary, adds a dependency, or conflicts with an
+  accepted decision record.
+- It reports in chat what changed and each check it ran. It writes a
+  `report.md` only when the change alters documented behaviour, is a package
+  of an epic, applies review findings, or you ask for a record.
+
+## `/banzai:feature`
 
 1. You type `/banzai:feature` and say what to build.
 2. When the request leaves open what users get, the model asks you up to
@@ -40,7 +78,7 @@ To continue a work in a new session, type `/banzai:feature <work>`. An
 approval of unchanged files still holds. The same command builds a work
 that `/banzai:plan` prepared: it asks you to approve that plan.
 
-## Prepare first: `/banzai:plan`
+## `/banzai:plan`
 
 `/banzai:plan <what to build>` is for a request you want settled before
 anything is built. It asks what the request leaves open about what users
@@ -58,7 +96,35 @@ only, or one plan.
 - `/banzai:plan <work> <what to change>` changes a plan before it is built.
 - `/banzai:feature <work>` asks you to approve the plan and builds it.
 
-## A second reader: `/banzai:gpt-review`
+## `/banzai:review`
+
+`/banzai:review [work]` is an independent review. For a work that is built
+it reviews the change against the requirements, the plan and the decision
+records; for a work that is not built yet it audits the plan. With paths or a
+Git range in place of a work, it reviews that change and reports in chat
+only. For a work it writes `review.md`. A review fixes nothing: you choose
+what to fix, for example with `/banzai:fix`.
+
+The reviewer is a subagent with fresh context. It gets the files and the
+commands that show the change, not the author's account of it. It has no
+file-writing tool and is told to change nothing. Every finding is checked
+again before `review.md` is written, and one that cannot be confirmed is
+dropped.
+
+A review stays inside your working copy. It calls no external or deployed
+system unless you allow live checks in the request and name the systems.
+
+`/banzai:review <work> --with-gpt` adds a second reader, an OpenAI model
+through the Codex CLI. The plugin's reviewer and Codex then work at the same
+time, and neither sees what the other found. The session checks the findings of both, and
+`review.md` records them as one review, each finding with who found it.
+The verdict counts a finding of either reader. The flag is your consent to
+send the project's files to OpenAI, as typing `/banzai:gpt-review` is, and
+it needs Codex in the same way: when Codex is missing or not logged in,
+the command stops before either reader starts. Without the flag a review
+starts no Codex.
+
+## `/banzai:gpt-review`
 
 The reviewer of `/banzai:review` runs on your session's model, usually the
 one that wrote the work. `/banzai:gpt-review [work]` asks a model of
@@ -78,17 +144,10 @@ for a finished change or for a plan.
 Type it after `/banzai:review` and before the fixes, and where you can in
 a session that did not build the work.
 
-To have both readers at once, type `/banzai:review <work> --with-gpt`. The
-plugin's reviewer and Codex then work at the same time, and neither sees
-what the other found. The session checks the findings of both, and
-`review.md` records them as one review, each finding with who found it.
-The verdict counts a finding of either reader. The flag is your consent to
-send the project's files to OpenAI, as typing `/banzai:gpt-review` is, and
-it needs Codex in the same way: when Codex is missing or not logged in,
-the command stops before either reader starts. Without the flag a review
-starts no Codex.
+To have both readers in one review, see `--with-gpt` under
+[`/banzai:review`](#banzaireview).
 
-## Large work
+## `/banzai:epic`
 
 `/banzai:epic` keeps track of work that is too large for one plan. The work
 is split into stages and packages, and each package is then built with its
@@ -105,25 +164,9 @@ file.
 | `record <entry>`  | Records a started or finished package, a question or a decision.     |
 | `gate <N>`        | Lists what a stage's gate still waits for; you decide if it passed.  |
 
-## When a work is finished
+## Behind the commands
 
-A finished work stays in `documentation/work/`: it is the record of what
-was asked, built and checked. No command archives or removes one. When the
-directory gets long, delete the works you no longer need: what you
-committed stays in Git's history. Two things are worth keeping: the
-decision records in `documentation/decisions/`, which later work is planned
-and checked against, and the works of an epic that is still running, which
-its tracker links to.
-
-## The reviewer
-
-The reviewer is a subagent with fresh context. It gets the files and the
-commands that show the change, not the author's account of it. It has no
-file-writing tool and is told to change nothing. Every finding is checked
-again before `review.md` is written, and one that cannot be confirmed is
-dropped.
-
-## How the approval works
+### How the approval works
 
 Planned work waits for your approval before the code. It is one click in a
 question that quotes the plan:
@@ -144,11 +187,21 @@ The rule that no source changes before the approval is an instruction to the
 model, not a lock. In 30 headless test sessions on Opus 5.6 it was never
 broken, 25 of them on a very small project, and nine short test cases each on
 Sonnet 5.6 and Fable 5.2 did not break it either. A headless session has no
-question dialog, so these runs did not include the click. When you want a lock, use what
-Claude Code has: start in plan mode, or add a permission rule that asks
-before `Edit`. Your pull request stays the second gate.
+question dialog, so these runs did not include the click. When you want a
+lock, use what Claude Code has: start in plan mode, or add a permission rule
+that asks before `Edit`. Your pull request stays the second gate.
 
-## How it works
+### When a work is finished
+
+A finished work stays in `documentation/work/`: it is the record of what
+was asked, built and checked. No command archives or removes one. When the
+directory gets long, delete the works you no longer need: what you
+committed stays in Git's history. Two things are worth keeping: the
+decision records in `documentation/decisions/`, which later work is planned
+and checked against, and the works of an epic that is still running, which
+its tracker links to.
+
+### How the plugin is built
 
 Banzai runs no agent loop and no code of its own. It is built from two of
 Claude Code's extension points: skills and a subagent.
