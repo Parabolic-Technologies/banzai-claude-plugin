@@ -66,8 +66,9 @@ code, and a new session continues a work from them.
   the command allows it, and run your project's own checks and Git.
   `/banzai:setup` enables the plugin and names its marketplace in
   `.claude/settings.json`, creates the two documentation directories and asks
-  before it writes anything into your `CLAUDE.md` or `AGENTS.md`. It installs
-  nothing.
+  before it writes anything into your `CLAUDE.md` or `AGENTS.md`, or adds
+  deny rules for secret files such as `.env` to `.claude/settings.json`. It
+  installs nothing.
 - **The reviewer agent** reads the project and runs its local checks. Its
   tools are `Read`, `Grep`, `Glob` and `Bash`, with no file-writing tool,
   and it calls no external or deployed system unless you allow a live
@@ -92,6 +93,11 @@ The commands are instructions to the model, not a lock: nothing technical
 stops a source change before you approve the plan. Plan approvals, checks and
 reviews are no guarantee that a change is correct. Read the diff before you
 commit.
+
+The deny rules that `/banzai:setup` offers for secret files cover Claude's
+file tools and the shell commands Claude Code recognizes, such as `cat`. A
+script that opens the file itself, or `grep -r` over its directory, still
+reads it.
 
 ## More
 

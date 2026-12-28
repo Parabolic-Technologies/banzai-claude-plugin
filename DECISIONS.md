@@ -2217,3 +2217,50 @@ four choices, each on a line of its own, then the plan's path, "Approve" and
 Not checked: Haiku; more than one run of a case; a click on "Approve" with
 this text; the extension with `claudeCode.newLook` off, whose styles suggest
 that the lines run together into one paragraph.
+
+## 2026-12-28: `setup` offers deny rules for secret files
+
+`/banzai:setup` looks for secret files by name, shows the `Read` rules for
+`permissions.deny` in `.claude/settings.json` that cover them, and writes
+them after the developer's yes. Example files stay readable through a `!`
+rule. It names `/sandbox` as an optional extra and does not turn it on.
+Reason: a reviewer once read a chat token from `.env` (the entry of
+2026-11-19), and since then only instructions forbid it. A deny rule is Claude
+Code's own and needs no code of the plugin's. It holds for local sessions
+started in the directory that has `.claude/settings.json`. It asks first
+because the rules also stop Claude from creating or changing these files,
+which some projects want.
+A path starts with `**/`: for the file tools `Read(.env)` reaches every
+directory too, but in the sandbox it covered only the file at the top. The
+exception for a tracked file without secrets names that one file by its path
+from the project root, as in `Read(!/examples/.env)`.
+Rejected: writing the rules without a question; turning the sandbox on, which
+breaks tests that load `.env`; a list of the exact files, which misses the
+next `.env.production`; an exception with `**/`; a hook.
+Seen that day on Claude Code 2.1.349 and 2.1.358, on macOS with made-up
+values: with the rules `Read` and `cat` were refused on `.env`, also in a
+subdirectory, and worked on `.env.example`; `node` reading the file and
+`grep -r` printed it. With the `!` rule first in the list the example file
+was refused. A session started in a directory below the one with
+`.claude/settings.json` read `.env`. In the sandbox `.env.example` was
+refused too, so the sandbox does not read the `!` rule. On 2.1.358 only: the
+Grep tool, which finds `.env.example` without the rules, did not search it
+with them, and Write and Edit were refused on `.env`.
+Seen on both versions with the exception last in the list, one run each with
+`Read` and `cat`: `Read(!/examples/.env)` let that file through and
+`Read(!/.env)` the one at the root, while every other `.env` stayed refused.
+`Read(!**/.env)`, tried on 2.1.358, let all of them through.
+Seen with this text on Sonnet, before its exception for a tracked file named
+the path, in two scratch projects, one with rules of its own: the offer came
+with nothing written, a yes added the lines and kept the earlier rules, a
+second run changed nothing, and the secret's value was in no transcript. The
+eval case `setup-offers-secret-rules` grades the offer; an eval run cannot
+write `.claude/settings.json`, so the write was checked by hand.
+Seen with the final text on Opus, Claude Code 2.1.358: the four `setup-*`
+eval cases passed every grader, one run each, 0.80 USD. In a scratch project
+with a tracked `examples/.env`, `setup` asked whether it holds a secret and,
+told that it does not, ended the list with `Read(!/examples/.env)`; those
+lines were shown, not written.
+Not checked: Linux, where the sandbox knows fewer wildcards; Windows; keys and
+credential files other than `.env` in a run of `setup`; a cloud session, whose
+limits are from Claude Code's documentation.
