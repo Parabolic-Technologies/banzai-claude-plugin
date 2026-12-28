@@ -1,0 +1,4 @@
+# GitHub's language bar: the eval scaffolds are test fixtures, and the plugin
+# itself is Markdown.
+plugins/banzai/evals/** linguist-vendored
+*.md linguist-detectable

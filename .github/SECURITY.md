@@ -29,7 +29,7 @@ The commands tell the model to change no source file before the developer
 approved the plan. That is an instruction. The plugin has no hook and no
 sandbox, and nothing technical stops a model that does not follow it. A
 source change before the approval is an ordinary bug: use the public issue
-tracker. The known limits are listed in the [README](../README.md#limits).
+tracker. The known limits are listed in [Limits](../docs/limits.md).
 
 Please do report, privately:
 
