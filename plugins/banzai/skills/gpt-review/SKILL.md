@@ -87,13 +87,13 @@ the project and for the names of the files Git ignores:
 ```bash
 git -c core.quotePath=false ls-files -oi --exclude-standard --directory |
   sed 's|/$||; s|.*/||' | sort -u > "$dir/ignored.txt"
+# Now take out the names of installed dependencies and build output.
 grep -noFf "$dir/ignored.txt" "$dir/log.txt"
 ```
 
-First take the names of installed dependencies and build output out of
-`ignored.txt`: they do not count. The names stand without their directory,
-because a command run in a subdirectory shows no more than that. Never print
-the whole line of a hit: it may hold the secret. Go from the hit's line
+Installed dependencies and build output do not count. The names stand
+without their directory, because a command run in a subdirectory shows no
+more than that. Never print the whole line of a hit: it may hold the secret. Go from the hit's line
 number up to the nearest `exec` and read the command there, not its output.
 A hit is a read only when that command opened the file, or was a search that
 printed a line of it: `grep -noE '<name>:[0-9]+:'` shows that without the
