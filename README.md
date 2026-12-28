@@ -178,6 +178,11 @@ add the marketplace `Parabolic-Technologies/banzai-claude-plugin` and turn
 the plugin on. An account's plugins belong to one organization, so do it in
 the one you work in. Sessions you start after that load it.
 
+A cloud thread of a project does not apply the permission rules in a
+repository's `.claude/settings.json`, and neither does a cloud session with
+several repositories. The rules `setup` offers for secret files, or a rule
+that asks before `Edit`, hold nothing there.
+
 In a thread of a Claude Code project, a command sent as a message may arrive
 as plain text and not start. That case has not been checked.
 
@@ -189,7 +194,11 @@ as plain text and not start. That case has not been checked.
 - creates `documentation/decisions/` and `documentation/work/`;
 - offers to record the project's build, test, lint and format commands and a
   size limit for source and test files in your `CLAUDE.md`, or in your
-  `AGENTS.md` when there is no `CLAUDE.md`, and asks before it writes them.
+  `AGENTS.md` when there is no `CLAUDE.md`, and asks before it writes them;
+- offers `Read` deny rules for the secret files it finds by name, such as
+  `.env`, and asks before it adds them to `.claude/settings.json`. Example
+  files such as `.env.example` stay readable. See [Limits](#limits) for what
+  these rules do not stop.
 
 It also gives advice and writes nothing for it: a linter when the project
 has none, the configuration lines that limit the size of a file and the
@@ -361,6 +370,17 @@ directory and its line in `.gitignore`.
   files under its own permission rules.
 - Plan approvals, checks and reviews are no guarantee that a change is
   correct. Read the diff before you commit.
+- The deny rules that `setup` offers for secret files are Claude Code's
+  [permission rules](https://code.claude.com/docs/en/permissions). They cover
+  Claude's file tools and the shell commands it recognizes, such as `cat`. A
+  script that opens the file itself, or `grep -r` over its directory, still
+  reads it. They apply when you start Claude Code in the directory that holds
+  `.claude/settings.json`, not in one below it, and not in every cloud
+  session (see [In the cloud](#in-the-cloud)). They do not reach Codex.
+- Claude Code's sandbox (`/sandbox`) holds those rules for shell commands
+  too, so tests that load `.env` can fail in it, and shell commands cannot
+  read `.env.example` either. Anthropic says it
+  [is not a security boundary](https://code.claude.com/docs/en/sandboxing).
 - `/banzai:gpt-review` and `/banzai:review --with-gpt` send the files that
   Codex reads to OpenAI. No other part of the plugin starts Codex.
 

@@ -68,6 +68,49 @@ be one that `CLAUDE.md` loads, such as `AGENTS.md`. Never create a
 only while the project has no `CLAUDE.md`. When the project has neither
 file, create `CLAUDE.md`.
 
+## Secret files
+
+Claude Code can refuse to read a file that a `Read` rule under
+`permissions.deny` in `.claude/settings.json` names. Offer such rules for
+the project's secret files.
+
+Look for the files by name only, and never open one or search in it: `.env`
+files, private keys and files of credentials, at any depth, also those that
+Git ignores, and the names of such files in `.gitignore`. Leave out
+directories of dependencies and build output. When you find none, offer
+nothing here.
+
+Show the developer the exact lines and ask before you write them. Fit them
+to what you found; for `.env` files they are:
+
+```json
+"permissions": {
+  "deny": [
+    "Read(**/.env)",
+    "Read(**/.env.*)",
+    "Read(!**/.env.example)"
+  ]
+}
+```
+
+- Write a path to deny with `**/` in front, so that the rule reaches every
+  directory.
+- An example file (`.env.example`, `.env.sample`, `.env.template`) stays
+  readable: when a rule matches it, a rule with `!` narrows that rule and
+  comes after it in the list.
+- A file that Git tracks may be one Claude has to read. Name it in the
+  question and ask whether it holds a secret. When it does not, let that one
+  file through with a `!` rule at the end of the list that gives its path
+  from the project root, such as `Read(!/examples/.env)`. Never write
+  `Read(!**/.env)`: it makes every `.env` readable.
+- Keep every rule that is there, and add yours at the end of the list. Leave
+  out a rule when one in the file already covers the same files, also in
+  another spelling such as `Read(./.env)` for a file at the root.
+
+Say with the lines what they do not do: a script that opens the file itself
+or a `grep -r` over its directory still reads it. Say too that Claude's file
+tools can then neither create nor change these files.
+
 ## Linter
 
 When the project has no linter (no lint command, no linter configuration
@@ -113,7 +156,12 @@ starts with `/banzai:feature`.
 ## Report
 
 List what you created, what you changed and what was already in place. Name
-any fact that is still missing from the instructions file. Say that the
+any fact that is still missing from the instructions file. When you offered
+rules for secret files and have no answer, show their lines again as not
+written. With such rules in place or offered, name Claude Code's `/sandbox`
+as an optional extra that holds them for shell commands too, and say that
+tests which load `.env` can then fail and that it does not read the `!`
+rules. Do not turn it on. Say that the
 settings make the marketplace known but install nothing: each teammate opens
 the project in Claude Code once, trusts the folder, and then runs
 `claude plugin install banzai@parabolic-plugins --scope project`. Then name the
