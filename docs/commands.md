@@ -23,7 +23,7 @@ under `documentation/work/`, such as `261118-greet-upper-case`.
 the plugin in `.claude/settings.json`, creates `documentation/decisions/` and
 `documentation/work/`, and asks before it writes the project's commands into
 your `CLAUDE.md` or `AGENTS.md` or adds deny rules for secret files.
-[What `setup` does](install.md#what-setup-does) has the full list.
+[Set up a project](install.md#set-up-a-project) has the full list.
 
 ## `/banzai:fix`
 
