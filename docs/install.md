@@ -58,7 +58,7 @@ as plain text and not start. That case has not been checked.
   `AGENTS.md` when there is no `CLAUDE.md`, and asks before it writes them;
 - offers `Read` deny rules for the secret files it finds by name, such as
   `.env`, and asks before it adds them to `.claude/settings.json`. Example
-  files such as `.env.example` stay readable. See [Limits](../README.md#limits) for what
+  files such as `.env.example` stay readable. See [Limits](limits.md) for what
   these rules do not stop.
 
 It also gives advice and writes nothing for it: a linter when the project

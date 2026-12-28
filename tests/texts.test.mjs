@@ -10,7 +10,7 @@ const COMMANDS = ['epic', 'feature', 'fix', 'gpt-review', 'plan', 'review', 'set
 const READMES = ['README.md', 'plugins/banzai/README.md'];
 // The pages that repeat the install commands and the oldest version.
 const INSTALL_PAGES = [...READMES, 'docs/install.md'];
-const PAGES = ['README.md', 'docs/commands.md', 'docs/install.md'];
+const PAGES = ['README.md', 'docs/commands.md', 'docs/install.md', 'docs/limits.md', '.github/SECURITY.md'];
 
 const read = (rel) => fs.readFileSync(new URL(rel, ROOT), 'utf8');
 const skill = (name) => read(`plugins/banzai/skills/${name}/SKILL.md`);

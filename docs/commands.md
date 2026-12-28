@@ -6,10 +6,6 @@ each command does, step by step, and how the approval of a plan works.
 You type every command yourself. The model can start one only when your
 message names it with its slash.
 
-Which command to type for a task, and what happens after it:
-
-[![How to work with Banzai. Four routes by task: /banzai:fix for a small, clear change; /banzai:feature for a clear request worth a plan; /banzai:plan first when the request is still vague; /banzai:epic when it is too large for one plan. Planned work moves from request to plan, your approval, build and an independent review. The documents stay in your repository.](../assets/ways-of-working.svg)](../assets/ways-of-working.svg)
-
 ## Human in the loop: `/banzai:feature`
 
 1. You type `/banzai:feature` and say what to build.
