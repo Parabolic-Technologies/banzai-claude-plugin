@@ -5,6 +5,28 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 or to the document layout is a breaking change. When an update asks something
 of you, its section opens with "Action needed".
 
+## 2.0.2 - 2026-12-28
+
+### Action needed
+
+- Once in a project that is already set up: run `/banzai:setup` again if you
+  want the deny rules for secret files, and answer yes to its question.
+  Until then the project's settings stay as they are.
+
+### Added
+
+- `/banzai:setup` finds secret files such as `.env` by name, without opening
+  them, and offers `Read` deny rules for them. It adds the rules to
+  `.claude/settings.json` after your yes and keeps the rules that are there.
+  Example files such as `.env.example` stay readable.
+- With the rules, Claude's file tools and the shell commands that Claude
+  Code recognizes, such as `cat`, cannot read these files, and the file
+  tools cannot create or change them. A script that opens a file itself, or
+  `grep -r` over its directory, still reads it.
+- The README says where the rules do not apply: a session started below the
+  directory that holds `.claude/settings.json`, some cloud sessions, and
+  Codex.
+
 ## 2.0.1 - 2026-12-28
 
 ### Action needed
