@@ -101,8 +101,9 @@ Claude Code's sandbox cover and where an approval ends.
 - [The commands in detail](docs/commands.md)
 - [Install and set up](docs/install.md)
 - [Limits](docs/limits.md)
-- [DECISIONS.md](DECISIONS.md): the reason for each design choice and what was
-  rejected
+- [DECISIONS.md](DECISIONS.md): a dated log of the design choices, oldest
+  first, each with its reason and what was rejected. Early entries describe
+  parts that were removed since.
 - [Changelog](CHANGELOG.md)
 
 ## Community
