@@ -37,7 +37,7 @@ piece of work:
 /banzai:feature let the greet CLI print the greeting in upper case
 ```
 
-This needs Claude Code 2.1.327 or later and a project in Git.
+This needs Claude Code 2.1.349 or later and a project in Git.
 [Install](#install) covers an install for all your projects, what `setup`
 writes and the steps for a team.
 
@@ -92,13 +92,16 @@ reply and ends its turn; your next message approves the plan or changes it.
 Your approval is written down in the work's `report.md`: the date, your name
 from Git, your words and the Git hash of each file you approved. So it holds
 in a new session, on another machine or in a cloud session, as long as those
-files are committed and stay the same.
+files are committed and stay the same. When a commit hook or your editor
+formats Markdown, add `documentation/` to the formatter's ignore file: a
+reformatted plan has to be approved again.
 
 The rule that no source changes before the approval is an instruction to the
 model, not a lock. In 30 test sessions on Opus 5.6 it was never broken, 25
-of them on a very small project; other models were not tested. When you want
-a lock, use what Claude Code has: start in plan mode, or add a permission
-rule that asks before `Edit`. Your pull request stays the second gate.
+of them on a very small project, and nine short test cases each on Sonnet
+5.6 and Fable 5.2 did not break it either. When you want a lock, use what
+Claude Code has: start in plan mode, or add a permission rule that asks
+before `Edit`. Your pull request stays the second gate.
 
 ## What a piece of work leaves behind
 
@@ -143,13 +146,15 @@ and the steps for a team.
 
 ### Requirements
 
-- Claude Code 2.1.327 or later.
+- Claude Code 2.1.349 or later.
 - Git, and a project in Git.
 - For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
   Codex CLI on your `PATH`, logged in with `codex login`. No other command
   uses it.
 
-Banzai was built and checked in the terminal client on macOS. The IDE
+Banzai was built and checked in the terminal client on macOS. In the VS Code
+extension only the question that asks for your approval was checked, with the
+extension's new look on: it shows the plan's lines in full. Other IDE
 extensions and Windows have not been checked.
 
 ### For all your projects

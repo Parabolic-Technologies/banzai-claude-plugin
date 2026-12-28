@@ -55,7 +55,7 @@ code, and a new session continues a work from them.
 
 ## Requirements
 
-- Claude Code 2.1.327 or later.
+- Claude Code 2.1.349 or later.
 - A project in Git.
 - For `/banzai:gpt-review` and `/banzai:review --with-gpt` only: OpenAI's
   Codex CLI on your `PATH`, logged in with `codex login`.

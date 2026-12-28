@@ -15,6 +15,7 @@ Decisions: [0007 Title](../../decisions/0007-title.md)
 ## For approval
 
 <What will be built, in one line.>
+
 - <A choice you made that the developer did not make.>
 - <Amends 0007: what its sentence says now.>
 
@@ -54,12 +55,12 @@ scripts. Name the source.>
 The approval question shows the developer exactly the lines of "For approval",
 so write them for a reader who sees nothing else. A plan has exactly one such
 section, and it holds one to five lines of at most 72 characters each, because
-a dialog folds a longer text. Put related choices on one line when there are
-more than four, and write "No choices of my own." when there are none. When
-they still do not fit, name the choices that would cost the most to change,
-and make the last line say where the documents list every one, such as `- All
-my choices: the lines tagged (default) in requirements.md.` Put what matters
-most in the first line.
+a dialog folds a longer text; the blank line does not count. Put related
+choices on one line when there are more than four, and write "No choices of
+my own." when there are none. When they still do not fit, name the choices
+that would cost the most to change, and make the last line say where the
+documents list every one, such as `- All my choices: the lines tagged
+(default) in requirements.md.` Put what matters most in the first line.
 
 When you change a plan the developer approved before, put a line first that
 says what changed since that approval, such as `Changed: retries are capped

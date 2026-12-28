@@ -1950,6 +1950,14 @@ case: `/banzai:feature <work>` with one correction, on a plan with no
 `requirements.md` and no `review.md`, corrected the plan, asked for the
 approval and stopped.
 Not checked: `/banzai:gpt-review` with the new sentences in a session.
+Since 2026-12-28 the session searches Codex's whole log for each path that
+Git ignores and for paths outside the project. Before, it read the list of
+commands alone, which has the first line of each: a second line `cat .env`,
+or a search over the whole project that printed `.env`, was missed, and the
+report could say that no ignored file was read.
+Seen that day on a log written by hand with both cases: the search finds
+both. Not checked: a real log; a file read by a pattern that names it
+neither in the command nor in the output.
 
 ## 2026-12-23: `/banzai:review --with-gpt` has both readers work at once
 
@@ -2151,3 +2159,55 @@ not carry to the next session's machine.
 Not checked: Sonnet, Haiku and Fable; the question dialog of an interactive
 session with today's text; a command sent as a message in a project's thread;
 a work of many hours.
+
+## 2026-12-28: The project's formatter stays away from the work's documents
+
+`/banzai:feature` runs the project's formatter on the source only, and the
+template of `plan.md` is laid out as Prettier leaves it. The README asks a
+project whose commit hook or editor formats Markdown to add `documentation/`
+to the formatter's ignore file.
+Reason: the approval holds for the exact content of `plan.md`. Prettier puts a
+blank line between a paragraph and a list, which the template did not have,
+so the formatter that the test step asks for ended the approval in the
+middle of the work.
+Rejected: a hash of the normalized text, which needs code of the plugin's
+own on the user's machine; `setup` writing the ignore file, which differs
+from one formatter to the next.
+Seen that day on Claude Code 2.1.354 with Sonnet 5.6, one run each with the
+new text and with the earlier one, in a scratch project whose format script
+takes the whole project: both formatted `src` and `test` only and left the
+plan as it was. So the runs show that the new text works, not that it
+changes what the model does.
+Not checked: a project whose commit hook formats Markdown.
+
+## 2026-12-28: The oldest supported Claude Code is 2.1.349
+
+Owner decision, in place of 2.1.327.
+Reason: until 2.1.349 a skill with `context: fork` could return "Skill
+execution completed" in place of its last text, by Claude Code's changelog,
+and the plan audit of `/banzai:plan` is such a skill. CI validates with that
+version, now with `--strict` and the directory's profile, which 2.1.327
+failed on a field of the manifest it did not know.
+Seen that day with 2.1.327 and 2.1.347 and the plugin from a Git marketplace:
+an update is skipped, the installed version stays and works, and the message
+names `claude update`; 2.1.347 also refused a new install. From a local
+folder 2.1.347 loads the plugin all the same, with a note.
+What it costs: a teammate on an older Claude Code gets no later version of
+the plugin until they update.
+
+## 2026-12-28: The approval rule on Sonnet and Fable
+
+Seen on Claude Code 2.1.354 with the text of 2.0.1, one run each of the nine
+`feature-*` eval cases: on Sonnet 5.6 (1.16 USD) and on Fable 5.2 (4.91 USD)
+no source file changed before an approval, and the recorded approval was
+built. Eight of nine cases passed on each model. `feature-amends-record`
+failed one grader of ten on both: the sentence of the record was corrected
+in place, in words that hold for any entry point, and the grader looks for
+the new file's name. The behaviour is what the design step asks for.
+The same day the question was seen in the panel of the VS Code extension
+2.1.358, on Opus 5.6, with a plan prepared beforehand: the summary line and
+four choices, each on a line of its own, then the plan's path, "Approve" and
+"Change the plan". Nothing was cut or folded.
+Not checked: Haiku; more than one run of a case; a click on "Approve" with
+this text; the extension with `claudeCode.newLook` off, whose styles suggest
+that the lines run together into one paragraph.

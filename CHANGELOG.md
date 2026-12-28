@@ -5,6 +5,34 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 or to the document layout is a breaking change. When an update asks something
 of you, its section opens with "Action needed".
 
+## 2.0.1 - 2026-12-28
+
+### Action needed
+
+- On each machine: update Claude Code to 2.1.349 or later with
+  `claude update`. An older one keeps the version of the plugin it has and
+  refuses a new install. It can also end the plan audit of `/banzai:plan`
+  without its findings.
+- Once in a project whose commit hook or editor formats Markdown: add
+  `documentation/` to the formatter's ignore file. Until then a formatter can
+  change an approved `plan.md`, and `/banzai:feature` asks for the approval
+  again.
+
+### Changed
+
+- The oldest supported Claude Code is 2.1.349; it was 2.1.327.
+- `/banzai:review` of paths or of a Git range names the checks that need a
+  work's documents under "Not checked".
+
+### Fixed
+
+- `/banzai:feature` keeps the project's formatter away from
+  `documentation/`, and a new `plan.md` is laid out the way Prettier leaves
+  it. A formatter's run used to end the approval in the middle of the work.
+- `/banzai:gpt-review` and `/banzai:review --with-gpt` search Codex's whole
+  log for the files Git ignores. They could say that none was read when a
+  search or a later line of a command had read one.
+
 ## 2.0.0 - 2026-12-25
 
 ### Action needed

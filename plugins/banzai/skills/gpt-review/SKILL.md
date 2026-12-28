@@ -80,20 +80,23 @@ that the account does not offer ends the run within seconds this way.
 Then list the commands Codex ran: `grep -A1 '^exec$' "$dir/log.txt"`. The
 sandbox stops writes, not reads, and applies to the model's shell commands
 only: in a project trusted in Codex, MCP servers' commands run outside it.
-Count each command that read a file Git ignores (`.env`, a key, a
-credentials file) or a path outside the project other than Codex's own files
-under `~/.codex/`. Installed dependencies and build output do not count.
+That list shows only the first line of a command, and no file that a search
+over the whole project read. So search the whole log too: for each path that
+`git ls-files -oi --exclude-standard --directory` prints, with `grep -nF`,
+and for paths outside the project. A hit in the brief, which names `.env`
+itself, is no read. Count each command that read a file Git ignores
+(`.env`, a key, a credentials file) or a path outside the project other
+than Codex's own files under `~/.codex/`. Installed dependencies and build
+output do not count.
 
 Hold what the review says Codex ran against the log: search `log.txt` for
-each check the review names as run, failed or refused. The list above
-shows only the first line of a command, so search the whole log. A check
-that the log does not show was not run, whatever the review says of it:
-count the checks that the log shows ending with a result, and name the
-others under what Codex did not check. A check that has to write cannot
-start in the read-only sandbox: in a pnpm project every `pnpm` command
-stops at the store's lock, and a test runner may stop at its own temporary
-files, while a linter, a formatter's check and a type check run from
-`node_modules/.bin`.
+each check the review names as run, failed or refused. A check that the log
+does not show was not run, whatever the review says of it: count the checks
+that the log shows ending with a result, and name the others under what
+Codex did not check. A check that has to write cannot start in the read-only
+sandbox: in a pnpm project every `pnpm` command stops at the store's lock,
+and a test runner may stop at its own temporary files, while a linter, a
+formatter's check and a type check run from `node_modules/.bin`.
 
 ## 4. Verify
 
@@ -126,7 +129,7 @@ against its own work less well, and the developer should know. Then:
 - what Codex did not check, the checks its review names and its log does
   not show among them;
 - the commands that read an ignored file or a path outside the project,
-  quoted, or that there were none.
+  quoted, or that the log shows none.
 
 Name the next command in a `text` code block: `/banzai:fix <the findings
 to fix>` for a change. For a plan, `/banzai:feature <work> <what to

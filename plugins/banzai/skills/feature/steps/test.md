@@ -31,7 +31,10 @@ check that once by breaking the code and watching it fail.
 ## Final verification
 
 1. Run the formatter when the project has one, then the linter and the type
-   check.
+   check. Keep the formatter away from `documentation/`: a reformatted
+   `plan.md` ends its approval. When its command takes the whole project
+   and the project does not already exclude that directory, run the
+   formatter on the files you changed instead.
 2. Run the whole test suite once, with the commands from the plan's
    "Verification" section.
 3. Go through the requirements and the acceptance items one by one and name
