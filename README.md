@@ -183,8 +183,12 @@ repository's `.claude/settings.json`, and neither does a cloud session with
 several repositories. The rules `setup` offers for secret files, or a rule
 that asks before `Edit`, hold nothing there.
 
-In a thread of a Claude Code project, a command sent as a message may arrive
-as plain text and not start. That case has not been checked.
+### In a thread of a Claude Code project
+
+A command sent as a message in a project's thread arrives as plain text and
+does not start by itself. In two threads on a Mac with the plugin installed,
+seen on 2026-12-28 with `/banzai:review --with-gpt`, Claude read the command's
+`SKILL.md` and followed it. The other commands have not been checked there.
 
 ### What `setup` does
 
