@@ -92,8 +92,8 @@ should move.
 
 1. Fork the repository and create a focused branch from the default branch.
 2. Add or change an eval case when a command's behavior changes. Change the
-   README and `DECISIONS.md` in the same pull request when the behavior they
-   describe changes.
+   README, `docs/` and `DECISIONS.md` in the same pull request when the
+   behavior they describe changes.
 3. Run the tests and both validations above and report their results; CI
    runs the same checks on Linux. Say what you did not check, for example a
    client or a model you could not run.
