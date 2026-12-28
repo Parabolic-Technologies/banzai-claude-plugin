@@ -30,8 +30,8 @@ of you, its section opens with "Action needed".
   `documentation/`, and a new `plan.md` is laid out the way Prettier leaves
   it. A formatter's run used to end the approval in the middle of the work.
 - `/banzai:gpt-review` and `/banzai:review --with-gpt` search Codex's whole
-  log for the files Git ignores. They could say that none was read when a
-  search or a later line of a command had read one.
+  log for the names of the files Git ignores. They could say that none was
+  read when a search or a later line of a command had read one.
 
 ## 2.0.0 - 2026-12-25
 

@@ -41,11 +41,11 @@ npm run lint
 ```
 
 ```bash
-claude plugin validate .
+claude plugin validate . --strict
 ```
 
 ```bash
-claude plugin validate plugins/banzai
+claude plugin validate plugins/banzai --strict --profile directory
 ```
 
 ```bash

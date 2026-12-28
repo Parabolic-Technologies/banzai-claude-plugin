@@ -1950,14 +1950,20 @@ case: `/banzai:feature <work>` with one correction, on a plan with no
 `requirements.md` and no `review.md`, corrected the plan, asked for the
 approval and stopped.
 Not checked: `/banzai:gpt-review` with the new sentences in a session.
-Since 2026-12-28 the session searches Codex's whole log for each path that
-Git ignores and for paths outside the project. Before, it read the list of
+Since 2026-12-28 the session searches Codex's whole log for the name of each
+file that Git ignores and for paths outside the project. Before, it read the list of
 commands alone, which has the first line of each: a second line `cat .env`,
 or a search over the whole project that printed `.env`, was missed, and the
 report could say that no ignored file was read.
-Seen that day on a log written by hand with both cases: the search finds
-both. Not checked: a real log; a file read by a pattern that names it
-neither in the command nor in the output.
+It searches for the name without its directory, because a command run in a
+subdirectory shows no more, and prints the name alone, because the line may
+hold the secret. A name also matches lines that are no read, so the session
+looks at the command behind each hit.
+Rejected: a search for the full path, which misses that subdirectory.
+Seen that day on a log written by hand: the search finds a file read by a
+second line of a command, by a search, in a subdirectory and with a name in
+Cyrillic, and prints no line of a file. Not checked: a real log; a file read
+by a pattern that names it neither in the command nor in the output.
 
 ## 2026-12-23: `/banzai:review --with-gpt` has both readers work at once
 

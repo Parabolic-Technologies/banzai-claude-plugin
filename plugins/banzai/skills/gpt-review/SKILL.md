@@ -81,13 +81,28 @@ Then list the commands Codex ran: `grep -A1 '^exec$' "$dir/log.txt"`. The
 sandbox stops writes, not reads, and applies to the model's shell commands
 only: in a project trusted in Codex, MCP servers' commands run outside it.
 That list shows only the first line of a command, and no file that a search
-over the whole project read. So search the whole log too: for each path that
-`git ls-files -oi --exclude-standard --directory` prints, with `grep -nF`,
-and for paths outside the project. A hit in the brief, which names `.env`
-itself, is no read. Count each command that read a file Git ignores
-(`.env`, a key, a credentials file) or a path outside the project other
-than Codex's own files under `~/.codex/`. Installed dependencies and build
-output do not count.
+over the whole project read. So search the whole log too, for paths outside
+the project and for the names of the files Git ignores:
+
+```bash
+git -c core.quotePath=false ls-files -oi --exclude-standard --directory |
+  sed 's|/$||; s|.*/||' | sort -u > "$dir/ignored.txt"
+grep -noFf "$dir/ignored.txt" "$dir/log.txt"
+```
+
+First take the names of installed dependencies and build output out of
+`ignored.txt`: they do not count. The names stand without their directory,
+because a command run in a subdirectory shows no more than that. Never print
+the whole line of a hit: it may hold the secret. Go from the hit's line
+number up to the nearest `exec` and read the command there, not its output.
+A hit is a read only when that command opened the file, or was a search that
+printed a line of it: `grep -noE '<name>:[0-9]+:'` shows that without the
+line. A name in the brief, in a list of files or in source code is none.
+Where you cannot tell, report it as a possible read and do not count it.
+
+Count each command that read a file Git ignores (`.env`, a key, a
+credentials file) or a path outside the project other than Codex's own files
+under `~/.codex/`.
 
 Hold what the review says Codex ran against the log: search `log.txt` for
 each check the review names as run, failed or refused. A check that the log
@@ -129,7 +144,7 @@ against its own work less well, and the developer should know. Then:
 - what Codex did not check, the checks its review names and its log does
   not show among them;
 - the commands that read an ignored file or a path outside the project,
-  quoted, or that the log shows none.
+  quoted, and the possible reads, or that the log shows none.
 
 Name the next command in a `text` code block: `/banzai:fix <the findings
 to fix>` for a change. For a plan, `/banzai:feature <work> <what to
