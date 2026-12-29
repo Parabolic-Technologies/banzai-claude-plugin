@@ -1,4 +1,4 @@
-// The skills, the manifests and the READMEs state some facts in more than
+// The skills, the manifests, the READMEs and docs/ state some facts in more than
 // one place. These tests hold the copies equal, and hold the frontmatter that
 // decides who can start a skill and what the reviewer may use.
 import assert from 'node:assert/strict';
@@ -8,6 +8,9 @@ import { test } from 'node:test';
 const ROOT = new URL('../', import.meta.url);
 const COMMANDS = ['epic', 'feature', 'fix', 'gpt-review', 'plan', 'review', 'setup'];
 const READMES = ['README.md', 'plugins/banzai/README.md'];
+// The pages that repeat the install commands and the oldest version.
+const INSTALL_PAGES = [...READMES, 'docs/install.md'];
+const PAGES = ['README.md', 'docs/commands.md', 'docs/install.md', 'docs/limits.md', '.github/SECURITY.md'];
 
 const read = (rel) => fs.readFileSync(new URL(rel, ROOT), 'utf8');
 const skill = (name) => read(`plugins/banzai/skills/${name}/SKILL.md`);
@@ -38,13 +41,13 @@ test('a review starts the reviewer agent, which has no file-writing tool', () =>
   assert.deepEqual(agent.filter((line) => line.startsWith('tools:')), ['tools: Read, Grep, Glob, Bash']);
 });
 
-test('the manifests, setup and both READMEs name one install id', () => {
+test('the manifests, setup, both READMEs and the install page name one install id', () => {
   const id = 'banzai@parabolic-plugins';
   assert.equal(`${plugin.name}@${marketplace.name}`, id);
   assert.deepEqual(marketplace.plugins.map(({ name }) => name), [plugin.name]);
   // `setup` writes the id into a project's settings.
   assert.ok(skill('setup').includes(`enabledPlugins["${id}"]`), 'setup enables another id');
-  for (const [where, text] of [['setup', skill('setup')], ...READMES.map((name) => [name, read(name)])]) {
+  for (const [where, text] of [['setup', skill('setup')], ...INSTALL_PAGES.map((name) => [name, read(name)])]) {
     assert.ok(text.includes(`claude plugin install ${id}`), `${where} does not install ${id}`);
     for (const [command, named] of text.matchAll(/claude plugin [a-z]+ ([\w-]+@[\w-]+)/g)) {
       assert.equal(named, id, `${where}: ${command}`);
@@ -52,15 +55,28 @@ test('the manifests, setup and both READMEs name one install id', () => {
   }
 });
 
-test('the manifest, both READMEs and CI name one oldest supported Claude Code', () => {
+test('the manifest, both READMEs, the install page and CI name one oldest supported Claude Code', () => {
   const oldest = /^>=(\d+\.\d+\.\d+)$/.exec(plugin.engines['claude-code'])?.[1];
   assert.ok(oldest, 'plugin.json names no oldest version');
-  for (const name of READMES) {
+  for (const name of INSTALL_PAGES) {
     const named = [...read(name).matchAll(/Claude Code (\d+\.\d+\.\d+) or later/g)].map((match) => match[1]);
     assert.ok(named.length > 0, `${name} names no oldest version`);
     for (const version of named) assert.equal(version, oldest, name);
   }
   assert.ok(read('.github/workflows/ci.yml').includes(`@anthropic-ai/claude-code@${oldest}\n`), `CI does not install ${oldest}`);
+});
+
+test('a link from the README or docs/ leads to a file and a heading that exist', () => {
+  const anchors = (text) => [...text.matchAll(/^#+ (.*)$/gm)].map(([, title]) => title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-'));
+  for (const page of PAGES) {
+    const links = [...read(page).matchAll(/\]\(([^)]+)\)|href="([^"]+)"/g)].map((match) => match[1] ?? match[2]);
+    for (const link of links.filter((target) => !/^(https?|mailto):/.test(target))) {
+      const [path, anchor] = link.split('#');
+      const target = new URL(path, new URL(page, ROOT));
+      assert.ok(fs.existsSync(target), `${page} links to ${link}`);
+      if (anchor) assert.ok(anchors(fs.readFileSync(target, 'utf8')).includes(anchor), `${page} links to ${link}`);
+    }
+  }
 });
 
 test('the plugin carries the licence and the notice of the repository', () => {
