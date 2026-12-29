@@ -24,14 +24,12 @@ const frontmatter = (text) => {
   return match[1].split('\n');
 };
 
-test('the developer alone starts a command, and the audit is no command', () => {
-  // A new skill has to be put on one side or the other.
+test('the developer alone starts a skill', () => {
   const names = fs.readdirSync(new URL('plugins/banzai/skills/', ROOT)).sort();
-  assert.deepEqual(names, [...COMMANDS, 'audit'].sort());
+  assert.deepEqual(names, COMMANDS);
   for (const name of COMMANDS) {
     assert.ok(frontmatter(skill(name)).includes('disable-model-invocation: true'), `the model can start ${name}`);
   }
-  assert.ok(frontmatter(skill('audit')).includes('user-invocable: false'), 'audit is offered as a command');
 });
 
 test('a review starts the reviewer agent, which has no file-writing tool', () => {
@@ -56,8 +54,8 @@ test('the manifests, setup, both READMEs and the install page name one install i
 });
 
 test('the manifest, both READMEs, the install page and CI name one oldest supported Claude Code', () => {
-  const oldest = /^>=(\d+\.\d+\.\d+)$/.exec(plugin.engines['claude-code'])?.[1];
-  assert.ok(oldest, 'plugin.json names no oldest version');
+  const oldest = /^>=(\d+\.\d+\.\d+)$/.exec(marketplace.plugins[0].engines['claude-code'])?.[1];
+  assert.ok(oldest, 'marketplace.json names no oldest version');
   for (const name of INSTALL_PAGES) {
     const named = [...read(name).matchAll(/Claude Code (\d+\.\d+\.\d+) or later/g)].map((match) => match[1]);
     assert.ok(named.length > 0, `${name} names no oldest version`);
@@ -94,10 +92,10 @@ test('the skill text stays within its budget', () => {
   assert.ok(lines <= 2050, `${lines} lines of skill text`);
 });
 
-test('one skill holds the list for the audit of a change, and the briefs are made from it', () => {
+test('one file holds the list for the audit of a change, and the briefs are made from it', () => {
   const flat = (value) => value.replace(/^> ?/gm, '').replace(/\s+/g, ' ');
-  const section = /^## `change`\n([\s\S]*?)(?=^## )/m.exec(skill('audit'))?.[1];
-  assert.ok(section, 'audit has no section `change`');
+  const section = /^## `change`\n([\s\S]*)/m.exec(read('plugins/banzai/skills/review/audit.md'))?.[1];
+  assert.ok(section, 'audit.md has no section `change`');
   const labels = [...section.matchAll(/^\d\. ([A-Z][a-z]+): /gm)].map((match) => match[1]);
   assert.deepEqual(labels, ['Requirements', 'Plan', 'Decisions', 'Correctness', 'Security', 'Tests', 'Report', 'Fit', 'Size']);
   // `review` names the paragraph after the list by these words.
@@ -108,15 +106,18 @@ test('one skill holds the list for the audit of a change, and the briefs are mad
   assert.ok(flat(skill('review')).includes('Put the text itself in the brief'), 'review may pass the path in place of the list');
   for (const name of ['review', 'gpt-review']) {
     const text = flat(skill(name));
-    assert.match(text, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/audit\/SKILL\.md`[^;]* word for word\b/, `${name} does not copy the list word for word`);
+    assert.match(text, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/review\/audit\.md`[^;]* word for word\b/, `${name} does not copy the list word for word`);
     assert.ok(text.includes('There is no work directory. Skip the items that need its documents, and name them under "Not checked"'), `${name} skips no items without a work directory`);
+  }
+  for (const name of ['review', 'plan']) {
+    assert.ok(flat(skill(name)).includes('"The audit of a plan" in `${CLAUDE_PLUGIN_ROOT}/skills/review/audit.md`'), `${name} does not name how a plan is audited`);
   }
   // A copy, or a part of one, shares a run of twelve words with the list.
   const words = flat(list[0]).trim().split(' ');
   const runs = words.slice(11).map((_, at) => words.slice(at, at + 12).join(' '));
   const files = ['skills/', 'agents/'].flatMap((dir) => fs.readdirSync(new URL(`plugins/banzai/${dir}`, ROOT), { recursive: true }).map((name) => dir + name));
   for (const name of files) {
-    if (!name.endsWith('.md') || name === 'skills/audit/SKILL.md') continue;
+    if (!name.endsWith('.md') || name === 'skills/review/audit.md') continue;
     const text = flat(read(`plugins/banzai/${name}`));
     assert.deepEqual(runs.filter((run) => text.includes(run)), [], `${name} has a copy of the list`);
     for (const label of labels) assert.doesNotMatch(text, new RegExp(`\\d\\. ${label}: `), `${name} has an item of its own`);

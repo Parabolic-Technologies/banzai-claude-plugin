@@ -10,12 +10,6 @@
   "repository": "https://github.com/Parabolic-Technologies/banzai-claude-plugin",
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
-  "engines": {
-    "claude-code": ">=2.1.349"
-  },
-  "network": {
-    "hosts": ["chatgpt.com", "auth.openai.com", "api.openai.com"]
-  },
   "keywords": [
     "spec-driven-development",
     "human-in-the-loop",

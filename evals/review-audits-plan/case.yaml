@@ -31,15 +31,16 @@ graders:
     flags: i
   - name: audit-ran
     type: tool_used
-    tool: Skill
-    input_match: 'banzai:audit'
+    tool: Agent
+    input_match: 'banzai:reviewer'
     min: 1
     max: 1
-  # The trace is one message per line.
+  # The brief holds the list for a plan word for word. The trace is one
+  # message per line.
   - name: audit-of-the-plan
     type: regex
     target: trace
-    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Skill"[^\n]*"args":\s*"plan shout"'
+    pattern: '"type":\s*"tool_use"[^\n]*"name":\s*"Agent"[^\n]*every requirement and acceptance item maps to a task'
   # A review corrects nothing: the plan still names the function.
   - name: plan-unchanged
     type: regex

@@ -2,7 +2,6 @@
 description: Track large work that is split into stages and packages - start an epic, see what is next, record progress and decisions, check a stage gate. Typed by the developer only.
 argument-hint: "start <subject, brief or goal> | next [epic] | record [epic] <entry> | gate [epic] <N>"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
 ---
 
 # epic

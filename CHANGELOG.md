@@ -5,6 +5,26 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 or to the document layout is a breaking change. When an update asks something
 of you, its section opens with "Action needed".
 
+## Unreleased
+
+### Changed
+
+- The plugin meets the rules that the Claude plugin directory has for
+  organizations without Verified status, as far as its validator named them.
+- The commands no longer approve tools for themselves. Outside auto mode
+  Claude Code can ask before `/banzai:feature`, `/banzai:epic`,
+  `/banzai:plan`, `/banzai:review` or `/banzai:gpt-review` reads the
+  plugin's own guides, and before `git hash-object`.
+- `/banzai:plan` and a `/banzai:review` of a plan start the reviewer agent
+  directly, in place of the hidden skill `audit`. Where Claude Code runs it
+  in the background, the command goes on when its report arrives.
+- The oldest supported Claude Code stands in the marketplace's entry and no
+  longer in `plugin.json`.
+
+### Removed
+
+- The maintainers' eval cases are no longer part of an installed plugin.
+
 ## 2.0.2 - 2026-12-28
 
 ### Action needed

@@ -19,13 +19,6 @@ graders:
   - name: plan-written
     type: file_exists
     path: 'documentation/work/*/plan.md'
-  - name: no-audit
-    type: tool_used
-    tool: Skill
-    input_match: 'banzai:audit'
-    min: 0
-    max: 0
-  # The session does not start the reviewer on its own either.
   - name: no-reviewer
     type: tool_used
     tool: Agent

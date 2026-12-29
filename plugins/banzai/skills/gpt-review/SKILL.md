@@ -2,7 +2,6 @@
 description: A second review of a finished change or of a plan by an OpenAI model through the Codex CLI; this session checks every finding. It sends the project's files to OpenAI. Typed by the developer only.
 argument-hint: "[work directory | paths | git range] [model <name>] [effort <level>]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
 
 # gpt-review
@@ -48,7 +47,7 @@ in:
 
 1. the opening under "The brief" below;
 2. the line for this kind of review, from the same place;
-3. from `${CLAUDE_PLUGIN_ROOT}/skills/audit/SKILL.md`, word for word: the
+3. from `${CLAUDE_PLUGIN_ROOT}/skills/review/audit.md`, word for word: the
    paragraph that starts "Read the intent first", then the section `plan`
    or `change` without its heading and without the paragraph about
    `review.md`. For paths or a Git range, leave out the first of the two;
@@ -63,7 +62,7 @@ timeout, run it in the background and wait for it to end.
 
 ```bash
 dir=$(mktemp -d); start=$(date +%s)
-codex exec -s read-only --ephemeral -C "$PWD" -o "$dir/last.md" - > "$dir/log.txt" 2>&1 <<'BRIEF'
+codex exec -s read-only --ephemeral -o "$dir/last.md" - > "$dir/log.txt" 2>&1 <<'BRIEF'
 <the brief>
 BRIEF
 echo "exit=$? seconds=$(( $(date +%s) - start )) dir=$dir"

@@ -3,5 +3,5 @@ notes/
 .claude/
 
 .DS_Store
-plugins/banzai/evals/results/
+evals/results/
 node_modules/
