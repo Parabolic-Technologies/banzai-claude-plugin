@@ -1,19 +1,28 @@
----
-description: Independent audit of a plan or of a finished change, run by /banzai:plan and /banzai:review in a fresh context. It is not a command; start it for no other reason.
-argument-hint: "plan <work> | change <work>"
-context: fork
-agent: banzai:reviewer
-user-invocable: false
-background: false
----
+# The audit lists
 
-# audit
+What a reviewer checks in a plan and in a finished change. A session that
+starts a reviewer copies its part from here into the brief.
 
-Request: $ARGUMENTS
+## The audit of a plan
 
-The first word of the request is the kind of audit, `plan` or `change`. The
-second is a work directory under `documentation/work/`. Ignore anything
-after them: you reach your own conclusions.
+Start one subagent of the type `banzai:reviewer`, which has a fresh context
+and no file-writing tool. Its brief has four parts, in this order:
+
+1. "Audit the plan of the work `documentation/work/<work>/`. Reach your own
+   conclusions.";
+2. the paragraph below that starts "Read the intent first", word for word;
+3. the section `plan` without its heading, word for word;
+4. "List the findings, worst first, then what you did not check and why."
+
+Put the text itself in the brief, not the path of this file, and add
+nothing: no summary, no opinion, nothing you learned while planning.
+
+Wait for the findings. Where the subagent runs in the background, say in one
+line that the audit is running, end the turn, and go on when its report
+arrives. Until then the plan is not audited: do not say that it is, and do
+not audit it yourself.
+
+## The intent
 
 Read the intent first: the work's `requirements.md`, which opens with the
 developer's request, its `plan.md`, the decision records the plan links to,
@@ -112,7 +121,3 @@ evidence. Its plan audit is background. When the newest of those reviews
 has the verdict `pass`, the work is reviewed: check the fixes made since,
 and report a new finding only when it is a `blocker` or a `major`. Work
 the plan has gained since is audited in full.
-
-## Reply
-
-List the findings, worst first, then what you did not check and why.

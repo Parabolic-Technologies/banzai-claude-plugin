@@ -2,7 +2,6 @@
 description: Independent review of a finished change against its requirements, plan and decisions, or of a plan before it is built. With --with-gpt an OpenAI model reviews it too, through the Codex CLI, which sends the project's files to OpenAI. Typed by the developer only.
 argument-hint: "[work directory | paths | git range] [--with-gpt]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**), Skill(banzai:audit)
 ---
 
 # review
@@ -63,7 +62,7 @@ Compose the brief from three parts, in this order:
 
 1. the opening below, with the files and commands filled in;
 2. the audit list, from the section `change` of
-   `${CLAUDE_PLUGIN_ROOT}/skills/audit/SKILL.md`: copy its numbered items
+   `${CLAUDE_PLUGIN_ROOT}/skills/review/audit.md`: copy its numbered items
    and the paragraph after them that starts "A requirement or a decision",
    word for word, and nothing else of that file. Put the text itself in the
    brief, not the path of the file;
@@ -223,10 +222,10 @@ developer asks before the build. With no `plan.md` there is nothing to
 review: say so and stop. Do not read the plan or the code it names before
 the reviewer has reported.
 
-Call the Skill tool with the skill `banzai:audit` and the args
-`plan <work>`, with nothing added: it starts the plugin's reviewer with a
-fresh context. Wait for its findings. When the call fails, say that the plan
-was not reviewed and stop: do not audit it yourself.
+Start the reviewer as "The audit of a plan" in
+`${CLAUDE_PLUGIN_ROOT}/skills/review/audit.md` says, and wait for its
+findings. When it cannot start, say that the plan was not reviewed and stop:
+do not audit it yourself.
 
 Check every finding as step 3 says, by reading the lines it cites. Then
 write `review.md` in the work directory: the heading `# Review: <Title>` and

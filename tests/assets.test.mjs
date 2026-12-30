@@ -7,10 +7,7 @@ import { test } from 'node:test';
 const ASSETS = new URL('../assets/', import.meta.url);
 const SKILLS = new URL('../plugins/banzai/skills/', import.meta.url);
 
-const isCommand = (name) => {
-  const skill = new URL(`${name}/SKILL.md`, SKILLS);
-  return fs.existsSync(skill) && !/^user-invocable: false$/m.test(fs.readFileSync(skill, 'utf8'));
-};
+const isCommand = (name) => fs.existsSync(new URL(`${name}/SKILL.md`, SKILLS));
 
 test('every command that an image names exists', () => {
   const images = fs.readdirSync(ASSETS).filter((name) => name.endsWith('.svg'));

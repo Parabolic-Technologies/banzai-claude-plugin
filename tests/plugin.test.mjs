@@ -23,3 +23,18 @@ test('no skill or agent declares a hook', () => {
     assert.ok(!/^hooks:/m.test(frontmatter ? frontmatter[1] : ''), `${name} declares a hook`);
   }
 });
+
+// What the plugin directory (the catalog) refuses from an organization that
+// is not Verified, as its validator reported on 2026-12-29.
+test('the plugin holds nothing that the plugin directory refuses', () => {
+  const files = fs.readdirSync(PLUGIN, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+  for (const { name } of files) assert.match(name, /^(LICENSE|NOTICE|.+\.(md|json|png))$/, `${name} is of another type`);
+  const manifest = JSON.parse(fs.readFileSync(new URL('.claude-plugin/plugin.json', PLUGIN), 'utf8'));
+  // The validator does not know these two, though Claude Code reads them.
+  for (const key of ['engines', 'network']) assert.ok(!(key in manifest), `plugin.json has ${key}`);
+  for (const name of fs.readdirSync(new URL('skills/', PLUGIN))) {
+    const text = fs.readFileSync(new URL(`skills/${name}/SKILL.md`, PLUGIN), 'utf8');
+    assert.doesNotMatch(text.split('\n---\n')[0], /^(allowed-tools|context|agent):/m, `${name} has a key the directory refuses`);
+    assert.doesNotMatch(text, /\$\{?PWD\b/, `${name} reads PWD`);
+  }
+});

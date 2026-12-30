@@ -207,13 +207,11 @@ Banzai runs no agent loop and no code of its own. It is built from two of
 Claude Code's extension points: skills and a subagent.
 
 - **Skills.** Each of the seven commands is a skill that only a typed
-  command starts. An eighth skill, `audit`, is not a command:
-  `/banzai:plan` and a `/banzai:review` of a plan run it in a forked
-  context for their audits.
-- **A reviewer agent.** The audits and the reviewer of `/banzai:review` run
-  as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
+  command starts.
+- **A reviewer agent.** The plan audits and the reviewer of `/banzai:review`
+  run as the plugin's `reviewer` agent, whose tools are `Read`, `Grep`, `Glob`
   and `Bash`. It has no file-writing tool, and it sees none of the
   conversation that produced the work.
 
-[Evals](../plugins/banzai/evals) run the commands in real Claude Code sessions
+[Evals](../evals) run the commands in real Claude Code sessions
 and grade the files and tool calls each run leaves; they are not part of CI.

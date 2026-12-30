@@ -481,6 +481,8 @@ with `--plugin-dir`: the skill's own files are read, other files outside the
 project are still refused. Checked again on 2.1.327 with the plugin
 installed from a marketplace. Not checked: a later turn of the same session.
 Rejected: all steps in one `SKILL.md`; a blanket `Read` permission.
+Taken back on 2026-12-29: see "The plugin meets the directory's rules without
+Verified status".
 
 ## 2026-11-18: The model asks where a wrong guess is costly and shows its other choices before the click
 
@@ -2264,3 +2266,48 @@ lines were shown, not written.
 Not checked: Linux, where the sandbox knows fewer wildcards; Windows; keys and
 credential files other than `.env` in a run of `setup`; a cloud session, whose
 limits are from Claude Code's documentation.
+
+## 2026-12-29: The plugin meets the directory's rules without Verified status
+
+Owner decision. The Claude plugin directory takes scripts, tool approvals and
+some manifest and frontmatter fields only from organizations that Anthropic
+has made Verified, and Parabolic is not one. The plugin does without them:
+
+- No skill has `allowed-tools`. This takes back the entry of 2026-11-18 on
+  step files.
+- The eval cases stand in `evals/` at the root of the repository, and
+  `scripts/eval.mjs` runs them in a temporary copy of the plugin. This takes
+  back the rejection of 2026-11-21 of cases outside the plugin's directory.
+- `engines` stands in the plugin's entry in `marketplace.json`, and the
+  manifest has no `network`. The README names the hosts Codex reaches.
+- The audit of a plan is no skill with `context: fork` and `agent`. The list
+  is `skills/review/audit.md`, and `/banzai:plan` and `/banzai:review` start
+  the `reviewer` agent with it, as `/banzai:review` does for a change.
+- `/banzai:gpt-review` does not pass `$PWD` to Codex, which starts in the
+  project's root anyway. The validator read the variable as a credential.
+
+Reason: the directory is where people look for a plugin, and Verified status
+is Anthropic's to give.
+What it costs: outside `auto` mode the host can ask before a command reads
+the plugin's guides. In an interactive session the host runs a subagent in
+the background, so `/banzai:plan` ends its turn while the audit runs and goes
+on when the report arrives; the skill waited in the same turn. Someone who
+installs from the directory gets no check of the Claude Code version.
+Rejected: a blanket `Read`, which the directory accepts and which would let a
+command read any file on the machine without a question; a second edition of
+the plugin for the directory, which doubles every text; waiting for Verified.
+Seen on Claude Code 2.1.358: `claude plugin eval` refuses an `--eval-dir`
+outside the plugin and a link to one, and an install reads `engines` from the
+marketplace's entry.
+Seen on 2026-12-30: the directory's validator passed all seven checks, with a
+warning on `icon` that asks for nothing. One run of the 24 eval cases with
+Opus on Claude Code 2.1.358 took 376 seconds and 7.90 USD, and 23 passed.
+Both audits of a plan started the `reviewer` agent once, with the list copied
+word for word, and used its findings: `/banzai:plan` waited in the same turn,
+and `/banzai:review` ended its turn and went on when the report arrived.
+`setup-dependency-rule` failed on a model grader, `names-the-rule`, by two
+votes of three, though the last message says what the grader asks for; the
+text of `setup` had not changed.
+`scripts/eval.mjs` passes `--trust-plugin`, because every copy has a new path.
+Not checked: the directory's security scan and review, which follow a
+submission; how many questions a command raises in an interactive session.

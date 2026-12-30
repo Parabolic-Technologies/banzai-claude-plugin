@@ -15,6 +15,9 @@ of `setup` do not hold.
   file: a reformatted plan has to be approved again.
 - With no command typed, the plugin does nothing: Claude Code edits your
   files under its own permission rules.
+- The plugin approves no tool for itself. Outside auto mode Claude Code can
+  ask before a command reads the plugin's own guides, which lie outside your
+  project.
 
 ## Reviews and checks
 

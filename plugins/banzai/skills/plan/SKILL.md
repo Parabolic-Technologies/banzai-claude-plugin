@@ -2,7 +2,6 @@
 description: Prepare planned work without building it - questions until the request is settled, requirements, a plan and an independent audit of the plan. Typed by the developer only.
 argument-hint: "[--no-audit] <what to build> | <work name> [what to change]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**), Skill(banzai:audit)
 ---
 
 # plan
@@ -147,9 +146,9 @@ none and go to step 8. Write no `review.md`; in one that exists, add only
 what became of the findings it left open. The last message says that the
 plan was not audited and names `/banzai:review <work>`.
 
-Call the Skill tool with the skill `banzai:audit` and the args
-`plan <work>`, with nothing added: it starts a reviewer that has not seen
-this conversation. Do it without being asked, and wait for its findings.
+Start a reviewer that has not seen this conversation, as "The audit of a
+plan" in `${CLAUDE_PLUGIN_ROOT}/skills/review/audit.md` says. Do it without
+being asked, and wait for its findings.
 
 Check every finding yourself: read the lines it cites. Drop a finding you
 cannot confirm, and keep it for your last message. Then:
@@ -175,7 +174,7 @@ each finding they left open. No other file holds the reviewer's findings.
 Call the audit a second time only when a correction closed a `blocker` or
 changed a requirement. Add a second dated section above the first: each
 earlier finding closed or still open, and any new finding, handled as
-above. Two audits are the limit. When the Skill call fails, say in
+above. Two audits are the limit. When the reviewer cannot start, say in
 `review.md` and in your last message that the plan was not audited.
 
 ## 8. The last message

@@ -2,7 +2,6 @@
 description: Plan a change, get the developer's approval of the plan, then implement, test and report it. Typed by the developer only.
 argument-hint: "<what to build> | <work name> [what to do next]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**), Bash(git hash-object *), Bash(git config user.name)
 ---
 
 # feature
