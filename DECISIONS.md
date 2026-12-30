@@ -2299,6 +2299,15 @@ the plugin for the directory, which doubles every text; waiting for Verified.
 Seen on Claude Code 2.1.358: `claude plugin eval` refuses an `--eval-dir`
 outside the plugin and a link to one, and an install reads `engines` from the
 marketplace's entry.
-Not checked: the directory's validator on this text, whose full list of
-accepted fields is not in its documentation; the eval cases; how many
-questions a command raises in an interactive session.
+Seen on 2026-12-30: the directory's validator passed all seven checks, with a
+warning on `icon` that asks for nothing. One run of the 24 eval cases with
+Opus on Claude Code 2.1.358 took 376 seconds and 7.90 USD, and 23 passed.
+Both audits of a plan started the `reviewer` agent once, with the list copied
+word for word, and used its findings: `/banzai:plan` waited in the same turn,
+and `/banzai:review` ended its turn and went on when the report arrived.
+`setup-dependency-rule` failed on a model grader, `names-the-rule`, by two
+votes of three, though the last message says what the grader asks for; the
+text of `setup` had not changed.
+`scripts/eval.mjs` passes `--trust-plugin`, because every copy has a new path.
+Not checked: the directory's security scan and review, which follow a
+submission; how many questions a command raises in an interactive session.

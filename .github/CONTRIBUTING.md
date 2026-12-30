@@ -67,7 +67,8 @@ npm run eval
 ```
 
 It runs the cases in `evals/` through `claude plugin eval`, on a temporary
-copy of the plugin with the cases in it:
+copy of the plugin with the cases in it, and passes `--trust-plugin` for that
+copy:
 real Claude Code runs of the commands in a small scratch project, graded by
 the files and the tool calls they leave. It needs a signed-in Claude Code,
 runs on Opus, takes about 25 minutes and costs about 8 USD. Add
