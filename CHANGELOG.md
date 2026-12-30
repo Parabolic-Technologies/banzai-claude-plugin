@@ -5,7 +5,7 @@ All notable changes to the Banzai plugin are listed here. Versions follow
 or to the document layout is a breaking change. When an update asks something
 of you, its section opens with "Action needed".
 
-## Unreleased
+## 2.0.3 - 2026-12-30
 
 ### Changed
 
